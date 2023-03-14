@@ -6,8 +6,6 @@ import otpGenerator from 'otp-generator';
 /** middleware for verify user */
 export async function  verifyUser(req, res, next){
     try {
-        
-        console.log(req.query);
         const { username } = req.method == "GET" ? req.query : req.body;
 
         // check the user existance
@@ -159,7 +157,26 @@ export async function getUser(req,res){
     } catch (error) {
         return res.status(404).send({ error : "Cannot Find User Data"});
     }
+}
 
+export async function deleteAccount(req,res){
+    
+    const { username } = req.body;
+
+    try {
+        
+        if(!username) return res.status(501).send({ error: "Invalid Username"});
+
+        UserModel.deleteOne({ username }, function(err, user){
+            if(err) return res.status(500).send({ err });
+            if(!user) return res.status(501).send({ error : "Unable to delete Account"});
+
+            return res.status(204).send({msg: "Account deleted sucessfully"});
+        })
+
+    } catch (error) {
+        return res.status(404).send({ error : "Unable to delete Account"});
+    }
 }
 
 
@@ -201,7 +218,7 @@ export async function updateUser(req,res){
 
 /** GET: http://localhost:8080/api/registeration/generateOTP?username=admin */
 export async function generateOTP(req,res){
-    req.app.locals.OTP = await otpGenerator.generate(6, { lowerCaseAlphabets: false, upperCaseAlphabets: false, specialChars: false})
+    req.app.locals.OTP = await otpGenerator.generate(4, { lowerCaseAlphabets: false, upperCaseAlphabets: false, specialChars: false})
     res.status(201).send({ code: req.app.locals.OTP })
 }
 
