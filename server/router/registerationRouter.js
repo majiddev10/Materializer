@@ -15,7 +15,7 @@ RegisterationRouter.route('/login').post(regController.verifyUser,regController.
 RegisterationRouter.route('/deleteAccount').post(Auth,regController.deleteAccount); // delete user account
 
 /** GET Methods */
-RegisterationRouter.route('/user/:username').get(Auth, regController.getUser) // user with username
+RegisterationRouter.route('/user/:username').get(regController.getUser) // user with username
 RegisterationRouter.route('/generateOTP').get(regController.verifyUser, localVariables, regController.generateOTP) // generate random OTP
 RegisterationRouter.route('/verifyOTP').get(regController.verifyUser, regController.verifyOTP) // verify generated OTP
 RegisterationRouter.route('/createResetSession').get(regController.createResetSession) // reset all the variables
