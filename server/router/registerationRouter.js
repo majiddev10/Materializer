@@ -6,6 +6,16 @@ import * as regController from '../controllers/registerationController.js';
 import { registerMail } from '../controllers/mailer.js'
 import Auth, { localVariables } from '../middleware/auth.js';
 
+import multer from "multer";
+
+const storage = multer.diskStorage({
+    filename: (req, file, callBack) => {
+      callBack(null, `${Date.now() + file.originalname.split(" ").join("-")}`);
+    },
+  });
+
+  let upload = multer({ storage, dest: 'public/images/users' });
+
 
 /** POST Methods */
 RegisterationRouter.route('/register').post(regController.register); // register user
@@ -22,7 +32,7 @@ RegisterationRouter.route('/createResetSession').get(regController.createResetSe
 
 
 /** PUT Methods */
-RegisterationRouter.route('/updateuser').put(Auth, regController.updateUser); // is use to update the user profile
+RegisterationRouter.route('/updateuser').put( Auth, upload.single("profile"), regController.updateUser); // is use to update the user profile
 RegisterationRouter.route('/resetPassword').put(regController.verifyUser, regController.resetPassword); // use to reset password
 
 export default RegisterationRouter;

@@ -36,6 +36,8 @@ export default function Profile() {
     username || navigate("/");
 
     const [file, setFile] = useState();
+    const [previewFile, setPreviewFile] = useState();
+    const [changedFlag, setChangedFlag] = useState(false);
     const { response, loading, error } = useFetch(
         userRequest,
         `/registeration/user/${username}`,
@@ -65,14 +67,20 @@ export default function Profile() {
         validateOnChange: false,
         onSubmit: async (values) => {
             values = await Object.assign(values, { profile: file || response?.profile || "" });
-            updateUser(values);
+            const formData = new FormData();
+            for (let value in values) {
+                formData.append(value, values[value]);
+            }
+            updateUser(formData);
         },
     });
 
     /** formik doensn't support file upload so we need to create this handler */
     const onUpload = async (e) => {
         const base64 = await convertToBase64(e.target.files[0]);
-        setFile(base64);
+        setPreviewFile(base64);
+        setChangedFlag(true);
+        setFile(e.target.files[0]);
     };
 
     // logout handler function
@@ -110,12 +118,16 @@ export default function Profile() {
                         <h4 className="text-5xl font-bold">Profile</h4>
                     </div>
 
-                    <form className="py-1" onSubmit={formik.handleSubmit}>
+                    <form
+                        className="py-1"
+                        onSubmit={formik.handleSubmit}
+                        encType="multipart/form-data">
                         <div className="profile flex justify-center py-4">
                             <label htmlFor="profile">
                                 <img
                                     className="w-1/4 my-0 mx-auto rounded-full"
-                                    src={response?.profile || file || avatar}
+                                    src={changedFlag ? previewFile :  response?.profile?.secureUrl || previewFile || avatar}
+                                    id={response?.profile?.publicId || 'avatar_profile'}
                                     alt="avatar"
                                 />
                             </label>
@@ -125,6 +137,7 @@ export default function Profile() {
                                 type="file"
                                 id="profile"
                                 name="profile"
+                                accept="image/*"
                             />
                         </div>
                         <div className="text-slate-400 mt-2 mb-4 text-center">@{username}</div>
