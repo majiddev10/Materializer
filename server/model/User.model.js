@@ -23,7 +23,10 @@ export const UserSchema = new mongoose.Schema({
     lastName: String,
     mobile: Number,
     address: String,
-    profile: String,
+    profile: {
+        secureUrl : String,
+        publicId : String,
+    },
 });
 
 export default mongoose.model.Users || mongoose.model("User", UserSchema);
