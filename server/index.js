@@ -5,6 +5,7 @@ import morgan from "morgan";
 import connect from "./database/conn.js";
 import RegisterationRouter from "./router/registerationRouter.js";
 import dotenv from "dotenv";
+import MediaRouter from "./router/mediaRoute.js";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.get("/", (req, res) => {
 
 /** api routes */
 app.use("/api/registeration", RegisterationRouter);
+app.use("/api/media", MediaRouter);
 
 /** start server only when we have valid connection */
 connect()

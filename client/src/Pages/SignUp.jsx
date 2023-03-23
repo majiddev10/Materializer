@@ -9,7 +9,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Visibility from "@mui/icons-material/Visibility";
 import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import { login, register } from "../redux/ApiCalls";
+import { login, register } from "../redux/RegisterationApiCalls";
 import { useDispatch } from "react-redux";
 
 export default function Register() {

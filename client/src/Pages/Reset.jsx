@@ -14,7 +14,7 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Visibility from "@mui/icons-material/Visibility";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { publicRequest } from "../middleware/requestMethods";
-import { resetPassword } from "../redux/ApiCalls";
+import { resetPassword } from "../redux/RegisterationApiCalls";
 
 export default function Reset() {
     const { state } = useLocation();
