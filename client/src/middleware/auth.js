@@ -20,7 +20,6 @@ export const NonAuthorizeUser = ({ children }) => {
     return children;
 }
 
-
 export const ProtectRoute = ({ children }) => {
     const { state } = useLocation();
     const  username  = state ? state.username : null;

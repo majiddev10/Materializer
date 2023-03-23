@@ -36,19 +36,36 @@ function ImageUploader(props) {
     };
 
     return (
-        <form>
-            <input
-                className="p-[150px] m-20 border-dashed hover:border-solid border-[2px] border-baclk-400"
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={changeHandler}
-            />
-            <CloudUploadOutlinedIcon />
-            <Button variant="contained" onClick={uploadHandler}>
-                Upload Images
-            </Button>
-        </form>
+        <>
+            <form
+                className="p-[150px] mx-20 my-10 border-dashed border-[2px] border-baclk-400 text-center"
+                onClick={() => document.getElementById("image-uploader-input").click()}>
+                <input
+                    type="file"
+                    accept="image/*"
+                    name="image-uploader-input"
+                    id="image-uploader-input"
+                    multiple
+                    hidden
+                    onChange={changeHandler}
+                />
+                <CloudUploadOutlinedIcon fontSize="large" />
+                <p>
+                    {files.length
+                        ? `${files.length} files selected, click on Upload button to upload Images`
+                        : "Click here to upload files"}
+                </p>
+            </form>
+            <div className="text-center mb-10">
+                {files.length ? (
+                    <Button variant="contained" className="center" onClick={uploadHandler}>
+                        Upload Images
+                    </Button>
+                ) : (
+                    ""
+                )}
+            </div>
+        </>
     );
 }
 

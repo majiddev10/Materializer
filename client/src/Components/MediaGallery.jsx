@@ -53,8 +53,8 @@ function MediaGallery() {
                     <ImageListItem key={item._id}>
                         <img
                             className="shadow-md"
-                            src={`${item.image.publicId}?w=248&fit=crop&auto=format`}
-                            srcSet={`${item.image.secureUrl}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                            src={`${item.image.publicId}`}
+                            srcSet={`${item.image.secureUrl}`}
                             alt={item.title}
                             loading="lazy"
                         />
