@@ -1,5 +1,5 @@
 import toast from 'react-hot-toast'
-import { authenticate } from '../redux/ApiCalls'
+import { authenticate } from '../redux/RegisterationApiCalls'
 
 /** validate login page username */
 export async function usernameValidate(values){
