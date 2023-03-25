@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { logout } from "../redux/reducers/userRedux";
+import Header from "../Components/Header";
+import '../css/forms.css';
 import {
     Button,
     CircularProgress,
@@ -109,13 +111,15 @@ export default function Profile() {
     if (error) return <h1 className="text-xl text-red-500">{error.message}</h1>;
 
     return (
-        <div className="container mx-auto">
+        <>
+        <Header/>
+        <div className="container my-10 mx-auto">
             <Toaster position="top-center" reverseOrder={false}></Toaster>
 
-            <div className="flex justify-center items-center h-screen">
-                <div style={{ width: "45%", paddingTop: "3em" }}>
+            <div className="flex justify-center h-screen">
+                <div className="your-profile">
                     <div className="title flex flex-col items-center">
-                        <h4 className="text-5xl font-bold">Profile</h4>
+                        <h4 className="text-5xl font-bold">User Profile</h4>
                     </div>
 
                     <form
@@ -258,5 +262,6 @@ export default function Profile() {
                 </div>
             </div>
         </div>
+        </>
     );
 }

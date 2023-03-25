@@ -115,7 +115,11 @@ export async function login(req, res) {
 
                         return res.status(200).send({
                             msg: "Login Successful...!",
-                            username: user.username,
+                            username: user?.username,
+                            firstName: user?.firstName,
+                            lastName: user?.lastName,
+                            email: user?.email,
+                            profile: user?.profile,
                             token,
                         });
                     })
