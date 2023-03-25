@@ -1,7 +1,7 @@
 import { Button } from "@mui/material";
 import React from "react";
 import { useSelector } from "react-redux";
-import Manu from "./Manu";
+import Menu from "./Menu";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
 import '../css/header.css';
@@ -26,7 +26,7 @@ function Header() {
                 <>
                     <div>
                         <div className="header-content">
-                            <Manu />
+                            <Menu />
                         </div>
                     </div>
                 </>

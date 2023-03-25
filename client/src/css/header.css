@@ -37,12 +37,12 @@
     width: 100%;
     height: 100%;
 }
-.heder-profile,.manu-profile{
+.heder-profile,.menu-profile{
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.manu-profile .img-box{
+.menu-profile .img-box{
     width: 30px;
     height: 30px;
 }

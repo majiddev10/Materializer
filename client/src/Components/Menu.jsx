@@ -30,7 +30,7 @@ export default function AccountMenu() {
         dispatch(logout());
     }
     return (
-        <React.Fragment>
+        <>
             <Box sx={{ display: "flex", alignItems: "center", textAlign: "center" }}>
                 <div className="heder-profile">
                     <div className="img-box">
@@ -94,7 +94,7 @@ export default function AccountMenu() {
                 <Link to="/profile">
                     <MenuItem>
                         <div className="profile">
-                            <div className="manu-profile">
+                            <div className="menu-profile">
                                 <div className="img-box">
                                     <img src={currentUser?.profile ?? avatar} alt="profile" />
                                 </div>
@@ -117,6 +117,6 @@ export default function AccountMenu() {
                     Logout
                 </MenuItem>
             </Menu>
-        </React.Fragment>
+        </>
     );
 }
