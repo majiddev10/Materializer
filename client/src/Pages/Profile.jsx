@@ -68,7 +68,7 @@ export default function Profile() {
         validateOnBlur: false,
         validateOnChange: false,
         onSubmit: async (values) => {
-            values = await Object.assign(values, { profile: file || response?.profile || "" });
+            if (file) {values = await Object.assign(values, { profile: file });}
             const formData = new FormData();
             for (let value in values) {
                 formData.append(value, values[value]);
