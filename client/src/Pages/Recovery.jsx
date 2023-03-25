@@ -3,7 +3,7 @@ import toast, { Toaster } from "react-hot-toast";
 
 import { MuiOtpInput } from "mui-one-time-password-input";
 import { useNavigate, useLocation } from "react-router-dom";
-import { verifyOTP, generateOTP } from "../redux/ApiCalls";
+import { verifyOTP, generateOTP } from "../redux/RegisterationApiCalls";
 
 export default function Recovery() {
     const { state } = useLocation();

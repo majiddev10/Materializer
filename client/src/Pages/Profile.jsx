@@ -23,7 +23,7 @@ import {
     Slide,
     TextField,
 } from "@mui/material";
-import { deleteUserAccount, updateUser } from "../redux/ApiCalls";
+import { deleteUserAccount, updateUser } from "../redux/RegisterationApiCalls";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;

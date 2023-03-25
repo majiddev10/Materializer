@@ -10,8 +10,9 @@ import Visibility from "@mui/icons-material/Visibility";
 import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useDispatch } from "react-redux";
-import { authenticate, login } from "../redux/ApiCalls";
+import { authenticate, login } from "../redux/RegisterationApiCalls";
 import '../css/forms.css';
+
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);

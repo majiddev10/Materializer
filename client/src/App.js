@@ -9,6 +9,7 @@ import Recovery from "./Pages/Recovery";
 import SignUp from "./Pages/SignUp";
 import Profile from "./Pages/Profile";
 import Reset from "./Pages/Reset";
+import Media from "./Pages/Media";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
@@ -40,6 +41,14 @@ const router = createBrowserRouter([
         element: (
             <AuthorizeUser>
                 <Profile />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/media",
+        element: (
+            <AuthorizeUser>
+                <Media />
             </AuthorizeUser>
         ),
     },

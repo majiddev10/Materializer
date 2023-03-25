@@ -5,8 +5,11 @@ export const useFetch = (requestAuthType, url, method, others = {}) => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
 
-    const fetchData = async (requestAuthType, config) => {
+    const fetchData = async () => {
         try {
+            let config = Object.assign({}, others);
+            config.url = url;
+            config.method = method;
             const result = await requestAuthType.request(config);
             setResponse(result.data);
         } catch (error) {
@@ -17,11 +20,9 @@ export const useFetch = (requestAuthType, url, method, others = {}) => {
     };
 
     useEffect(() => {
-        let config = Object.assign({}, others);
-        config.url = url;
-        config.method = method;
-        fetchData(requestAuthType, config);
-    },[]);
+        fetchData();
+        // eslint-disable-next-line
+    }, []);
 
-    return { response, error, loading };
+    return { response, error, loading, fetchData };
 };

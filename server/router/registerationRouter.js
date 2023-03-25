@@ -14,7 +14,7 @@ const storage = multer.diskStorage({
     },
   });
 
-  let upload = multer({ storage, dest: 'public/images/users' });
+let upload = multer({ storage, dest: 'public/images/users' });
 
 
 /** POST Methods */
