@@ -11,6 +11,7 @@ import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useDispatch } from "react-redux";
 import { authenticate, login } from "../redux/ApiCalls";
+import '../css/forms.css';
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
@@ -62,7 +63,7 @@ export default function Login() {
 
             <div>
                 <div className="flex flex-col justify-center items-center h-screen">
-                    <div className="w-2/4">
+                    <div className="login-form">
                         <div className="text-center">
                             <h4 className="text-5xl mb-8 font-bold">Login</h4>
                         </div>
@@ -72,7 +73,7 @@ export default function Login() {
                                 <TextField
                                     id="username"
                                     name="username"
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Username"
                                     value={formik.values.username}
                                     onChange={formik.handleChange}
@@ -81,7 +82,7 @@ export default function Login() {
                                 />
 
                                 <TextField
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Password"
                                     id="password"
                                     name="password"
