@@ -15,6 +15,25 @@ function ImageUploader(props) {
     const changeHandler = (e) => {
         setFiles(e.target.files);
     };
+    const hanbleDragOver = (e) => {
+        e.preventDefault();
+        if (e.target.classList.contains("dropzone")) {
+            e.target.classList.add("dragover");
+          }
+    };
+    const hanbleDragLeave = (e) => {
+        e.preventDefault();
+        if (e.target.classList.contains("dropzone")) {
+            e.target.classList.remove("dragover");
+        }
+    };
+    const hanbleDrop = (e) => {
+        e.preventDefault();
+        setFiles(e.dataTransfer.files);
+        if (e.target.classList.contains("dropzone")) {
+            e.target.classList.remove("dragover");
+        }
+    };
 
     const uploadHandler = (e) => {
         e.preventDefault();
@@ -38,7 +57,10 @@ function ImageUploader(props) {
     return (
         <>
             <form
-                className="p-[150px] mx-20 my-10 border-dashed border-[2px] border-baclk-400 text-center"
+                onDragOver={hanbleDragOver}
+                onDrop={hanbleDrop}
+                onDragLeave={hanbleDragLeave}
+                className="p-[150px] mx-20 my-10 border-dashed border-[2px] dropzone text-center"
                 onClick={() => document.getElementById("image-uploader-input").click()}>
                 <input
                     type="file"
@@ -52,8 +74,8 @@ function ImageUploader(props) {
                 <CloudUploadOutlinedIcon fontSize="large" />
                 <p>
                     {files.length
-                        ? `${files.length} files selected, click on Upload button to upload Images`
-                        : "Click here to upload files"}
+                        ? `${files.length} files are selected, click on Upload button to upload Images`
+                        : "Click here or Drag and Drop images here to upload images"}
                 </p>
             </form>
             <div className="text-center mb-10">
