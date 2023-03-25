@@ -74,8 +74,8 @@ function ImageUploader(props) {
                 <CloudUploadOutlinedIcon fontSize="large" />
                 <p>
                     {files.length
-                        ? `${files.length} files selected, click on Upload button to upload Images`
-                        : "Click here to upload files"}
+                        ? `${files.length} files are selected, click on Upload button to upload Images`
+                        : "Click here or Drag and Drop images here to upload images"}
                 </p>
             </form>
             <div className="text-center mb-10">
