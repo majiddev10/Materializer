@@ -11,6 +11,7 @@ import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { login, register } from "../redux/RegisterationApiCalls";
 import { useDispatch } from "react-redux";
+import '../css/forms.css';
 
 export default function Register() {
     const [showPassword, setShowPassword] = useState(false);
@@ -48,7 +49,7 @@ export default function Register() {
             <Toaster position="top-right" reverseOrder={false}></Toaster>
             <div>
                 <div className="flex flex-col justify-center items-center h-screen">
-                    <div className="w-2/4">
+                    <div className="signUp-form">
                         <div className="text-center">
                             <h4 className="text-5xl mb-8 font-bold">Register</h4>
                         </div>
@@ -56,7 +57,7 @@ export default function Register() {
                         <form onSubmit={formik.handleSubmit}>
                             <div className="textbox flex flex-col items-center gap-6">
                                 <TextField
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Email"
                                     id="email"
                                     value={formik.values.email}
@@ -66,7 +67,7 @@ export default function Register() {
                                     type="text"
                                 />
                                 <TextField
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Username"
                                     id="username"
                                     value={formik.values.username}
@@ -75,7 +76,7 @@ export default function Register() {
                                     required={true}
                                 />
                                 <TextField
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Password"
                                     id="password"
                                     value={formik.values.password}
@@ -101,7 +102,7 @@ export default function Register() {
                                     }}
                                 />
                                 <TextField
-                                    className="w-2/4"
+                                    className="text-field"
                                     label="Confirm Password"
                                     value={formik.values.confirmPassword}
                                     id="confirmPassword"
