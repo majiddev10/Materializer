@@ -1,0 +1,28 @@
+import { useEffect, useState } from "react";
+
+export const useFetch = (requestAuthType, url, method, others = {}) => {
+    const [response, setResponse] = useState(undefined);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    const fetchData = async () => {
+        try {
+            let config = Object.assign({}, others);
+            config.url = url;
+            config.method = method;
+            const result = await requestAuthType.request(config);
+            setResponse(result.data);
+        } catch (error) {
+            setError(error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+        // eslint-disable-next-line
+    }, []);
+
+    return { response, error, loading, fetchData };
+};

@@ -1,0 +1,72 @@
+.page-header{
+    gap: 30px;
+    padding: 0px 30px ;
+    box-shadow: -2px 5px 8px 0px rgba(127,121,121,0.15);
+    @apply flex items-center justify-between;
+}
+.header-content{
+    @apply flex items-center justify-center gap-[10px];
+}
+.header-menu{
+    padding: 10px 0px 10px 15px;
+    width: 70%;
+    display: flex;
+    align-items: center;
+    border-left: 1px solid rgba(155, 155, 155, 0.5);
+    border-right: 1px solid rgba(155, 155, 155, 0.5);
+}
+.hai{
+    border: 2px solid red;
+}
+.header-menu Button{
+    color: rgba(40, 40, 40,0.6);
+    padding: 7px 23px; 
+    border-right: 1px solid rgba(155, 155, 155, 0.5);
+    border-radius: 0px;
+}
+.header-menu Button:last-child{
+    border: none;
+}
+.img-box{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+.img-box img{
+    width: 100%;
+    height: 100%;
+}
+.heder-profile,.menu-profile{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.menu-profile .img-box{
+    width: 30px;
+    height: 30px;
+}
+.profile-content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;    
+}
+.profile-content i{
+    color: black;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: bolder;
+    font-size: 12px;
+}
+.profile-content span{
+    color: #9B9B9B;
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 10px;
+}
+.header-content .login, .header-content .register{
+    @apply rounded-none;
+}
+.one-line-text{
+    white-space: nowrap;
+}
