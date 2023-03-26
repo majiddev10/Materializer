@@ -23,7 +23,7 @@ import {
     Slide,
     TextField,
 } from "@mui/material";
-import { deleteUserAccount, updateUser } from "../redux/RegisterationApiCalls";
+import { deleteUserAccount, updateUser } from "../redux/RegistrationApiCalls";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -42,7 +42,7 @@ export default function Profile() {
     const [changedFlag, setChangedFlag] = useState(false);
     const { response, loading, error } = useFetch(
         userRequest,
-        `/registeration/user/${username}`,
+        `/registration/user/${username}`,
         "get"
     );
 
