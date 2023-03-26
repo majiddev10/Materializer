@@ -7,7 +7,7 @@ export const login = async (dispatch, user) => {
     const loginLoading = toast.loading("Loading...");
     try {
         const { username, password } = user;
-        const res = await publicRequest.post("/registeration/login", { username, password });
+        const res = await publicRequest.post("/registration/login", { username, password });
         dispatch(loginSuccess(res.data));
         toast.dismiss(loginLoading);
         toast.success("Login Successfully...!");
@@ -24,7 +24,7 @@ export const register = async (dispatch, user) => {
     dispatch(loginStart());
     const resgisterLoading = toast.loading("Loading...");
     try {
-        const res = await publicRequest.post("/registeration/register", user);
+        const res = await publicRequest.post("/registration/register", user);
 
         let { username, email } = user;
         if (res?.status) {
@@ -51,7 +51,7 @@ export const register = async (dispatch, user) => {
 
 export const sendMail = async (username, userEmail, text) => {
     try {
-        let res = await publicRequest.post("/registeration/registerMail", {
+        let res = await publicRequest.post("/registration/registerMail", {
             username,
             userEmail,
             text,
@@ -64,7 +64,7 @@ export const sendMail = async (username, userEmail, text) => {
 
 export const authenticate = async (username) => {
     try {
-        let res = await publicRequest.post("/registeration/authenticate", { username });
+        let res = await publicRequest.post("/registration/authenticate", { username });
         return Promise.resolve(res);
     } catch (err) {
         return Promise.reject({
@@ -78,7 +78,7 @@ export const authenticate = async (username) => {
 export const resetPassword = async ({ username, password }) => {
     try {
         let resetLoading = toast.loading("Loading...");
-        const res = await publicRequest.put("/registeration/resetPassword", { username, password });
+        const res = await publicRequest.put("/registration/resetPassword", { username, password });
         toast.dismiss(resetLoading);
         toast.success("Password Reset Successfully.");
         return Promise.resolve(res);
@@ -94,7 +94,7 @@ export const resetPassword = async ({ username, password }) => {
 export const updateUser = async (params) => {
     let updating = toast.loading("Updating");
     try {
-        const res = await userRequest.put("/registeration/updateuser", params);
+        const res = await userRequest.put("/registration/updateuser", params);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Account Updated");
         return Promise.resolve(res);
@@ -108,7 +108,7 @@ export const updateUser = async (params) => {
 export const deleteUserAccount = async (username) => {
     let deleting = toast.loading("Deleting Acccount...");
     try {
-        const res = await userRequest.post("/registeration/deleteAccount", { username });
+        const res = await userRequest.post("/registration/deleteAccount", { username });
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Account Deleted Successfully.");
         return Promise.resolve(res);
@@ -122,7 +122,7 @@ export const deleteUserAccount = async (username) => {
 /** verify OTP */
 export const verifyOTP = async ({ username, code }) => {
     try {
-        const { data, status } = await publicRequest.get("/registeration/verifyOTP", {
+        const { data, status } = await publicRequest.get("/registration/verifyOTP", {
             params: { username, code },
         });
         return { data, status };
@@ -137,7 +137,7 @@ export const generateOTP = async (username) => {
         const {
             data: { code },
             status,
-        } = await publicRequest.get("/registeration/generateOTP", { params: { username } });
+        } = await publicRequest.get("/registration/generateOTP", { params: { username } });
 
         // send mail with the OTP
         if (status === 201) {
@@ -145,7 +145,7 @@ export const generateOTP = async (username) => {
                 data: { email },
             } = await getUser({ username });
             let text = `Your Password Recovery OTP is ${code}. Verify and recover your password.`;
-            await publicRequest.post("/registeration/registerMail", {
+            await publicRequest.post("/registration/registerMail", {
                 username,
                 userEmail: email,
                 text,
@@ -161,7 +161,7 @@ export const generateOTP = async (username) => {
 /** get User details */
 export const getUser = async ({ username }) => {
     try {
-        const { data } = await publicRequest.get(`/registeration/user/${username}`);
+        const { data } = await publicRequest.get(`/registration/user/${username}`);
         return { data };
     } catch (error) {
         return { error: "Password doesn't Match...!" };

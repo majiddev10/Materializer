@@ -19,7 +19,7 @@ export async function verifyUser(req, res, next) {
     }
 }
 
-/** POST: http://localhost:8080/api/registeration/register 
+/** POST: http://localhost:8080/api/registration/register 
  * @param : {
   "username" : "admin",
   "password" : "admin123",
@@ -135,7 +135,7 @@ export async function login(req, res) {
     }
 }
 
-/** GET: http://localhost:8080/api/registeration/user/admin */
+/** GET: http://localhost:8080/api/registration/user/admin */
 export async function getUser(req, res) {
     const { username } = req.params;
 
@@ -174,7 +174,7 @@ export async function deleteAccount(req, res) {
     }
 }
 
-/** PUT: http://localhost:8080/api/registeration/updateuser 
+/** PUT: http://localhost:8080/api/registration/updateuser 
  * @param: {
   "header" : "<token>"
 }
@@ -225,7 +225,7 @@ const unlinkFile = (path) =>{
     });
 }
 
-/** GET: http://localhost:8080/api/registeration/generateOTP?username=admin */
+/** GET: http://localhost:8080/api/registration/generateOTP?username=admin */
 export async function generateOTP(req, res) {
     req.app.locals.OTP = await otpGenerator.generate(4, {
         lowerCaseAlphabets: false,
@@ -235,7 +235,7 @@ export async function generateOTP(req, res) {
     res.status(201).send({ code: req.app.locals.OTP });
 }
 
-/** GET: http://localhost:8080/api/registeration/verifyOTP?username=admin&code=898999 */
+/** GET: http://localhost:8080/api/registration/verifyOTP?username=admin&code=898999 */
 export async function verifyOTP(req, res) {
     const { code } = req.query;
     if (parseInt(req.app.locals.OTP) === parseInt(code)) {
@@ -247,7 +247,7 @@ export async function verifyOTP(req, res) {
 }
 
 // successfully redirect user when OTP is valid
-/** GET: http://localhost:8080/api/registeration/createResetSession */
+/** GET: http://localhost:8080/api/registration/createResetSession */
 export async function createResetSession(req, res) {
     if (req.app.locals.resetSession) {
         return res.status(201).send({ flag: req.app.locals.resetSession });

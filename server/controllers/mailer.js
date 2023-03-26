@@ -26,7 +26,7 @@ let MailGenerator = new Mailgen({
     }
 })
 
-/** POST: http://localhost:8080/api/registeration/registerMail 
+/** POST: http://localhost:8080/api/registration/registerMail 
  * @param: {
   "username" : "admin",
   "userEmail" : "fa19-bse-014@cuilahore.edu.pk",

@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import morgan from "morgan";
 import connect from "./database/conn.js";
-import RegisterationRouter from "./router/registerationRouter.js";
+import RegistrationRouter from "./router/registrationRouter.js";
 import dotenv from "dotenv";
 import MediaRouter from "./router/mediaRoute.js";
 
@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 });
 
 /** api routes */
-app.use("/api/registeration", RegisterationRouter);
+app.use("/api/registration", RegistrationRouter);
 app.use("/api/media", MediaRouter);
 
 /** start server only when we have valid connection */
