@@ -11,7 +11,7 @@ import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useDispatch } from "react-redux";
 import { authenticate, login } from "../redux/RegistrationApiCalls";
-import '../css/forms.css';
+import '../Styles/forms.css';
 
 
 export default function Login() {

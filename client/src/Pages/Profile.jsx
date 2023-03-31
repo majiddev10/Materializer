@@ -10,7 +10,7 @@ import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { logout } from "../redux/reducers/userRedux";
 import Header from "../Components/Header";
-import '../css/forms.css';
+import '../Styles/forms.css';
 import {
     Button,
     CircularProgress,
@@ -129,7 +129,7 @@ export default function Profile() {
                         <div className="profile flex justify-center py-4">
                             <label htmlFor="profile">
                                 <img
-                                    className="w-1/4 my-0 mx-auto rounded-full"
+                                    className="my-0 mx-auto w-[10rem] h-[10rem] rounded-full"
                                     src={changedFlag ? previewFile :  response?.profile?.secureUrl || previewFile || avatar}
                                     id={response?.profile?.publicId || 'avatar_profile'}
                                     alt="avatar"

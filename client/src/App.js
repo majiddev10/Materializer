@@ -10,9 +10,12 @@ import SignUp from "./Pages/SignUp";
 import Profile from "./Pages/Profile";
 import Reset from "./Pages/Reset";
 import Media from "./Pages/Media";
+import Projects from "./Pages/Projects";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
+import BackendDesigner from "./Pages/BackendDesigner";
+
 
 /** root routes */
 const router = createBrowserRouter([
@@ -41,6 +44,22 @@ const router = createBrowserRouter([
         element: (
             <AuthorizeUser>
                 <Profile />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/projects",
+        element: (
+            <AuthorizeUser>
+                <Projects />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner />
             </AuthorizeUser>
         ),
     },
