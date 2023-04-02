@@ -29,8 +29,7 @@ function Media() {
     return (
         <>
             <Header activePage="media"></Header>
-            <div className="media-body body-fheader-fsidebar">
-                <div className="media-menu">
+            <div className="media-menu">
                     <div className="p-3">
                         <ul className="space-y-2">
                             <li>
@@ -57,6 +56,7 @@ function Media() {
                         </ul>
                     </div>
                 </div>
+            <div className="media-body body-fheader-fsidebar">
                 <Toaster position="top-center" reverseOrder={false}></Toaster>
                 <div>{pages[activeMenu]}</div>
             </div>

@@ -16,7 +16,7 @@
 }
 .ml-img-data {
     padding: 30px 50px;
-    @apply h-[70vh] overflow-y-auto;
+    @apply h-[76vh] overflow-y-auto;
 }
 .ml-img-info {
     width: 100%;
@@ -53,7 +53,7 @@
     position: absolute;
     bottom: 0px;
     width: 100%;
-    padding: 20px 10px;
+    padding: 20px 40px;
     color: white;
     background-color: rgba(0, 0, 0, 0.58);
     font-weight: 400;
@@ -62,6 +62,14 @@
 .ml-img-info:hover > .btn span,
 .ml-img-info:hover > .title {
     display: block;
+}
+.ml-img-info:hover > .title {
+    display: block;
+    text-overflow: ellipsis;
+
+    /* Needed to make it work */
+    overflow: hidden;
+    white-space: nowrap;
 }
 .ml-error {
     text-align: center;

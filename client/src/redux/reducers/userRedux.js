@@ -29,6 +29,14 @@ const userSlice = createSlice({
             state.currentUser.token = action.payload.token;
             state.isAuthenticated = true;
         },
+        updateData: (state, action) => {
+            state.currentUser.username = action.payload.username;
+            state.currentUser.email = action.payload.email;
+            state.currentUser.firstName = action.payload.firstName;
+            state.currentUser.lastName = action.payload.lastName;
+            state.currentUser.profile = action.payload?.profile?.secureUrl;
+            state.isAuthenticated = true;
+        },
         loginFailure: (state) => {
             state.isFetching = false;
             state.error = true;
@@ -45,5 +53,5 @@ const userSlice = createSlice({
     },
 });
 
-export const { loginStart, loginSuccess, loginFailure, logout } = userSlice.actions;
+export const { loginStart, updateData, loginSuccess, loginFailure, logout } = userSlice.actions;
 export default userSlice.reducer;

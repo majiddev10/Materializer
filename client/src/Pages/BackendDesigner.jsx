@@ -7,6 +7,7 @@ import "../Styles/backendDesigner.css";
 import DB from "./BackendDesigner/DB";
 import Collection from "./BackendDesigner/Collection";
 import Apis from "./BackendDesigner/Apis";
+import FooterBar from "../Components/FooterBar";
 
 function BackendDesigner() {
     const [activeMenu, setActiveMenu] = useState("database");
@@ -31,8 +32,7 @@ function BackendDesigner() {
     return (
         <>
             <Header activePage="backend"></Header>
-            <div className="backend-body body-fheader-fsidebar">
-                <div className="backend-menu">
+            <div className="backend-menu">
                     <div className="p-3">
                         <ul className="space-y-2">
                             <li>
@@ -68,8 +68,10 @@ function BackendDesigner() {
                         </ul>
                     </div>
                 </div>
+            <div className="backend-body body-fheader-fsidebar">
                 <div>{pages[activeMenu]}</div>
             </div>
+            <FooterBar/>
         </>
     );
 }

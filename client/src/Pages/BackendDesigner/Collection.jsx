@@ -1,9 +1,13 @@
-import React from 'react'
+import React from "react";
+import CollectionDynamicForm from "../../Components/CollectionDynamicForm";
 
 function Collection() {
-  return (
-    <div>Collection</div>
-  )
+    return (
+        <>
+            <h1>Collections</h1>
+            <CollectionDynamicForm />
+        </>
+    );
 }
 
-export default Collection
+export default Collection;

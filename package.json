@@ -21,9 +21,9 @@
   },
   "homepage": "https://github.com/Abdul-Majid10/Materializer#readme",
   "engines": {
-    "node": "18.14.1"
+    "node": "18.14.*"
   },
-  "npm": "9.5.0",
+  "npm": "9.6.*",
   "dependencies": {
     "bcrypt": "^5.1.0",
     "cloudinary": "^1.35.0",

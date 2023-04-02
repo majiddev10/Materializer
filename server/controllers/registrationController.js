@@ -201,11 +201,13 @@ export async function updateUser(req, res) {
                 }
             }
             // update the data
-            UserModel.updateOne({ _id: userId }, body, function (err, data) {
+            UserModel.findOneAndUpdate({ _id: userId }, body, { returnOriginal: false }, function (err, data) {
                 if (err) throw err;
 
                 if(req.file) unlinkFile(req.file.path);
-                return res.status(201).send({ msg: "Record Updated...!" });
+
+                const { password, ...rest } = Object.assign({}, data.toJSON())
+                return res.status(201).send({ msg: "Record Updated...!", ...rest });
             });
         } else {
             if(req.file) unlinkFile(req.file.path);

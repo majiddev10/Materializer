@@ -50,7 +50,6 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     },
 }));
 
-
 function ImageUploader(props) {
     const [files, setFiles] = useState([]);
     const { currentUser } = useSelector((state) => state.user);
@@ -65,7 +64,7 @@ function ImageUploader(props) {
         e.preventDefault();
         if (e.target.classList.contains("dropzone")) {
             e.target.classList.add("dragover");
-          }
+        }
     };
     const hanbleDragLeave = (e) => {
         e.preventDefault();
@@ -102,20 +101,20 @@ function ImageUploader(props) {
 
     return (
         <>
-        <div className="ml-header">
-                 <h1 className="ml">Images Uploader</h1>
-                 <div className="ml-header-content">
-                     <Search className="shadow-md">
-                         <SearchIconWrapper>
-                             <SearchIcon />
-                         </SearchIconWrapper>
-                         <StyledInputBase
-                             placeholder="Search…"
-                             inputProps={{ "aria-label": "search" }}
-                         />
-                     </Search>
-                 </div>
-             </div>
+            <div className="ml-header">
+                <h1 className="ml">Images Uploader</h1>
+                <div className="ml-header-content">
+                    <Search className="shadow-md">
+                        <SearchIconWrapper>
+                            <SearchIcon />
+                        </SearchIconWrapper>
+                        <StyledInputBase
+                            placeholder="Search…"
+                            inputProps={{ "aria-label": "search" }}
+                        />
+                    </Search>
+                </div>
+            </div>
             <form
                 onDragOver={hanbleDragOver}
                 onDrop={hanbleDrop}
