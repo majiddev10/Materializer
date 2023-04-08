@@ -2,6 +2,7 @@
     gap: 30px;
     padding: 0px 30px ;
     box-shadow: -2px 5px 8px 0px rgba(127,121,121,0.15);
+    z-index: 99;
     @apply flex items-center justify-between fixed top-0 w-full bg-white h-[55px];
 }
 .header-content{

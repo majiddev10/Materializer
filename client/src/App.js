@@ -64,10 +64,50 @@ const router = createBrowserRouter([
         ),
     },
     {
+        path: "/collection/database",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="database"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection/collections",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="collections"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection/apis",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="apis"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
         path: "/media",
         element: (
             <AuthorizeUser>
                 <Media />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/media/gallery",
+        element: (
+            <AuthorizeUser>
+                <Media page="gallery"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/media/uploader",
+        element: (
+            <AuthorizeUser>
+                <Media page="uploader"/>
             </AuthorizeUser>
         ),
     },

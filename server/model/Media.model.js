@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 export const MediaSchema = new mongoose.Schema({
     username: {
         type: String,
-        required: [true, "Please provide unique Username"],
+        required: [true, "username must required"],
     },
     project: {type: String, default: 'default'},
     title: String,

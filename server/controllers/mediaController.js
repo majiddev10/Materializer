@@ -9,7 +9,8 @@ function genrateRandomHash() {
 
 export async function upload(req, res) {
     try {
-        const { username, project = "default" } = req.body;
+        const {username} = req.user;
+        const { project = "default" } = req.body;
         let data = [];
         let body = req.body;
         if (req.files.length) {
@@ -21,7 +22,7 @@ export async function upload(req, res) {
                 if (response) {
                     unlinkFile(file.path);
                     let newData = {
-                        username: body.username,
+                        username: username,
                         title: response.original_filename,
                         image: { publicId: response.public_id, secureUrl: response.secure_url },
                     };
@@ -93,9 +94,8 @@ export async function getMedia(req, res) {
 }
 
 export async function getSearchedMedia(req, res) {
-    const { username } = req.params;
-    const { project, query } = req.body;
-
+    const { username } = req.user;
+    const { project, query } = req.params;
     let queryArr = project ? ["default", project] : ["default"];
 
     try {
@@ -120,8 +120,8 @@ export async function getSearchedMedia(req, res) {
 }
 
 export async function getAllMedia(req, res) {
-    const { username } = req.params;
-    const { project } = req.body;
+    const { username } = req.user;
+    const { project } = req.body; //should verify because get request body is empty.
 
     let queryArr = project ? ["default", project] : ["default"];
 

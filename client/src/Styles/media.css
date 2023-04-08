@@ -27,12 +27,19 @@
     transition-property: filter;
     transition-duration: 0.5s;
 }
+.copy-icon:hover{
+    color: #0ea70e;
+}
 .ml-img-info:hover > .imgbox {
     filter: brightness(60%);
 }
 .imgbox img {
     width: 100%;
     height: 100%;
+}
+
+.imgbox {
+    min-height: 150px;
 }
 .btn {
     position: absolute;
@@ -53,7 +60,7 @@
     position: absolute;
     bottom: 0px;
     width: 100%;
-    padding: 20px 40px;
+    padding: 10px 40px;
     color: white;
     background-color: rgba(0, 0, 0, 0.58);
     font-weight: 400;

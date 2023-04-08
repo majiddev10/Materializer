@@ -20,8 +20,8 @@ MediaRouter.route('/upload').post(Auth, upload.any(), mediaController.upload); /
 MediaRouter.route('/delete/:id').post(Auth,mediaController.deleteMedia); // delete media
 
 /** GET Methods */
-MediaRouter.route('/:id/').get(Auth, mediaController.getMedia) // get one media
-MediaRouter.route('/search/:username').get(Auth, mediaController.getSearchedMedia) // search media
-MediaRouter.route('/all/:username').get(Auth , mediaController.getAllMedia) // get all media of that user
+MediaRouter.route('/getById/:id/').get(Auth, mediaController.getMedia) // get one media
+MediaRouter.route('/search').get(Auth, mediaController.getSearchedMedia) // search media
+MediaRouter.route('/all').get(Auth , mediaController.getAllMedia) // get all media of that user
 
 export default MediaRouter;

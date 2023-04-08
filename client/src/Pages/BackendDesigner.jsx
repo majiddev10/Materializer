@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Components/Header";
 import StorageIcon from "@mui/icons-material/Storage";
 import LinkIcon from "@mui/icons-material/Link";
@@ -8,9 +8,11 @@ import DB from "./BackendDesigner/DB";
 import Collection from "./BackendDesigner/Collection";
 import Apis from "./BackendDesigner/Apis";
 import FooterBar from "../Components/FooterBar";
+import { Toaster } from "react-hot-toast";
+import { Link } from "react-router-dom";
 
-function BackendDesigner() {
-    const [activeMenu, setActiveMenu] = useState("database");
+function BackendDesigner(props) {
+    const [activePage, setActivePage] = useState(props.page ?? "database");
 
     const pages = {
         database: <DB />,
@@ -18,60 +20,63 @@ function BackendDesigner() {
         apis: <Apis />,
     };
 
-    function handleActiveMenu(e) {
-        setActiveMenu(e.currentTarget.id);
-        const elements = document.querySelectorAll(".backend-menu .side-menu");
+    useEffect(() => {
+        const element = document.querySelectorAll(`.backend-menu .side-menu#${activePage}-page`);
+        if (element.length) element[0].classList.add("active");
 
-        elements.forEach((element) => {
-            element.classList.remove("active");
-        });
+        return () => {
+            const element = document.querySelectorAll(
+                `.backend-menu .side-menu#${activePage}-page`
+            );
+            if (element.length) element[0].classList.remove("active");
+        };
+    }, [activePage]);
 
-        e.currentTarget.classList.add("active");
-    }
+    useEffect(() => {
+        setActivePage(props.page ?? "database");
+    }, [props.page]);
 
     return (
         <>
             <Header activePage="backend"></Header>
+            <Toaster position="top-center" reverseOrder={false}></Toaster>
             <div className="backend-menu">
-                    <div className="p-3">
-                        <ul className="space-y-2">
-                            <li>
-                                <div
-                                    className="side-menu active"
-                                    id="database"
-                                    title="database"
-                                    onClick={(e) => handleActiveMenu(e)}>
+                <div className="p-3">
+                    <ul className="space-y-2">
+                        <li>
+                            <Link to={"/collection"}>
+                                <div className="side-menu" id="database-page" title="database">
                                     <StorageIcon />
                                     <div className="icons-title">Database</div>
                                 </div>
-                            </li>
-                            <li>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to={"/collection/collections"}>
                                 <div
                                     className="side-menu"
-                                    id="collections"
-                                    title="collections"
-                                    onClick={(e) => handleActiveMenu(e)}>
+                                    id="collections-page"
+                                    title="collections">
                                     <LinkIcon />
                                     <div className="icons-title">Collections</div>
                                 </div>
-                            </li>
-                            <li>
-                                <div
-                                    className="side-menu"
-                                    id="apis"
-                                    title="apis"
-                                    onClick={(e) => handleActiveMenu(e)}>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to={"/collection/apis"}>
+                                <div className="side-menu" id="apis-page" title="apis">
                                     <ApiRoundedIcon />
                                     <div className="icons-title">APIs</div>
                                 </div>
-                            </li>
-                        </ul>
-                    </div>
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
-            <div className="backend-body body-fheader-fsidebar">
-                <div>{pages[activeMenu]}</div>
             </div>
-            <FooterBar/>
+            <div className="backend-body body-fheader-fsidebar">
+                <div>{pages[activePage]}</div>
+            </div>
+            <FooterBar />
         </>
     );
 }

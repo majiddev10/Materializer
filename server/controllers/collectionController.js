@@ -1,0 +1,163 @@
+import CollectionModel from "../model/Collection.model.js";
+
+export async function create(req, res) {
+    try {
+        const {username} = req.user;
+        const {
+            project = "default",
+            database = "default",
+            collectionName,
+            collectionJsonString,
+        } = req.body;
+
+        // Check if a collection with the same name already exists for the same username and project
+        const existingCollection = await CollectionModel.findOne({
+            username,
+            project,
+            collectionName,
+        });
+        if (existingCollection) {
+            return res.status(400).json({
+                error: "A collection with the same name already exists for this user and project",
+            });
+        }
+
+        const newCollection = new CollectionModel({
+            username,
+            project,
+            database,
+            collectionName,
+            collectionJsonString,
+        });
+
+        newCollection
+            .save()
+            .then((collection) => {
+                res.status(201).send({msg: "Collection Created Successfully." ,collection});
+            })
+            .catch((error) => {
+                console.error(error);
+                res.status(500).json({ error: "Internal server error" });
+            });
+    } catch (error) {
+        return res.status(500).send(error);
+    }
+}
+
+export async function deleteCollection(req, res) {
+    const { id } = req.params;
+
+    try {
+        if (!id) return res.status(501).send({ error: "Invalid id" });
+
+        const response = await CollectionModel.findByIdAndDelete(id);
+        if (!response) return res.status(501).send({ error: "Unable to delete Collection" });
+
+        return res.status(204).send({ msg: "Collection deleted sucessfully" });
+    } catch (error) {
+        return res.status(404).send({ error: "Unable to delete Collection" });
+    }
+}
+
+export async function deleteByProject(req, res) {
+    const { username } = req.user;
+    const { project } = req.params;
+
+    try {
+        if (!project) return res.status(501).send({ error: "Invalid project name" });
+        if (!username) return res.status(501).send({ error: "Invalid username" });
+
+        const result = await CollectionModel.deleteMany({ username, project });
+
+        res.status(200).json(result);
+
+        return res.status(204).send({ msg: `Collections for ${project} deleted sucessfully` });
+    } catch (error) {
+        return res.status(404).send({ error: "Unable to delete Collections for project" });
+    }
+}
+
+export async function getCollectionByName(req, res) {
+    const { username  } = req.user;
+    const { collectionName, project} = req.query;
+
+    try {
+        CollectionModel.findOne({ username, project, collectionName }, function (err, data) {
+            if (err) return res.status(500).send({ err });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
+
+            return res.status(200).send(data);
+        });
+    } catch (error) {
+        return res.status(404).send({ error: "Cannot Find Collection Data" });
+    }
+}
+
+export async function getCollection(req, res) {
+    const { id } = req.params;
+
+    try {
+        CollectionModel.findOne({ id }, function (err, data) {
+            if (err) return res.status(500).send({ err });
+            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+
+            return res.status(200).send(data);
+        });
+    } catch (error) {
+        return res.status(404).send({ error: "Cannot Find Collection Data" });
+    }
+}
+
+export async function getCollectionByProject(req, res) {
+    const { username } = req.user;
+    const { project = "default" } = req.body;
+
+    try {
+        if (!username) return res.status(501).send({ error: "Invalid Username" });
+
+        CollectionModel.find({ username, project }, function (err, data) {
+            if (err) return res.status(500).send({ err });
+            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+
+            return res.status(200).send(data);
+        });
+    } catch (error) {
+        return res.status(404).send({ error: "Cannot Find Collection Data" });
+    }
+}
+
+export async function update(req, res) {
+    try {
+        const { username } = req.user;
+        const { id } = req.params;
+        const { project, collectionName, collectionJsonString } = req.body;
+
+        // Check if a collection with the same name already exists for the same username and project
+        const existingCollection = await CollectionModel.findOne({
+            username,
+            project,
+            collectionName,
+        });
+        if (existingCollection) {
+            return res.status(400).json({
+                error: "A collection with the same name already exists for this user and project",
+            });
+        }
+
+        const obj = null;
+
+        if (collectionName && collectionJsonString) {
+            obj = { collectionName, collectionJsonString };
+        } else {
+            obj = collectionName ? { collectionName } : { collectionJsonString };
+        }
+
+        if (!obj) return res.status(401).send({ error: "Nothing to update" });
+
+        const updatedCollection = await CollectionModel.findByIdAndUpdate(id, obj);
+
+        res.status(200).json({msg: "Collection updated Successfully." ,updatedCollection});
+    } catch (error) {
+        return res.status(501).send({ error });
+    }
+}

@@ -46,7 +46,7 @@ export default function Register() {
 
     return (
         <div>
-            <Toaster position="top-right" reverseOrder={false}></Toaster>
+            <Toaster position="top-center" reverseOrder={false}></Toaster>
             <div>
                 <div className="flex flex-col justify-center items-center h-screen">
                     <div className="signUp-form">
