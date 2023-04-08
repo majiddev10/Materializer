@@ -54,6 +54,8 @@ export async function profileValidation(values){
 function passwordVerify(errors = {}, values){
     /* eslint-disable no-useless-escape */
     const specialChars = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+    const alphabet = /[a-zA-Z]/;
+    const number = /[0-9]/;
 
     if(!values.password){
         errors.password = toast.error("Password Required...!");
@@ -63,6 +65,10 @@ function passwordVerify(errors = {}, values){
         errors.password = toast.error("Password must be more than 4 characters long");
     }else if(!specialChars.test(values.password)){
         errors.password = toast.error("Password must have special character");
+    }else if(!alphabet.test(values.password)){
+        errors.password = toast.error("Password must have atleast one alphabet character");
+    }else if(!number.test(values.password)){
+        errors.password = toast.error("Password must have atleast one numeric number");
     }
 
     return errors;

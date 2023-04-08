@@ -1,0 +1,30 @@
+.side-menu {
+    @apply block p-1 rounded-md hover:bg-gray-700 transition duration-200 text-center;
+}
+.side-menu.active {
+    @apply bg-gray-700;
+}
+.icons-title{
+    @apply text-[9px];
+}
+.backend-menu, .media-menu{
+    /* /* height: 100%; */
+    position: fixed;
+    top: 55px;
+    left: 0;
+    bottom: 0; 
+    max-width: 82px;
+    @apply bg-gray-800 text-gray-100 h-screen hidden sm:block shadow-lg;
+}
+.body-fheader-fsidebar{
+    margin-left: 82px;
+    margin-top: 57px;
+    flex-grow: 1;
+}
+.body-fsidebar{
+    margin-left: 82px;
+}
+
+.body-fheader{
+    margin-top: 57px;
+}

@@ -11,7 +11,7 @@ import IconButton from "@mui/material/IconButton";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { useDispatch } from "react-redux";
 import { authenticate, login } from "../redux/RegistrationApiCalls";
-import '../css/forms.css';
+import '../Styles/forms.css';
 
 
 export default function Login() {
@@ -60,7 +60,7 @@ export default function Login() {
 
     return (
         <div>
-            <Toaster position="top-right" reverseOrder={false}></Toaster>
+            <Toaster position="top-center" reverseOrder={false}></Toaster>
 
             <div>
                 <div className="flex flex-col justify-center items-center h-screen">
