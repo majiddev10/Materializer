@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { Button, Checkbox, FormControlLabel, MenuItem, TextField } from "@mui/material";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import { collectionAttributesTypes, validateAndGetJson } from "../helper/collectionHelper";
 import { toast } from "react-hot-toast";
 import { red } from "@mui/material/colors";
 import { checkCollectionAlreadyExist, create } from "../redux/CollectionApiCalls";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import QueueOutlinedIcon from '@mui/icons-material/QueueOutlined';
 
 function CollectionDynamicForm() {
     const [currentStep, setCurrentStep] = useState(1);
@@ -102,89 +102,101 @@ function CollectionDynamicForm() {
 
     return (
         <>
-            <form>
+            <form className="collection-form">
                 {currentStep === 1 && (
-                    <div>
+                    <div className="c-collection">
                         <h3>Create Collection</h3>
-                        <TextField
-                            id="collectionName"
-                            name="collectionName"
-                            label="Collection Name"
-                            variant="outlined"
-                            error={collectionNameError}
-                            helperText={collectionNameErrorMessage}
-                            value={collectionName ?? ""}
-                            required
-                            onChange={(e) => handleCollectionNameChange(e)}
-                        />
-                        <Button onClick={() => handleNextCollectionStep()}>Next</Button>
+                        <div className="text-field-box">
+                            <TextField
+                                className="text-field"
+                                id="collectionName"
+                                name="collectionName"
+                                label="Collection Name"
+                                variant="outlined"
+                                error={collectionNameError}
+                                helperText={collectionNameErrorMessage}
+                                value={collectionName ?? ""}
+                                required
+                                onChange={(e) => handleCollectionNameChange(e)}
+                            />
+                        </div>
+                        <div className="btns">
+                            <Button variant="contained" onClick={() => handleNextCollectionStep()}>Next</Button>
+                        </div>
                     </div>
                 )}
                 {currentStep === 2 && (
                     <>
-                        <h3>Add Collection Attributes</h3>
-                        <div>
-                            {schemaAttributes.map((attribute, index) => (
-                                <div key={index}>
-                                    <TextField
-                                        id="name"
-                                        name="name"
-                                        label="Name"
-                                        variant="outlined"
-                                        value={attribute.name}
-                                        required
-                                        onChange={(e) => handleChange(e, index)}
-                                    />
-
-                                    <TextField
-                                        id="type"
-                                        value={attribute.type}
-                                        sx={{ width: 200 }}
-                                        label="Type"
-                                        name="type"
-                                        required
-                                        select
-                                        onChange={(e) => handleChange(e, index)}>
-                                        <MenuItem disabled value={""}>
-                                            {""}
-                                        </MenuItem>
-                                        {collectionAttributesTypes.map((option) => (
-                                            <MenuItem key={option.label} value={option.value}>
-                                                {option.value}
-                                            </MenuItem>
-                                        ))}
-                                    </TextField>
-                                    <FormControlLabel
-                                        control={<Checkbox />}
-                                        checked={attribute.unique}
-                                        label="Unique"
-                                        name="unique"
-                                        onChange={(e) => handleChange(e, index)}
-                                    />
-                                    <FormControlLabel
-                                        control={<Checkbox />}
-                                        checked={attribute.required}
-                                        label="Required"
-                                        name="required"
-                                        onChange={(e) => handleChange(e, index)}
-                                    />
-                                    <span className="bg-white rounded-full shadow-lg p-2">
-                                        <DeleteOutlineOutlinedIcon
-                                            sx={{ color: red["A700"] }}
-                                            onClick={() => removeAttribute(index)}
+                        <div className="c-collection">
+                        <h3>Collection Attributes</h3>
+                            <div>
+                                {schemaAttributes.map((attribute, index) => (
+                                    <div key={index} className="c-att">
+                                        <TextField
+                                            id="name"
+                                            name="name"
+                                            label="Name"
+                                            variant="outlined"
+                                            sx={{ width: 340 }}
+                                            value={attribute.name}
+                                            required
+                                            onChange={(e) => handleChange(e, index)}
                                         />
+
+                                        <TextField
+                                            id="type"
+                                            value={attribute.type}
+                                            sx={{ width: 340 }}
+                                            label="Type"
+                                            name="type"
+                                            required
+                                            select
+                                            onChange={(e) => handleChange(e, index)}>
+                                            <MenuItem disabled value={""}>
+                                                {""}
+                                            </MenuItem>
+                                            {collectionAttributesTypes.map((option) => (
+                                                <MenuItem key={option.label} value={option.value}>
+                                                    {option.value}
+                                                </MenuItem>
+                                            ))}
+                                        </TextField>
+                                        <FormControlLabel
+                                            control={<Checkbox />}
+                                            checked={attribute.unique}
+                                            label="Unique"
+                                            name="unique"
+                                            onChange={(e) => handleChange(e, index)}
+                                        />
+                                        <FormControlLabel
+                                            control={<Checkbox />}
+                                            checked={attribute.required}
+                                            label="Required"
+                                            name="required"
+                                            onChange={(e) => handleChange(e, index)}
+                                        />
+                                        <span className="bg-white rounded-full shadow-lg p-2">
+                                            <DeleteOutlineOutlinedIcon
+                                                sx={{ color: red["A700"] }}
+                                                onClick={() => removeAttribute(index)}
+                                            />
+                                        </span>
+                                    </div>
+                                ))}
+                                <div  className="m-att">
+                                    <span onClick={() => addMoreAttribute()}>
+                                        <QueueOutlinedIcon />{" "}
+                                        Add More Attributes
                                     </span>
                                 </div>
-                            ))}
-                            <span onClick={() => addMoreAttribute()}>
-                                <AddCircleOutlineIcon />
-                                Add More Attributes
-                            </span>
+                            </div>
+                            <div className="btuttons">
+                                <Button variant="contained" color="success" onClick={() => setCurrentStep(currentStep - 1)}>Back</Button>
+                                <Button type="submit" onClick={(e) => handleCreate(e)} variant="contained">
+                                    Create Collection
+                                </Button>
+                            </div>
                         </div>
-                        <Button onClick={() => setCurrentStep(currentStep - 1)}>Back</Button>
-                        <Button type="submit" onClick={(e) => handleCreate(e)} variant="contained">
-                            Create Collection
-                        </Button>
                     </>
                 )}
             </form>

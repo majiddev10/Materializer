@@ -4,8 +4,12 @@ import CollectionDynamicForm from "../../Components/CollectionDynamicForm";
 function Collection() {
     return (
         <>
-            <h1>Collections</h1>
-            <CollectionDynamicForm />
+            <div className="ml-header">
+                <h1 className="ml">Collections</h1>
+            </div>
+            <div className="mb-20">
+                <CollectionDynamicForm />
+            </div>    
         </>
     );
 }
