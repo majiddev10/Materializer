@@ -2,7 +2,7 @@ import { userRequest } from "../middleware/requestMethods";
 import { toast } from "react-hot-toast";
 
 export const upload = async (formData) => {
-    const filesUploadingLoading = toast.loading("Loading...");
+    const filesUploadingLoading = toast.loading("Uploading...");
     try {
         const res = await userRequest.post("/media/upload", formData);
         toast.dismiss(filesUploadingLoading);

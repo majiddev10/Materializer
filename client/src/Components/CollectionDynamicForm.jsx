@@ -50,7 +50,7 @@ function CollectionDynamicForm() {
 
     const handleCreate = async (e) => {
         e.preventDefault();
-        if (schemaAttributes.length) {
+        if (schemaAttributes.length ) {
             const schemaJson = validateAndGetJson(schemaAttributes);
             if (schemaJson) {
                 console.log(schemaJson);
@@ -102,7 +102,7 @@ function CollectionDynamicForm() {
 
     return (
         <>
-            <form>
+            <form onSubmit={(e) => e.preventDefault() }>
                 {currentStep === 1 && (
                     <div>
                         <h3>Create Collection</h3>
