@@ -4,6 +4,7 @@ import { Button } from "@mui/material";
 import { upload } from "../redux/MediaApiCalls";
 import { useNavigate } from "react-router-dom";
 import "../Styles/uploader.css";
+import { toast } from "react-hot-toast";
 
 function ImageUploader(props) {
     const [files, setFiles] = useState([]);
@@ -26,11 +27,28 @@ function ImageUploader(props) {
     };
     const hanbleDrop = (e) => {
         e.preventDefault();
-        setFiles(e.dataTransfer.files);
-        if (e.target.classList.contains("dropzone")) {
-            e.target.classList.remove("dragover");
+        if(checkDropFileTypes(e)){
+            setFiles(e.dataTransfer.files);
+            if (e.target.classList.contains("dropzone")) {
+                e.target.classList.remove("dragover");
+            }
+        }else{
+            toast.error("Please Drop Only Image Files.")
         }
     };
+
+    function checkDropFileTypes(e) {
+        const files = e.dataTransfer.files;
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const fileType = file.type.split("/")[0];
+            if (fileType !== "image") {
+                return false;
+            }
+        }
+        return true;
+    }
 
     const uploadHandler = (e) => {
         e.preventDefault();
@@ -71,7 +89,7 @@ function ImageUploader(props) {
                     onChange={changeHandler}
                 />
                 <CloudUploadOutlinedIcon fontSize="large" />
-                <p>
+                <div>
                     {files.length ? (
                         <div className="select-fils">
                             <span>{files.length} files are selected.</span>
@@ -80,7 +98,7 @@ function ImageUploader(props) {
                     ) : (
                         "Click here or Drag and Drop images here to upload images"
                     )}
-                </p>
+                </div>
             </form>
             <div className="text-center mb-10">
                 {files.length ? (
