@@ -2,6 +2,8 @@ import React from "react";
 import Header from "../Components/Header";
 import FooterBar from "../Components/FooterBar";
 import "../Styles/home.css";
+import CodeOffSharpIcon from '@mui/icons-material/CodeOffSharp';
+import NewspaperSharpIcon from '@mui/icons-material/NewspaperSharp';
 
 function Home() {
     return (
@@ -193,7 +195,7 @@ function Home() {
                     <div className=" flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
                         <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0">
                             <div className="xl:pr-24">
-                                <span className="text-sm font-semibold">Step 1 of 4</span>
+                                <span className="text-sm font-semibold">Step 1 of 7</span>
                                 <h2 className="text-3xl md:text-5xl leading-tight font-bold mt-2 mb-4">
                                     Select your favorite front-end technology
                                 </h2>
@@ -289,7 +291,7 @@ function Home() {
                     <div className=" flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
                         <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0 xl:order-1">
                             <div className="xl:pl-24">
-                                <span className="text-sm font-semibold">Step 2 of 4</span>
+                                <span className="text-sm font-semibold">Step 2 of 7</span>
                                 <h2 className="text-3xl md:text-5xl leading-tight font-bold mt-2 mb-4">
                                     Choose UI Components
                                 </h2>
@@ -339,7 +341,7 @@ function Home() {
                     <div className=" flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
                         <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0">
                             <div className="xl:pr-24">
-                                <span className="text-sm font-semibold">Step 3 of 4</span>
+                                <span className="text-sm font-semibold">Step 3 of 7</span>
                                 <h2 className="text-3xl md:text-5xl leading-tight font-bold mt-2 mb-4">
                                     Customize styles
                                 </h2>
@@ -393,10 +395,10 @@ function Home() {
                         </div>
                     </div>
 
-                    <div className=" flex flex-wrap items-center md:mb-8 xl:mb-24 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
+                    <div className=" flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
                         <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0 xl:order-1">
                             <div className="xl:pl-24">
-                                <span className="text-sm font-semibold">Step 4 of 4</span>
+                                <span className="text-sm font-semibold">Step 4 of 7</span>
                                 <h2 className="text-3xl md:text-5xl leading-tight font-bold  mt-2 mb-4">
                                     Download source code
                                 </h2>
@@ -443,7 +445,238 @@ function Home() {
                             </div>
                         </div>
                     </div>
+                    <div className=" flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
+                        <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0">
+                            <div className="xl:pr-24">
+                                <span className="text-sm font-semibold">Step 5 of 7</span>
+                                <h2 className="text-3xl md:text-5xl leading-tight font-bold mt-2 mb-4">
+                                    Customize styles
+                                </h2>
+                                <p className="mb-6 md:text-lg  leading-loose col-gary">
+                                    A client asks to make the logo bigger? Don't worry! You'll get
+                                    a&nbsp;lot of configuration options to help you customize your
+                                    templates.
+                                </p>
+                                <a
+                                    className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
+                                    href="/editor">
+                                    Try Demo
+                                </a>
+                            </div>
+                        </div>
+                        <div className="relative flex items-center w-full xl:w-1/2 px-4 xl:order-0">
+                            <div className="md:hidden xl:block absolute left-0 top-0 -mt-6 md:-mt-12 xl:-mt-20 ml-3 md:ml-4 xl:-ml-12 h-16 w-12 md:h-24 md:w-24 xl:h-48 xl:w-40 bg-red-400 rounded-tl-[3.75rem] rounded-bl-lg rounded-tr-lg"></div>
+                            <img
+                                className="md:hidden xl:block absolute right-0 xl:left-0 bottom-0 mr-2 md:mr-4 xl:-ml-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
+                                alt=""
+                            />
+
+                            <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
+                            <img
+                                className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
+                                src="/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
+                                alt=""
+                            />
+
+                            <div
+                                className="relative px-4 md:px-12 xl:px-0"
+                                data-poster="/static/video/shuffle/bootstrap/styles-poster.jpg"
+                                data-video="/static/video/shuffle/bootstrap/styles.mp4">
+                                <img
+                                    src="https://shuffle.dev/static/video/shuffle/bootstrap/styles-poster.jpg"
+                                    alt=""
+                                    className="cursor-play rounded-xl shadow-video"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center hover:cursor-pointer">
+                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
+                                    <button className="bg-red-300 group-hover:bg-red-400 rounded-full p-5">
+                                        <img
+                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
+                                            alt=""
+                                            className="h-6"
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center mb-16 md:mb-24 xl:mb-64 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
+                        <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0 xl:order-1">
+                            <div className="xl:pl-24">
+                                <span className="text-sm font-semibold">Step 6 of 7</span>
+                                <h2 className="text-3xl md:text-5xl leading-tight font-bold  mt-2 mb-4">
+                                    Download source code
+                                </h2>
+                                <p className="mb-6 md:text-lg  leading-loose col-gary">
+                                    Click export and download the project with all sources.
+                                    No&nbsp;external dependencies and no vendor lock-in. Smooth
+                                    cooperation guaranteed!
+                                </p>
+                                <a
+                                    className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
+                                    href="/editor">
+                                    Try Demo
+                                </a>
+                            </div>
+                        </div>
+                        <div className="relative flex items-center w-full xl:w-1/2 px-4 xl:order-0">
+                            <div className="absolute right-0 top-0 -mt-6 md:-mt-12 xl:-mt-20 mr-3 md:mr-6 xl:-mr-12 h-16 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 bg-yellow-400 rounded-tr-[3.75rem] rounded-br-lg rounded-tl-lg"></div>
+                            <img
+                                className="absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-blue.svg"
+                                alt=""
+                            />
+
+                            <div
+                                className="relative px-4 md:px-12 xl:px-0"
+                                data-toggle="video-modal"
+                                data-poster="https://static.shuffle.dev/files/video/20230224/export.jpg"
+                                data-video="https://static.shuffle.dev/files/video/20230224/export.mp4">
+                                <img
+                                    src="https://static.shuffle.dev/files/video/20230224/export.jpg"
+                                    alt=""
+                                    className="cursor-play rounded-xl shadow-video"
+                                />
+                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
+                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
+                                    <button className="bg-red-400 group-hover:bg-red-500 rounded-full p-5">
+                                        <img
+                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
+                                            alt=""
+                                            className="h-6"
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex flex-wrap items-center md:mb-8 xl:mb-24 max-w-3xl xl:max-w-none mx-auto xl:-mx-4">
+                        <div className="w-full xl:w-1/2 px-4 flex items-center mb-16 md:mb-24 xl:mb-0">
+                            <div className="xl:pr-24">
+                                <span className="text-sm font-semibold">Step 7 of 7</span>
+                                <h2 className="text-3xl md:text-5xl leading-tight font-bold mt-2 mb-4">
+                                    Select your favorite front-end technology
+                                </h2>
+                                <p className="mb-6 md:text-lg leading-loose col-gary">
+                                    Imagine your colleagues' faces when they see the ease with which
+                                    you work using different front-end technologies.
+                                </p>
+                                <ul>
+                                    <li className="flex mb-3">
+                                        <div className="mr-2">
+                                            <div className="w-6 h-6 flex items-center justify-center rounded-full text-blue-600 border-2 border-blue-600">
+                                                <svg
+                                                    className="w-4 h-4"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M5 13l4 4L19 7"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p>Tailwind CSS</p>
+                                    </li>
+                                    <li className="flex mb-3">
+                                        <div className="mr-2">
+                                            <div className="w-6 h-6 flex items-center justify-center rounded-full text-blue-600 border-2 border-blue-600">
+                                                <svg
+                                                    className="w-4 h-4"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M5 13l4 4L19 7"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p>Material-UI (React)</p>
+                                    </li>
+                                </ul>
+                                <a
+                                    className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
+                                    href="/editor">
+                                    Try Demo
+                                </a>
+                            </div>
+                        </div>
+                        <div className="relative flex items-center w-full xl:w-1/2 px-4">
+                            <div className="md:hidden xl:block absolute left-0 top-0 -mt-6 md:-mt-12 xl:-mt-20 ml-3 md:ml-4 xl:-ml-12 h-16 w-12 md:h-24 md:w-24 xl:h-48 xl:w-40 bg-green-300 rounded-tl-[3.75rem] rounded-bl-lg rounded-tr-lg"></div>
+                            <img
+                                className="md:hidden xl:block absolute right-0 xl:left-0 bottom-0 mr-2 md:mr-4 xl:-ml-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-red.svg"
+                                alt=""
+                            />
+
+                            <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 bg-brand-green rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
+                            <img
+                                className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
+                                src="/vendor/shuffle/img/elements/dots-full-red.svg"
+                                alt=""
+                            />
+
+                            <div
+                                className="relative px-4 md:px-12 xl:px-0"
+                                data-poster="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
+                                data-video="https://static.shuffle.dev/files/select-favorite-tech.mp4">
+                                <img
+                                    src="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
+                                    alt=""
+                                    className="cursor-play rounded-xl shadow-video"
+                                />
+                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
+                                    <div className="group hidden xl:block absolute inset-0 group-hover:bg-gray-500 group-hover:opacity-5"></div>
+                                    <button className="bg-teal-400 group-hover:bg-teal-500 rounded-full p-5">
+                                        <img
+                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
+                                            alt=""
+                                            className="h-6"
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
+
+                <section className="build-app-temp">
+                    <div className="bg-white px-10 py-8 rounded-md">
+                        <div className="max-w-3xl mx-auto text-center">
+                            <div className="mb-[20px]">TOP FEATURES</div>
+                            <h1 className="text-5xl md:text-6xl text-center mb-9 font-bold  leading-tight">Build apps fast.</h1>
+                            <h2 className="max-w-prose mx-auto mb-10 md:text-lg text-center  leading-loose col-gary">Building customizable, and performant content API has never been easier.</h2>
+                        </div>
+                        <div className="open-section">
+                            <div className="sections">
+                                <div><CodeOffSharpIcon fontSize="large" /></div>
+                                <div>
+                                    <h2>Open Source</h2>
+                                    <p className="max-w-prose mx-auto mb-10 md:text-lg leading-loose col-gary">
+                                        Forever. The entire codebase is available on GitHub and maintained by hundreds of contributors.
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="sections">
+                                <div><NewspaperSharpIcon fontSize="large"/></div>
+                                <div>
+                                    <h2>RESTful</h2>
+                                    <p className="max-w-prose mx-auto mb-10 md:text-lg leading-loose col-gary">Consume the API from any client (React, Vue, Angular), mobile apps or even IoT devices, using REST or GraphQL.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <section className="container px-4 mx-auto mb-20">
                     <div className="max-w-3xl mx-auto">
                         <h2 className=" text-5xl md:text-6xl text-center mb-6 font-bold  leading-tight">
