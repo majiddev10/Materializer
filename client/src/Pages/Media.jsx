@@ -1,77 +1,69 @@
-import { Button } from "@mui/material";
-import React, { useState } from "react";
-import { styled, alpha } from "@mui/material/styles";
+import React, { useEffect, useState } from "react";
 import { Toaster } from "react-hot-toast";
 import ImageUploader from "../Components/ImageUploader";
 import MediaGallery from "../Components/MediaGallery";
-import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
-import InputBase from "@mui/material/InputBase";
-import SearchIcon from "@mui/icons-material/Search";
+import Header from "../Components/Header";
+import CloudUploadRoundedIcon from "@mui/icons-material/CloudUploadRounded";
+import CollectionsRoundedIcon from "@mui/icons-material/CollectionsRounded";
+import "../Styles/media.css";
+import FooterBar from "../Components/FooterBar";
+import { Link } from "react-router-dom";
 
-const Search = styled("div")(({ theme }) => ({
-    position: "relative",
-    borderRadius: theme.shape.borderRadius,
-    backgroundColor: alpha(theme.palette.common.white, 0.15),
-    "&:hover": {
-        backgroundColor: alpha(theme.palette.common.white, 0.25),
-    },
-    marginLeft: 0,
-    width: "100%",
-    [theme.breakpoints.up("sm")]: {
-        marginLeft: theme.spacing(1),
-        width: "auto",
-    },
-}));
+function Media(props) {
+    const [activePage, setActivePage] = useState(props.page ?? "gallery");
 
-const SearchIconWrapper = styled("div")(({ theme }) => ({
-    padding: theme.spacing(0, 2),
-    height: "100%",
-    position: "absolute",
-    pointerEvents: "none",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-}));
+    const pages = {
+        gallery: <MediaGallery />,
+        uploader: <ImageUploader />,
+    };
 
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-    color: "inherit",
-    "& .MuiInputBase-input": {
-        padding: theme.spacing(1, 1, 1, 0),
-        // vertical padding + font size from searchIcon
-        paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-        transition: theme.transitions.create("width"),
-        width: "100%",
-        [theme.breakpoints.up("sm")]: {
-            width: "12ch",
-            "&:focus": {
-                width: "20ch",
-            },
-        },
-    },
-}));
+    useEffect(() => {
+        const element = document.querySelectorAll(`.media-menu .side-menu#${activePage}-page`);
+        if (element.length) element[0].classList.add("active");
 
-function Media() {
-    const [show, setShow] = useState(false);
+        return () => {
+            const element = document.querySelectorAll(`.media-menu .side-menu#${activePage}-page`);
+            if (element.length) element[0].classList.remove("active");
+        };
+    }, [activePage]);
+
+    useEffect(() => {
+        setActivePage(props.page ?? "gallery");
+    }, [props.page]);
+
     return (
         <>
-            <div className="flex m-4 text-lg">
-                <h1>Media Library</h1>
-                <Search className="shadow-lg">
-                    <SearchIconWrapper>
-                        <SearchIcon />
-                    </SearchIconWrapper>
-                    <StyledInputBase
-                        placeholder="Search…"
-                        inputProps={{ "aria-label": "search" }}
-                    />
-                </Search>
-                <Button className="m-2" variant="outlined" onClick={()=> setShow(!show)} startIcon={show ? "":<AddPhotoAlternateIcon />}>
-                {show ? `Hide Image Uploader`:`Add New Images`}
-            </Button>
+            <Header activePage="media"></Header>
+            <div className="media-menu">
+                <div className="p-3">
+                    <ul className="space-y-2">
+                        <li>
+                            <Link to={"/media"}>
+                                <div className="side-menu" id="gallery-page" title="Media Gallery">
+                                    <CollectionsRoundedIcon />
+                                    <div className="icons-title">Gallery</div>
+                                </div>
+                            </Link>
+                        </li>
+                        <li>
+                            <Link to={"/media/uploader"}>
+                                <div
+                                    className="side-menu"
+                                    id="uploader-page"
+                                    title="Image Uploader">
+                                    <CloudUploadRoundedIcon />
+                                    <div className="icons-title">Uploader</div>
+                                </div>
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <Toaster position="top-center" reverseOrder={false}></Toaster>
-            {show ? <ImageUploader /> : ""}
-            <MediaGallery />
+            <div className="media-body body-fheader-fsidebar">
+                <Toaster position="top-center" reverseOrder={false}></Toaster>
+                <div>{pages[activePage]}</div>
+            </div>
+            <FooterBar />
         </>
     );
 }

@@ -26,9 +26,17 @@ export default function AccountMenu() {
     const { currentUser } = useSelector((state) => state.user);
     const dispatch = useDispatch();
 
-    function handleLogout() {
-        dispatch(logout());
-    }
+    const handleLogout = () => dispatch(logout());
+
+    const getUserNameLabel = () => {
+        if (currentUser.firstName && currentUser.lastName) {
+            return currentUser.firstName + " " + currentUser.lastName;
+        } else if (currentUser.firstName || currentUser.lastName) {
+            return currentUser.firstName ? currentUser.firstName : currentUser.lastName;
+        }
+        return currentUser.username;
+    };
+
     return (
         <>
             <Box sx={{ display: "flex", alignItems: "center", textAlign: "center" }}>
@@ -37,10 +45,7 @@ export default function AccountMenu() {
                         <img src={currentUser?.profile ?? avatar} alt="header-profile" />
                     </div>
                     <span className="profile-content">
-                        <i>
-                            {currentUser?.firstName + " " + currentUser?.lastName ??
-                                currentUser?.username}
-                        </i>{" "}
+                        <i>{getUserNameLabel()}</i>{" "}
                         <span className="one-line-text">{currentUser?.email}</span>
                     </span>
                 </div>

@@ -1,4 +1,4 @@
-import { loginFailure, loginStart, loginSuccess } from "./reducers/userRedux";
+import { loginFailure, loginStart, loginSuccess, updateData } from "./reducers/userRedux";
 import { publicRequest, userRequest } from "../middleware/requestMethods";
 import { toast } from "react-hot-toast";
 
@@ -91,12 +91,13 @@ export const resetPassword = async ({ username, password }) => {
     }
 };
 
-export const updateUser = async (params) => {
+export const updateUser = async (dispatch, params) => {
     let updating = toast.loading("Updating");
     try {
         const res = await userRequest.put("/registration/updateuser", params);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Account Updated");
+        dispatch(updateData(res.data));
         return Promise.resolve(res);
     } catch (error) {
         toast.dismiss(updating);

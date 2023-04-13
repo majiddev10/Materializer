@@ -4,23 +4,38 @@ import { useSelector } from "react-redux";
 import Menu from "./Menu";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
-import '../css/header.css';
+import "../Styles/header.css";
 
-function Header() {
+function Header(props) {
     const { currentUser } = useSelector((state) => state.user);
     return (
         <div className="page-header">
-            <Link className="header-content" to='/'>
+            <Link className="header-content" to="/">
                 <img src={Logo} alt="logo" className="w-12" />
                 <h1 className="uppercase text-3xl font-bold">Materializer</h1>
             </Link>
             <div className="header-menu">
-                <Button variant="elevated">Home</Button>
-                <Button variant="elevated">Database</Button>
-                <Button variant="elevated">Collections</Button>
-                <Button variant="elevated">Apis</Button>
-                <Button variant="elevated">Designer</Button>
-                <Button variant="elevated">Exports</Button>
+                <Button className={props?.activePage === "home" ? "active" : ""} variant="elevated">
+                    <Link to="/">Home</Link>
+                </Button>
+                <Button
+                    className={props?.activePage === "projects" ? "active" : ""}
+                    variant="elevated">
+                    <Link to="/projects">Projects</Link>
+                </Button>
+                <Button
+                    className={props?.activePage === "media" ? "active" : ""}
+                    variant="elevated">
+                    <Link to="/media">Media Library</Link>
+                </Button>
+                <Button
+                    className={props?.activePage === "backend" ? "active" : ""}
+                    variant="elevated">
+                    <Link to="/collection">Backend Designer</Link>
+                </Button>
+                <Button variant="elevated">
+                    <Link to="/#">Frontend Designer</Link>
+                </Button>
             </div>
             {currentUser?.token ? (
                 <>

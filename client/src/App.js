@@ -10,9 +10,12 @@ import SignUp from "./Pages/SignUp";
 import Profile from "./Pages/Profile";
 import Reset from "./Pages/Reset";
 import Media from "./Pages/Media";
+import Projects from "./Pages/Projects";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
+import BackendDesigner from "./Pages/BackendDesigner";
+
 
 /** root routes */
 const router = createBrowserRouter([
@@ -45,10 +48,66 @@ const router = createBrowserRouter([
         ),
     },
     {
+        path: "/projects",
+        element: (
+            <AuthorizeUser>
+                <Projects />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection/database",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="database"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection/collections",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="collections"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/collection/apis",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="apis"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
         path: "/media",
         element: (
             <AuthorizeUser>
                 <Media />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/media/gallery",
+        element: (
+            <AuthorizeUser>
+                <Media page="gallery"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/media/uploader",
+        element: (
+            <AuthorizeUser>
+                <Media page="uploader"/>
             </AuthorizeUser>
         ),
     },
