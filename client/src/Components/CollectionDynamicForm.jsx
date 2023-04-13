@@ -54,8 +54,6 @@ function CollectionDynamicForm() {
             const schemaJson = validateAndGetJson(schemaAttributes);
             if (schemaJson) {
                 console.log(schemaJson);
-                toast.success("Your json consoled");
-                try {
                     const collectionJsonString = JSON.stringify(schemaJson);
                     const body = {
                         project,
@@ -64,10 +62,7 @@ function CollectionDynamicForm() {
                         collectionJsonString,
                     };
                     const res = await create(body);
-                    res.then(() => navigate("/collection/collections"));
-                } catch (error) {
-                    toast.error("error while creating collection.");
-                }
+                    if (res?.status === 201) navigate("/") 
             }
         } else {
             toast.error("Must Enter atleast one attribute. click on plus (+) icon");

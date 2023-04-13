@@ -21,11 +21,11 @@ export const checkCollectionAlreadyExist = async (data) => {
     const verifying = toast.loading("verifying...");
     try {
         const { project, collectionName } = data;
-        const res = await userRequest.get("/collection/getCollectionByName", {
+        const res = await userRequest.get("/collection/isCollectionExist", {
             params: { project, collectionName },
         });
         toast.dismiss(verifying);
-        if (res.status === 200) {
+        if (res.status === 200 && res.data.exist) {
             toast.error("Collection Already Exist with same name please try diffrent name.");
             return true;
         }

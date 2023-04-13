@@ -14,6 +14,7 @@ CollectionRouter.route('/delete/:id').post(Auth,collectionController.deleteColle
 CollectionRouter.route('/getByProject/:project').get(Auth, collectionController.getCollectionByProject) // return all collections for a project.
 CollectionRouter.route('/get/:id').get(Auth, collectionController.getCollection) // return signle record
 CollectionRouter.route('/getCollectionByName').get(Auth, collectionController.getCollectionByName) // return signle record
+CollectionRouter.route('/isCollectionExist').get(Auth, collectionController.isCollectionExist) // return signle record
 
 /** PUT Methods */
 CollectionRouter.route('/update/:id').put( Auth,collectionController.update); // Update single collection(record) by id

@@ -93,6 +93,22 @@ export async function getCollectionByName(req, res) {
     }
 }
 
+export async function isCollectionExist(req, res) {
+    const { username  } = req.user;
+    const { collectionName, project} = req.query;
+
+    try {
+        CollectionModel.findOne({ username, project, collectionName }, function (err, data) {
+            if (err) return res.status(500).send({ err });
+            if (!data) return res.status(200).send({ exist: false });
+
+            return res.status(200).send( {exist: true});
+        });
+    } catch (error) {
+        return res.status(404).send({ error: "Cannot Find Collection Data" });
+    }
+}
+
 export async function getCollection(req, res) {
     const { id } = req.params;
 
