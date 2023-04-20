@@ -10,7 +10,7 @@ function genrateRandomHash() {
 export async function upload(req, res) {
     try {
         const {username} = req.user;
-        const { project = "default" } = req.body;
+        const { project = "demo" } = req.body;
         let data = [];
         let body = req.body;
         if (req.files.length) {
@@ -82,7 +82,7 @@ export async function getMedia(req, res) {
     const { id } = req.params;
 
     try {
-        MediaModel.findOne({ id }, function (err, data) {
+        MediaModel.findById(id, function (err, data) {
             if (err) return res.status(500).send({ err });
             if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
 
@@ -96,7 +96,7 @@ export async function getMedia(req, res) {
 export async function getSearchedMedia(req, res) {
     const { username } = req.user;
     const { project, query } = req.params;
-    let queryArr = project ? ["default", project] : ["default"];
+    let queryArr = project ? ["demo", project] : ["demo"];
 
     try {
         if (!username) return res.status(501).send({ error: "Invalid Username" });
@@ -123,7 +123,7 @@ export async function getAllMedia(req, res) {
     const { username } = req.user;
     const { project } = req.body; //should verify because get request body is empty.
 
-    let queryArr = project ? ["default", project] : ["default"];
+    let queryArr = project ? ["demo", project] : ["demo"];
 
     try {
         if (!username) return res.status(501).send({ error: "Invalid Username" });

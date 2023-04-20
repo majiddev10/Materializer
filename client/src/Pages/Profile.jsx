@@ -32,7 +32,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function Profile() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const [open, setOpen] = React.useState(false);
+    const [open, setOpen] = useState(false);
     const { currentUser } = useSelector((state) => state.user);
     const username = currentUser?.username;
     username || navigate("/");

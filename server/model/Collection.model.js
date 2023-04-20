@@ -5,8 +5,8 @@ export const CollectionSchema = new mongoose.Schema({
         type: String,
         required: [true, "Please provide unique Username"],
     },
-    project: { type: String, default: "default" },
-    database: { type: String, default: "default" },
+    project: { type: String, default: "demo" },
+    database: { type: String, default: "demo" },
     collectionName: { type: String, required: [true, "undefined Collection name not allowed"] },
     collectionJsonString: {
         type: String,

@@ -1,11 +1,11 @@
 import React from "react";
 import CollectionDynamicForm from "../../Components/CollectionDynamicForm";
 
-function Collection() {
+function NewCollection() {
     return (
         <>
             <div className="ml-header">
-                <h1 className="ml">Collections</h1>
+                <h1 className="ml">New Collections</h1>
             </div>
             <div className="mb-20">
                 <CollectionDynamicForm />
@@ -14,4 +14,4 @@ function Collection() {
     );
 }
 
-export default Collection;
+export default NewCollection;

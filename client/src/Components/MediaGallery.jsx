@@ -89,7 +89,7 @@ function MediaGallery() {
     if (error)
         return (
             <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
-                {error.message}
+                {error}
             </h1>
         );
     return response.length ? (

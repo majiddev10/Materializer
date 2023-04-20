@@ -3,25 +3,25 @@ import { createSlice } from "@reduxjs/toolkit";
 const projectSlice = createSlice({
     name: "project",
     initialState: {
-        project: "default",
-        database: "default",
+        project: "demo",
+        database: "demo",
     },
     reducers: {
         setProject: (state, action) => {
             state.project =  action.payload.project;
         },
         unSetProject: (state) => {
-            state.project =  "default";
+            state.project =  "demo";
         },
         setDatabase: (state, action) => {
             state.project =  action.payload.database;
         },
         unSetDatabase: (state) => {
-            state.project =  "default";
+            state.project =  "demo";
         },
         reset: (state) => {
-            state.project =  "default";
-            state.project =  "default";
+            state.project =  "demo";
+            state.project =  "demo";
         },
     },
 });

@@ -5,7 +5,7 @@ export const MediaSchema = new mongoose.Schema({
         type: String,
         required: [true, "username must required"],
     },
-    project: {type: String, default: 'default'},
+    project: {type: String, default: 'demo'},
     title: String,
     public: {type: Boolean, default: false},
     image: {

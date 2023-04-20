@@ -36,7 +36,7 @@ function CollectionDynamicForm() {
             index === i
                 ? e.target.name === "unique" || e.target.name === "required"
                     ? Object.assign({ ...attribute }, { [e.target.name]: e.target.checked })
-                    : Object.assign({ ...attribute }, { [e.target.name]: e.target.value })
+                    : Object.assign({ ...attribute }, { [e.target.name]: e.target.value.replace(/\s+/g, '') })
                 : attribute
         );
         setSchemaAttributes(updatedSchemaAttributes);
@@ -62,7 +62,7 @@ function CollectionDynamicForm() {
                         collectionJsonString,
                     };
                     const res = await create(body);
-                    if (res?.status === 201) navigate("/") 
+                    if (res?.status === 201) navigate("/backend/collections") 
             }
         } else {
             toast.error("Must Enter atleast one attribute. click on plus (+) icon");

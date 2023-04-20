@@ -1,0 +1,145 @@
+import React, { useEffect, useState } from "react";
+import { useFetch } from "../Hooks/useFetch.hook";
+import { userRequest } from "../middleware/requestMethods";
+import {
+    Button,
+    CircularProgress,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    Slide,
+} from "@mui/material";
+import { toast } from "react-hot-toast";
+import "../Styles/collectionDetails.css";
+import { deleteCollection } from "../redux/CollectionApiCalls";
+import { useNavigate, useParams } from "react-router-dom";
+
+const Transition = React.forwardRef(function Transition(props, ref) {
+    return <Slide direction="up" ref={ref} {...props} />;
+});
+
+function CollectionDetails() {
+    const { collectionId } = useParams();
+    const [open, setOpen] = useState(false);
+    const [collectionData, setCollectionData] = useState([]);
+    const [collectionName, setCollectionName] = useState(null);
+    const [rowKeys, setRowKeys] = useState(null);
+    const { response, loading, error } = useFetch(
+        userRequest,
+        `/collection/get/${collectionId}`,
+        "get"
+    );
+
+    const navigate = useNavigate();
+
+    const handleClickOpen = () => {
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+
+    const handleDelete = () => {
+        if (collectionId) {
+            let res = deleteCollection(collectionId);
+            res.then(() => {
+                navigate("/backend/collections");
+                toast.success("Collection Deleted");
+            });
+        } else {
+            toast.success("Error while getting Collection ID.");
+        }
+    };
+
+    useEffect(() => {
+        if (response) {
+            setCollectionName(response?.collectionName);
+            let colData = response?.collectionJsonString;
+            if (colData) {
+                setCollectionData(JSON.parse(colData));
+                setRowKeys(Object.keys(collectionData));
+            }
+        }
+        // eslint-disable-next-line
+    }, [response]);
+
+    const tableRows = rowKeys
+        ? rowKeys.map((key, index) => {
+              return (
+                  <tr key={index}>
+                      <td>{key}</td>
+                      <td>{collectionData[key].type}</td>
+                      <td>{collectionData[key].unique.toString()}</td>
+                      <td>{collectionData[key].required.toString()}</td>
+                  </tr>
+              );
+          })
+        : null;
+
+    if (loading)
+        return (
+            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
+                <CircularProgress />
+            </h1>
+        );
+    if (error)
+        return (
+            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
+                {error}
+            </h1>
+        );
+    return response ? (
+        <>
+            <div className="ml-header">
+                <h3 className="ml">{collectionName}</h3>
+            </div>
+            <div className="collection-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Unique</th>
+                            <th>Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>{collectionData ? tableRows : null}</tbody>
+                </table>
+            </div>
+            <Button variant="contained" color="error" onClick={handleClickOpen}>
+                {" "}
+                Delete Collcetion
+            </Button>
+            <Dialog
+                open={open}
+                TransitionComponent={Transition}
+                keepMounted
+                onClose={handleClose}
+                aria-describedby="alert-dialog-slide-description">
+                <DialogTitle>Delete collection</DialogTitle>
+                <DialogContent>
+                    <DialogContentText id="alert-dialog-slide-description">
+                        Are you sure to delete collection permanatily?
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleDelete} color="error">
+                        Delete
+                    </Button>
+                    <Button onClick={handleClose}>Cancle</Button>
+                </DialogActions>
+            </Dialog>
+        </>
+    ) : (
+        <div className="h-[84vh]">
+            <p className="ml-error h-[84vh] flex justify-center items-center">
+                <i>User have no Collection</i> {".·´¯`(>▂<)´¯`·."}
+            </p>
+        </div>
+    );
+}
+
+export default CollectionDetails;
