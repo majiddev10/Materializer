@@ -13,7 +13,7 @@ export const useFetch = (requestAuthType, url, method, others = {}) => {
             const result = await requestAuthType.request(config);
             setResponse(result.data);
         } catch (error) {
-            setError(error);
+            setError(error?.response?.data?.error ?? error.message);
         } finally {
             setLoading(false);
         }

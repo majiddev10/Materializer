@@ -2,17 +2,19 @@ import React from "react";
 import Header from "../Components/Header";
 import FooterBar from "../Components/FooterBar";
 import "../Styles/home.css";
-import CodeOffSharpIcon from '@mui/icons-material/CodeOffSharp';
-import NewspaperSharpIcon from '@mui/icons-material/NewspaperSharp';
+import CodeOffSharpIcon from "@mui/icons-material/CodeOffSharp";
+import NewspaperSharpIcon from "@mui/icons-material/NewspaperSharp";
+import { useSelector } from "react-redux";
 
 function Home() {
+    const { currentUser } = useSelector((state) => state.user);
     return (
         <>
             <Header activePage="home" />
             <div className="body-fheader home-body">
                 <div className="hp-cr-temp">
                     <div className="hp-hading">
-                        <h1>Create excellent templates in minutes</h1>
+                        <h1>Create excellent MERN Apps in minutes</h1>
                         <h2>
                             Shuffle gives you 7,400+ fully responsive UI components to get you
                             started. You don't have to be a designer to create attractive templates!
@@ -20,7 +22,7 @@ function Home() {
                     </div>
                     <div className="check-btn">
                         <button className="demo-btn">Try Demo</button>
-                        <button className="sign-btn">Sign Up</button>
+                        {currentUser?.token ? null : <button className="sign-btn ">Sign Up</button>}
                     </div>
                     <div className="sp-fream">Supported frameworks</div>
                     <div className="fream">
@@ -653,24 +655,37 @@ function Home() {
                     <div className="bg-white px-10 py-8 rounded-md">
                         <div className="max-w-3xl mx-auto text-center">
                             <div className="mb-[20px]">TOP FEATURES</div>
-                            <h1 className="text-5xl md:text-6xl text-center mb-9 font-bold  leading-tight">Build apps fast.</h1>
-                            <h2 className="max-w-prose mx-auto mb-10 md:text-lg text-center  leading-loose col-gary">Building customizable, and performant content API has never been easier.</h2>
+                            <h1 className="text-5xl md:text-6xl text-center mb-9 font-bold  leading-tight">
+                                Build apps fast.
+                            </h1>
+                            <h2 className="max-w-prose mx-auto mb-10 md:text-lg text-center  leading-loose col-gary">
+                                Building customizable, and performant content API has never been
+                                easier.
+                            </h2>
                         </div>
                         <div className="open-section">
                             <div className="sections">
-                                <div><CodeOffSharpIcon fontSize="large" /></div>
+                                <div>
+                                    <CodeOffSharpIcon fontSize="large" />
+                                </div>
                                 <div>
                                     <h2>Open Source</h2>
                                     <p className="max-w-prose mx-auto mb-10 md:text-lg leading-loose col-gary">
-                                        Forever. The entire codebase is available on GitHub and maintained by hundreds of contributors.
+                                        Forever. The entire codebase is available on GitHub and
+                                        maintained by hundreds of contributors.
                                     </p>
                                 </div>
                             </div>
                             <div className="sections">
-                                <div><NewspaperSharpIcon fontSize="large"/></div>
+                                <div>
+                                    <NewspaperSharpIcon fontSize="large" />
+                                </div>
                                 <div>
                                     <h2>RESTful</h2>
-                                    <p className="max-w-prose mx-auto mb-10 md:text-lg leading-loose col-gary">Consume the API from any client (React, Vue, Angular), mobile apps or even IoT devices, using REST or GraphQL.</p>
+                                    <p className="max-w-prose mx-auto mb-10 md:text-lg leading-loose col-gary">
+                                        Consume the API from any client (React, Vue, Angular),
+                                        mobile apps or even IoT devices, using REST or GraphQL.
+                                    </p>
                                 </div>
                             </div>
                         </div>

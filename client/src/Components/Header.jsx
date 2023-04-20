@@ -31,7 +31,7 @@ function Header(props) {
                 <Button
                     className={props?.activePage === "backend" ? "active" : ""}
                     variant="elevated">
-                    <Link to="/collection">Backend Designer</Link>
+                    <Link to="/backend">Backend Designer</Link>
                 </Button>
                 <Button variant="elevated">
                     <Link to="/#">Frontend Designer</Link>
