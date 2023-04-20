@@ -59,7 +59,6 @@ export async function register(req, res) {
                             const user = new UserModel({
                                 username,
                                 password: hashedPassword,
-                                // profile: profile || '',
                                 email,
                             });
 
@@ -110,7 +109,7 @@ export async function login(req, res) {
                                 username: user.username,
                             },
                             process.env.JWT_SECRET,
-                            { expiresIn: "7d" }
+                            // { expiresIn: "7d" }
                         );
 
                         return res.status(200).send({

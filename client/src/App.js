@@ -56,7 +56,7 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: "/collection",
+        path: "/backend",
         element: (
             <AuthorizeUser>
                 <BackendDesigner />
@@ -64,7 +64,7 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: "/collection/database",
+        path: "/backend/database",
         element: (
             <AuthorizeUser>
                 <BackendDesigner page="database"/>
@@ -72,7 +72,15 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: "/collection/collections",
+        path: "/backend/collection/new",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="newcollection"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/backend/collections",
         element: (
             <AuthorizeUser>
                 <BackendDesigner page="collections"/>
@@ -80,7 +88,15 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: "/collection/apis",
+        path: "/backend/collection/:collectionId",
+        element: (
+            <AuthorizeUser>
+                <BackendDesigner page="collectionDetails"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "backend/apis",
         element: (
             <AuthorizeUser>
                 <BackendDesigner page="apis"/>

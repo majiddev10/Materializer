@@ -4,8 +4,8 @@ export async function create(req, res) {
     try {
         const {username} = req.user;
         const {
-            project = "default",
-            database = "default",
+            project = "demo",
+            database = "demo",
             collectionName,
             collectionJsonString,
         } = req.body;
@@ -110,14 +110,20 @@ export async function isCollectionExist(req, res) {
 }
 
 export async function getCollection(req, res) {
+    const user = req.user;
     const { id } = req.params;
 
     try {
-        CollectionModel.findOne({ id }, function (err, data) {
+        CollectionModel.findById( id , function (err, data) {
             if (err) return res.status(500).send({ err });
             if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
 
-            return res.status(200).send(data);
+            if(data.username === user.username){
+                return res.status(200).send(data);
+            }else{
+                return res.status(501).send({ error: "You are not Authorized for this collection." });
+            }
+
         });
     } catch (error) {
         return res.status(404).send({ error: "Cannot Find Collection Data" });
@@ -126,7 +132,7 @@ export async function getCollection(req, res) {
 
 export async function getCollectionByProject(req, res) {
     const { username } = req.user;
-    const { project = "default" } = req.body;
+    const { project = "demo" } = req.body;
 
     try {
         if (!username) return res.status(501).send({ error: "Invalid Username" });
