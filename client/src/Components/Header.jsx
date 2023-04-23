@@ -18,24 +18,28 @@ function Header(props) {
                 <Button className={props?.activePage === "home" ? "active" : ""} variant="elevated">
                     <Link to="/">Home</Link>
                 </Button>
-                <Button
-                    className={props?.activePage === "projects" ? "active" : ""}
-                    variant="elevated">
-                    <Link to="/projects">Projects</Link>
-                </Button>
-                <Button
-                    className={props?.activePage === "media" ? "active" : ""}
-                    variant="elevated">
-                    <Link to="/media">Media Library</Link>
-                </Button>
-                <Button
-                    className={props?.activePage === "backend" ? "active" : ""}
-                    variant="elevated">
-                    <Link to="/backend">Backend Designer</Link>
-                </Button>
-                <Button variant="elevated">
-                    <Link to="/#">Frontend Designer</Link>
-                </Button>
+                {currentUser?.token ? (
+                    <>
+                        <Button
+                            className={props?.activePage === "projects" ? "active" : ""}
+                            variant="elevated">
+                            <Link to="/projects">Projects</Link>
+                        </Button>
+                        <Button
+                            className={props?.activePage === "media" ? "active" : ""}
+                            variant="elevated">
+                            <Link to="/media">Media Library</Link>
+                        </Button>
+                        <Button
+                            className={props?.activePage === "backend" ? "active" : ""}
+                            variant="elevated">
+                            <Link to="/backend">Backend Designer</Link>
+                        </Button>
+                        <Button variant="elevated">
+                            <Link to="/#">Frontend Designer</Link>
+                        </Button>
+                    </>
+                ) : null}
             </div>
             {currentUser?.token ? (
                 <>
