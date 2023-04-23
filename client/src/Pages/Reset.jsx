@@ -126,7 +126,7 @@ export default function Reset() {
                                     }}
                                 />
                                 <Button variant="contained" type="submit">
-                                    Register
+                                    Reset
                                 </Button>
                             </div>
 

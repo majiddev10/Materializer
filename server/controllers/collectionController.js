@@ -46,11 +46,12 @@ export async function create(req, res) {
 
 export async function deleteCollection(req, res) {
     const { id } = req.params;
+    const { username } = req.user;
 
     try {
         if (!id) return res.status(501).send({ error: "Invalid id" });
 
-        const response = await CollectionModel.findByIdAndDelete(id);
+        const response = await CollectionModel.findOneAndDelete({ _id: id, username });
         if (!response) return res.status(501).send({ error: "Unable to delete Collection" });
 
         return res.status(204).send({ msg: "Collection deleted sucessfully" });
@@ -68,8 +69,7 @@ export async function deleteByProject(req, res) {
         if (!username) return res.status(501).send({ error: "Invalid username" });
 
         const result = await CollectionModel.deleteMany({ username, project });
-
-        res.status(200).json(result);
+        if (!result) return res.status(501).send({ error: "Unable to delete Collections" });
 
         return res.status(204).send({ msg: `Collections for ${project} deleted sucessfully` });
     } catch (error) {
@@ -132,10 +132,11 @@ export async function getCollection(req, res) {
 
 export async function getCollectionByProject(req, res) {
     const { username } = req.user;
-    const { project = "demo" } = req.body;
+    const { project } = req.query;
 
     try {
         if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!project) return res.status(501).send({ error: "Invalid PROJECT" });
 
         CollectionModel.find({ username, project }, function (err, data) {
             if (err) return res.status(500).send({ err });

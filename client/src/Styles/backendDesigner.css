@@ -7,7 +7,7 @@
 .icons-title{
     @apply text-[9px];
 }
-.backend-menu, .media-menu{
+.backend-menu, .media-menu, .project-menu{
     /* /* height: 100%; */
     position: fixed;
     top: 55px;
@@ -28,33 +28,33 @@
 .body-fheader{
     margin-top: 57px;
 }
-.collection-form{
+.collection-form, .project-form{
     margin: 10px 100px;
     border-radius: 5px;
     border: 1px solid rgb(209, 208, 208);
 }
-.c-collection{
+.c-collection, .c-project{
     display: flex;
     flex-direction: column;
     gap: 50px;
     justify-content: space-between;
 }
-.c-collection h3{
+.c-collection h3, .c-project h3{
     width: 100%;
     font-size: large;
     font-weight: 500;
     padding: 3px 10px;
     background-color:  rgba(0, 0, 0, 0.1);
 }
-.c-collection .text-field-box{
+.c-collection .text-field-box, .c-project .text-field-box{
     display: flex;
     justify-content: center;
     padding: 0px 10px;
 }
-.c-collection .text-field{
+.c-collection .text-field, .c-project .text-field{
     width: 90%;
 }
-.c-collection .btns{
+.c-collection .btns, .c-project .btns{
     width: 100%;
     padding: 10px;
     display: flex;
@@ -62,7 +62,7 @@
     justify-content: flex-end;
     background-color:  rgba(0, 0, 0, 0.1);
 }
-.c-collection .btuttons{
+.c-collection .buttons, .c-project .buttons{
     width: 100%;
     padding: 10px;
     display: flex;
@@ -70,18 +70,18 @@
     justify-content: space-between;
     background-color:  rgba(0, 0, 0, 0.1);
 }
-.c-collection .c-att{
+.c-collection .c-att,.c-project .c-att{
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 50px;
     padding: 5px 20px;
 }
-.c-collection .m-att{
+.c-collection .m-att, .c-project .m-att{
     text-align: center;
     margin-top: 30px;
 }
-.c-collection .m-att span{
+.c-collection .m-att span, .c-project .m-att span{
     cursor: pointer;
     padding: 5px 10px;
     border-radius: 5px;
@@ -91,6 +91,6 @@
     transition-property:background-color ;
     transition-duration: 0.2s;
 }
-.c-collection .m-att span:hover{
+.c-collection .m-att span:hover, .c-project .m-att span:hover{
     background-color: rgba(0, 0, 0, 0.2);
 }

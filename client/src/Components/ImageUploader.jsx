@@ -8,6 +8,7 @@ import { toast } from "react-hot-toast";
 
 function ImageUploader(props) {
     const [files, setFiles] = useState([]);
+    const [enableBtn , setEnableBtn] = useState(false)
     const navigate = useNavigate();
 
     const changeHandler = (e) => {
@@ -58,8 +59,10 @@ function ImageUploader(props) {
             for (let file in files) {
                 formData.append(file, files[file]);
             }
+            setEnableBtn(true)
             upload(formData)
                 .then((res) => {
+                    setEnableBtn(false)
                     navigate("/media");
                 })
                 .catch((err) => {
@@ -102,12 +105,10 @@ function ImageUploader(props) {
             </form>
             <div className="text-center mb-10">
                 {files.length ? (
-                    <Button variant="contained" className="center" onClick={uploadHandler}>
+                    <Button variant="contained" className="center" disabled={enableBtn} onClick={uploadHandler}>
                         Upload Images
                     </Button>
-                ) : (
-                    ""
-                )}
+                ) : null}
             </div>
             <div className="mb-20">
                 <div>
@@ -125,9 +126,7 @@ function ImageUploader(props) {
                                 })}
                             </ul>
                         </>
-                    ) : (
-                        ""
-                    )}
+                    ) : null}
                 </div>
             </div>
         </>
