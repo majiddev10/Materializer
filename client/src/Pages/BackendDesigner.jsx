@@ -1,33 +1,29 @@
 import React, { useEffect, useState } from "react";
+import { Toaster } from "react-hot-toast";
+import { Link } from "react-router-dom";
 import Header from "../Components/Header";
-import StorageIcon from "@mui/icons-material/Storage";
 import LinkIcon from "@mui/icons-material/Link";
 import ApiRoundedIcon from "@mui/icons-material/ApiRounded";
-import "../Styles/backendDesigner.css";
-import DB from "./BackendDesigner/DB";
 import NewCollection from "./BackendDesigner/NewCollection";
 import Apis from "./BackendDesigner/Apis";
 import FooterBar from "../Components/FooterBar";
-import AddLinkIcon from '@mui/icons-material/AddLink';
-import { Toaster } from "react-hot-toast";
-import { Link } from "react-router-dom";
+import AddLinkIcon from "@mui/icons-material/AddLink";
 import CollectionList from "../Components/CollectionList";
 import CollectionDetails from "../Components/CollectionDetails";
+import "../Styles/backendDesigner.css";
 
 function BackendDesigner(props) {
-    const [activePage, setActivePage] = useState(props.page ?? "database");
+    const [activePage, setActivePage] = useState(props.page ?? "collections");
 
     const pages = {
-        database: <DB />,
-        collections: <CollectionList/>,
+        collections: <CollectionList />,
         newcollection: <NewCollection />,
         collectionDetails: <CollectionDetails />,
         apis: <Apis />,
     };
 
     useEffect(() => {
-
-        let newactivePage = activePage === "collectionDetails" ? "collections" : activePage
+        let newactivePage = activePage === "collectionDetails" ? "collections" : activePage;
         const element = document.querySelectorAll(`.backend-menu .side-menu#${newactivePage}-page`);
         if (element.length) element[0].classList.add("active");
 
@@ -40,7 +36,7 @@ function BackendDesigner(props) {
     }, [activePage]);
 
     useEffect(() => {
-        setActivePage(props.page ?? "database");
+        setActivePage(props.page ?? "collections");
     }, [props.page]);
 
     return (
@@ -50,14 +46,6 @@ function BackendDesigner(props) {
             <div className="backend-menu">
                 <div className="p-3">
                     <ul className="space-y-2">
-                        <li>
-                            <Link to={"/backend/database"}>
-                                <div className="side-menu" id="database-page" title="database">
-                                    <StorageIcon />
-                                    <div className="icons-title">Database</div>
-                                </div>
-                            </Link>
-                        </li>
                         <li>
                             <Link to={"/backend/collections"}>
                                 <div

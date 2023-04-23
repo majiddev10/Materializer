@@ -9,7 +9,7 @@ function genrateRandomHash() {
 
 export async function upload(req, res) {
     try {
-        const {username} = req.user;
+        const { username } = req.user;
         const { project = "demo" } = req.body;
         let data = [];
         let body = req.body;
@@ -58,6 +58,7 @@ const unlinkFile = (path) => {
 
 export async function deleteMedia(req, res) {
     const { id } = req.params;
+    const { username } = req.user;
 
     try {
         if (!id) return res.status(501).send({ error: "Invalid id" });
@@ -65,7 +66,7 @@ export async function deleteMedia(req, res) {
         const imgId = media.image.publicId;
         deleteMediaFromStorageServer(imgId);
 
-        const response = await MediaModel.findByIdAndDelete(id);
+        const response = await MediaModel.findOneAndDelete({ _id: id, username });
         if (!response) return res.status(501).send({ error: "Unable to delete media" });
 
         return res.status(204).send({ msg: "Media deleted sucessfully" });
@@ -121,7 +122,7 @@ export async function getSearchedMedia(req, res) {
 
 export async function getAllMedia(req, res) {
     const { username } = req.user;
-    const { project } = req.body; //should verify because get request body is empty.
+    const { project } = req.query;
 
     let queryArr = project ? ["demo", project] : ["demo"];
 

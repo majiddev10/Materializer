@@ -53,7 +53,6 @@ function CollectionDynamicForm() {
         if (schemaAttributes.length ) {
             const schemaJson = validateAndGetJson(schemaAttributes);
             if (schemaJson) {
-                console.log(schemaJson);
                     const collectionJsonString = JSON.stringify(schemaJson);
                     const body = {
                         project,
@@ -185,7 +184,7 @@ function CollectionDynamicForm() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="btuttons">
+                            <div className="buttons">
                                 <Button variant="contained" color="success" onClick={() => setCurrentStep(currentStep - 1)}>Back</Button>
                                 <Button type="submit" onClick={(e) => handleCreate(e)} variant="contained">
                                     Create Collection

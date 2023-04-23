@@ -5,8 +5,9 @@ import morgan from "morgan";
 import connect from "./database/conn.js";
 import RegistrationRouter from "./router/registrationRouter.js";
 import dotenv from "dotenv";
-import MediaRouter from "./router/mediaRoute.js";
-import CollectionRouter from "./router/collectionRoute.js";
+import MediaRouter from "./router/mediaRouter.js";
+import CollectionRouter from "./router/collectionRouter.js";
+import ProjectRouter from "./router/projectRouter.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get("/", (req, res) => {
 app.use("/api/registration", RegistrationRouter);
 app.use("/api/media", MediaRouter);
 app.use("/api/collection", CollectionRouter);
+app.use("/api/project", ProjectRouter);
 
 /** start server only when we have valid connection */
 connect()

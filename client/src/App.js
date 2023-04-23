@@ -51,7 +51,23 @@ const router = createBrowserRouter([
         path: "/projects",
         element: (
             <AuthorizeUser>
-                <Projects />
+                <Projects page="projects"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/project/configs",
+        element: (
+            <AuthorizeUser>
+                <Projects  page="configs"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/project/export",
+        element: (
+            <AuthorizeUser>
+                <Projects  page="export"/>
             </AuthorizeUser>
         ),
     },

@@ -72,8 +72,8 @@ function CollectionDetails() {
                   <tr key={index}>
                       <td>{key}</td>
                       <td>{collectionData[key].type}</td>
-                      <td>{collectionData[key].unique.toString()}</td>
-                      <td>{collectionData[key].required.toString()}</td>
+                      <td>{collectionData[key].unique ? "Yes" : "No"}</td>
+                      <td>{collectionData[key].required ? "Yes" : "No"}</td>
                   </tr>
               );
           })
