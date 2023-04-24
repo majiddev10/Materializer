@@ -47,7 +47,7 @@ function ProjectConfigs() {
         setSchemaAttributes(fillteredAttributes);
     };
     useEffect(() => {
-        if (response?.configs) {
+        if (response?.configs.length) {
             let newArr = response?.configs.map(({ _id, ...rest }) => rest);
             setSchemaAttributes(newArr);
         }
