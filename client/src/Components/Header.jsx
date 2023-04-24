@@ -40,6 +40,11 @@ function Header(props) {
                         </Button>
                     </>
                 ) : null}
+                <Button
+                    className={props?.activePage === "user-guide" ? "active" : ""}
+                    variant="elevated">
+                    <Link to="/user-guide">User Guide</Link>
+                </Button>
             </div>
             {currentUser?.token ? (
                 <>

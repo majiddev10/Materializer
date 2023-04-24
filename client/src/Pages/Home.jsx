@@ -86,7 +86,7 @@ function Home() {
                             <div className="flex flex-wrap -mx-4 mb-12">
                                 <div className="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
                                     <a
-                                        href="https://shuffle.dev/preview?project=82a714eb53269493ca71784f5e48734c12a6f183&amp;page=index.html&amp;screen=top&amp;iframe=1"
+                                        href="http://localhost:3000/"
                                         className="group max-w-sm mx-auto"
                                         rel="noopener">
                                         <img
@@ -104,11 +104,7 @@ function Home() {
                                                         stroke="currentColor"
                                                         viewBox="0 0 24 24"
                                                         xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                                     </svg>
                                                 </sup>
                                             </span>
@@ -117,7 +113,7 @@ function Home() {
                                 </div>
                                 <div className="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
                                     <a
-                                        href="https://shuffle.dev/preview?project=4fc34d72add50bc73243f43686234115b3b2d651&amp;page=index.html&amp;screen=top&amp;iframe=1"
+                                        href="http://localhost:3000/"
                                         className="group max-w-sm mx-auto"
                                         rel="noopener">
                                         <img
@@ -135,11 +131,7 @@ function Home() {
                                                         stroke="currentColor"
                                                         viewBox="0 0 24 24"
                                                         xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                                     </svg>
                                                 </sup>
                                             </span>
@@ -148,7 +140,7 @@ function Home() {
                                 </div>
                                 <div className="w-full lg:w-1/3 px-4">
                                     <a
-                                        href="https://shuffle.dev/preview?project=1a4b4a666b662b883ffc6f5a0a7e11a295bd6f8f&amp;page=index.html&amp;screen=top&amp;iframe=1"
+                                        href="http://localhost:3000/"
                                         className="group max-w-sm mx-auto"
                                         rel="noopener">
                                         <img
@@ -166,11 +158,7 @@ function Home() {
                                                         stroke="currentColor"
                                                         viewBox="0 0 24 24"
                                                         xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                                                     </svg>
                                                 </sup>
                                             </span>
@@ -215,11 +203,7 @@ function Home() {
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
                                                     xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M5 13l4 4L19 7"></path>
+                                                    <path d="M5 13l4 4L19 7"></path>
                                                 </svg>
                                             </div>
                                         </div>
@@ -234,11 +218,7 @@ function Home() {
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
                                                     xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M5 13l4 4L19 7"></path>
+                                                    <path d="M5 13l4 4L19 7"></path>
                                                 </svg>
                                             </div>
                                         </div>
@@ -263,7 +243,7 @@ function Home() {
                             <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 bg-brand-green rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
                             <img
                                 className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
-                                src="/vendor/shuffle/img/elements/dots-full-red.svg"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-red.svg"
                                 alt=""
                             />
 
@@ -304,7 +284,7 @@ function Home() {
                                 </p>
                                 <a
                                     className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
-                                    href="/editor">
+                                    href="http://localhost:3000/">
                                     Try Demo
                                 </a>
                             </div>
@@ -370,7 +350,7 @@ function Home() {
                             <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
                             <img
                                 className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
-                                src="/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
                                 alt=""
                             />
 
@@ -461,7 +441,7 @@ function Home() {
                                 </p>
                                 <a
                                     className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
-                                    href="/editor">
+                                    href="http://localhost:3000/">
                                     Try Demo
                                 </a>
                             </div>
@@ -477,7 +457,7 @@ function Home() {
                             <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
                             <img
                                 className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
-                                src="/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-green.svg?v=2"
                                 alt=""
                             />
 
@@ -575,11 +555,7 @@ function Home() {
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
                                                     xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M5 13l4 4L19 7"></path>
+                                                    <path d="M5 13l4 4L19 7"></path>
                                                 </svg>
                                             </div>
                                         </div>
@@ -594,11 +570,7 @@ function Home() {
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
                                                     xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M5 13l4 4L19 7"></path>
+                                                    <path d="M5 13l4 4L19 7"></path>
                                                 </svg>
                                             </div>
                                         </div>
@@ -607,7 +579,7 @@ function Home() {
                                 </ul>
                                 <a
                                     className="block md:inline-block py-3 px-6 bg-blue-600 hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
-                                    href="/editor">
+                                    href="http://localhost:3000/">
                                     Try Demo
                                 </a>
                             </div>
@@ -623,7 +595,7 @@ function Home() {
                             <div className="hidden md:block xl:hidden absolute right-0 top-0 -mt-4 md:-mt-12 xl:-mt-20 md:mr-6 xl:-mr-12 h-12 w-12 md:h-32 md:w-24 xl:h-48 xl:w-40 bg-brand-green rounded-tr-5xl rounded-br-lg rounded-tl-lg"></div>
                             <img
                                 className="hidden md:block xl:hidden transform rotate-90 absolute left-0 xl:left-auto xl:right-0 bottom-0 ml-2 md:ml-4 xl:-mr-12 -mb-4 md:-mb-8 xl:-mb-20 w-12 h-12 md:w-24 md:h-24 xl:w-56 xl:h-56"
-                                src="/vendor/shuffle/img/elements/dots-full-red.svg"
+                                src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-red.svg"
                                 alt=""
                             />
 

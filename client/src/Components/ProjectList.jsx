@@ -109,12 +109,12 @@ function ProjectList() {
                                 <div>No. of Apis</div>
                             </div>
                             <div>
-                                <span> Avtive Project</span>
-                                <span>Delete Project</span>
+                                <span> Avtive/Deactivate</span>
+                                <span>Delete</span>
                             </div>
                         </li>
                         {response.map((data, index) => (
-                            <li key={data._id}>
+                            <li key={data._id} className={activeProject === data.name ? "ative-project-list" : null}>
                                 <div>
                                     <span>{index + 1}</span>
                                     <div>{data.name}</div>
