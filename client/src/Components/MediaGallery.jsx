@@ -96,7 +96,7 @@ function MediaGallery() {
         <>
             <div className="ml-header">
                 <h1 className="ml">Gallery</h1>
-                <div className="ml-header-content">
+                <div className="ml-header-content hidden">
                     <Search className="shadow-md">
                         <SearchIconWrapper>
                             <SearchIcon />

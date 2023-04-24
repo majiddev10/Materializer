@@ -11,6 +11,7 @@ import Profile from "./Pages/Profile";
 import Reset from "./Pages/Reset";
 import Media from "./Pages/Media";
 import Projects from "./Pages/Projects";
+import UserGuide from "./Pages/UserGuid";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <Home />,
+    },
+    {
+        path: "/user-guide",
+        element: <UserGuide />,
     },
     {
         path: "/register",
