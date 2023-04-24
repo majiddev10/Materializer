@@ -78,7 +78,7 @@ function MediaGallery() {
             fetchData();
         }
         // eslint-disable-next-line
-    }, [deleted]);
+    }, [deleted, project]);
 
     if (loading)
         return (

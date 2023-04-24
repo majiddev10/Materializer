@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { userRequest } from "../middleware/requestMethods";
+import { setProject, unSetProject } from "../redux/reducers/projectRedux";
 import {
     Button,
     CircularProgress,
@@ -16,6 +17,7 @@ import { red } from "@mui/material/colors";
 import { deleteProject } from "../redux/ProjectApiCalls";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import "../Styles/projectCollection.css";
+import { useDispatch, useSelector } from "react-redux";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -26,6 +28,10 @@ function ProjectList() {
     const [selectedIndex, setSelectedIndex] = useState(null);
     const [selectedProject, setSelectedProject] = useState(null);
     const [deleted, setDeleted] = useState("");
+    const { project } = useSelector((state) => state.project);
+    const [activeProject, setActiveProject] = useState(project);
+    const dispatch = useDispatch();
+
     const { response, loading, error, fetchData } = useFetch(
         userRequest,
         `/project/get/all`,
@@ -45,13 +51,18 @@ function ProjectList() {
     };
 
     const activateProject = (projectName) => {
-       //TODO implemantation of  project activation
+        dispatch(setProject({project: projectName}));
+        toast.success(`${projectName} activated.`);
     };
 
     const deactivateProject = (projectName) => {
-        //TODO implemantation of deactivation
+        dispatch(unSetProject());
+        toast.success(` ${projectName} is deactivated and Default demo project is activated.`);
     };
 
+    useEffect(() => {
+        setActiveProject(project);
+    }, [project]);
 
     const handleDelete = (id) => {
         handleClose();
@@ -112,10 +123,10 @@ function ProjectList() {
                                 </div>
                                 <div>
                                     <button
-                                        onClick={() => activateProject(data.name)} //TODO implementation pending 
+                                        onClick={() => activeProject === data.name ? deactivateProject(data.name) : activateProject(data.name)}
                                         title="View Collection Detail"
-                                        className=" text-sm text-gray-500 cursor-pointer underline">
-                                        Active or deactivate
+                                        className={"text-sm text-gray-500 cursor-pointer" + activeProject === data.name ? "ative-project" : "not-active-project"}>
+                                        {activeProject === data.name ? "Deactivate" : "Active"}
                                     </button>
                                     <span
                                         data-id={data._id}
