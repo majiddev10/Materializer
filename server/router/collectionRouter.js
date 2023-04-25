@@ -11,7 +11,7 @@ CollectionRouter.route('/deleteByProject/:project').post(Auth, collectionControl
 CollectionRouter.route('/delete/:id').post(Auth,collectionController.deleteCollection); // delete sigle collection record by collection id
 
 /** GET Methods */
-CollectionRouter.route('/getProjectCollection/').get(Auth, collectionController.getCollectionByProject) // return all collections for a project.
+CollectionRouter.route('/getProjectCollection').get(Auth, collectionController.getCollectionByProject) // return all collections for a project.
 CollectionRouter.route('/get/:id').get(Auth, collectionController.getCollection) // return signle record
 CollectionRouter.route('/getCollectionByName').get(Auth, collectionController.getCollectionByName) // return signle record
 CollectionRouter.route('/isCollectionExist').get(Auth, collectionController.isCollectionExist) // return signle record
@@ -20,3 +20,4 @@ CollectionRouter.route('/isCollectionExist').get(Auth, collectionController.isCo
 CollectionRouter.route('/update/:id').put( Auth,collectionController.update); // Update single collection(record) by id
 
 export default CollectionRouter;
+

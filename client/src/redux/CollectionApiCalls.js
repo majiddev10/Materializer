@@ -79,3 +79,16 @@ export const update = async (body) => {
         });
     }
 };
+
+export const getCollectionByProject = async (project) => {
+    try {
+        const res = await userRequest.get(`/collection/getProjectCollection`, {
+            params: { project },
+        });
+        return Promise.resolve(res);
+    } catch (err) {
+        return Promise.reject({
+            error: err?.response?.data?.error,
+        });
+    }
+};
