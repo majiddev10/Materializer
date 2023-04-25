@@ -5,9 +5,12 @@ import { upload } from "../redux/MediaApiCalls";
 import { useNavigate } from "react-router-dom";
 import "../Styles/uploader.css";
 import { toast } from "react-hot-toast";
+import { useSelector } from "react-redux";
 
 function ImageUploader(props) {
     const [files, setFiles] = useState([]);
+    const [enableBtn, setEnableBtn] = useState(false);
+    const { project } = useSelector((state) => state.project);
     const navigate = useNavigate();
 
     const changeHandler = (e) => {
@@ -27,13 +30,13 @@ function ImageUploader(props) {
     };
     const hanbleDrop = (e) => {
         e.preventDefault();
-        if(checkDropFileTypes(e)){
+        if (checkDropFileTypes(e)) {
             setFiles(e.dataTransfer.files);
             if (e.target.classList.contains("dropzone")) {
                 e.target.classList.remove("dragover");
             }
-        }else{
-            toast.error("Please Drop Only Image Files.")
+        } else {
+            toast.error("Please Drop Only Image Files.");
         }
     };
 
@@ -58,8 +61,11 @@ function ImageUploader(props) {
             for (let file in files) {
                 formData.append(file, files[file]);
             }
+            formData.append("project", project);
+            setEnableBtn(true);
             upload(formData)
                 .then((res) => {
+                    setEnableBtn(false);
                     navigate("/media");
                 })
                 .catch((err) => {
@@ -102,12 +108,14 @@ function ImageUploader(props) {
             </form>
             <div className="text-center mb-10">
                 {files.length ? (
-                    <Button variant="contained" className="center" onClick={uploadHandler}>
+                    <Button
+                        variant="contained"
+                        className="center"
+                        disabled={enableBtn}
+                        onClick={uploadHandler}>
                         Upload Images
                     </Button>
-                ) : (
-                    ""
-                )}
+                ) : null}
             </div>
             <div className="mb-20">
                 <div>
@@ -125,9 +133,7 @@ function ImageUploader(props) {
                                 })}
                             </ul>
                         </>
-                    ) : (
-                        ""
-                    )}
+                    ) : null}
                 </div>
             </div>
         </>

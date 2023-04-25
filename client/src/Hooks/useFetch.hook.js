@@ -7,7 +7,11 @@ export const useFetch = (requestAuthType, url, method, others = {}) => {
 
     const fetchData = async () => {
         try {
-            let config = Object.assign({}, others);
+            let config = {};
+            if (others){
+                let data = Object.assign({}, others);
+                config.params = data;
+            }
             config.url = url;
             config.method = method;
             const result = await requestAuthType.request(config);

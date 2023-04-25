@@ -1,0 +1,160 @@
+import React, { useEffect, useState } from "react";
+import { Button, CircularProgress, TextField } from "@mui/material";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { red } from "@mui/material/colors";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import QueueOutlinedIcon from "@mui/icons-material/QueueOutlined";
+import { userRequest } from "../middleware/requestMethods";
+import { useFetch } from "../Hooks/useFetch.hook";
+import { validateAndGetJson } from "../helper/ProjectHelper";
+import { update } from "../redux/ProjectApiCalls";
+
+function ProjectConfigs() {
+    const { project } = useSelector((state) => state.project);
+    const [projectId, setProjectId] = useState(null);
+
+    const { response, loading, error } = useFetch(userRequest, `/project/configs`, "get", {
+        name: project,
+    });
+
+    const navigate = useNavigate();
+
+    const schemaAttributeTemplate = { key: "", value: "" };
+    const [schemaAttributes, setSchemaAttributes] = useState([schemaAttributeTemplate]);
+
+    const addMoreAttribute = () =>
+        setSchemaAttributes([...schemaAttributes, schemaAttributeTemplate]);
+
+    const handleChange = (e, index) => {
+        const updatedSchemaAttributes = schemaAttributes.map((attribute, i) => {
+            if (index === i) {
+                let name = e.target.name;
+                let value =
+                    name === "key"
+                        ? e.target.value.replace(/\s+/g, "").toUpperCase()
+                        : e.target.value;
+                return Object.assign({ ...attribute }, { [name]: value });
+            }
+            return attribute;
+        });
+        setSchemaAttributes(updatedSchemaAttributes);
+    };
+
+    const removeAttribute = (index) => {
+        const fillteredAttributes = [...schemaAttributes];
+        fillteredAttributes.splice(index, 1);
+        setSchemaAttributes(fillteredAttributes);
+    };
+    useEffect(() => {
+        if (response?.configs.length) {
+            let newArr = response?.configs.map(({ _id, ...rest }) => rest);
+            setSchemaAttributes(newArr);
+        }
+        setProjectId(response?._id);
+    }, [response]);
+
+    const handleUpdate = async (e) => {
+        e.preventDefault();
+        if (schemaAttributes.length) {
+            const projectConfigsStrings = validateAndGetJson(schemaAttributes);
+            if (projectConfigsStrings) {
+                const body = {
+                    id: projectId,
+                    project,
+                    projectConfigsStrings,
+                };
+                const res = await update(body);
+                if (res?.status === 201) navigate(0);
+            }
+        } else {
+            const body = {
+                id: projectId,
+                project,
+                projectConfigsStrings: null,
+            };
+            const res = await update(body);
+            if (res?.status === 201) navigate(0);
+        }
+    };
+
+    if (loading)
+        return (
+            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
+                <CircularProgress />
+            </h1>
+        );
+    if (error)
+        return (
+            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
+                {error}
+            </h1>
+        );
+    return (
+        <>
+            <h1>ENV Configs of Project {project}. </h1>
+            <p>
+                If you want to change configs of other project then activate other project first.{" "}
+                <Link to={"/projects"}>click here</Link>{" "}
+            </p>
+            {response ? (
+                <form className="project-form" onSubmit={(e) => e.preventDefault()}>
+                    <>
+                        <div className="c-project">
+                            <h3>ENV Configs</h3>
+                            <div>
+                                {schemaAttributes.map((attribute, index) => (
+                                    <div key={index} className="c-att">
+                                        <span>{index + 1}</span>
+                                        <TextField
+                                            id="key"
+                                            name="key"
+                                            label="Key"
+                                            variant="outlined"
+                                            sx={{ width: 340 }}
+                                            value={attribute.key}
+                                            required
+                                            onChange={(e) => handleChange(e, index)}
+                                        />
+                                        <TextField
+                                            id="value"
+                                            name="value"
+                                            label="Value"
+                                            variant="outlined"
+                                            sx={{ width: 340 }}
+                                            value={attribute.value}
+                                            required
+                                            onChange={(e) => handleChange(e, index)}
+                                        />
+                                        <span className="bg-white rounded-full shadow-lg p-2">
+                                            <DeleteOutlineOutlinedIcon
+                                                sx={{ color: red["A700"] }}
+                                                onClick={() => removeAttribute(index)}
+                                            />
+                                        </span>
+                                    </div>
+                                ))}
+                                <div className="m-att">
+                                    <span onClick={() => addMoreAttribute()}>
+                                        <QueueOutlinedIcon /> Add More Configs
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="buttons">
+                                <Button
+                                    type="submit"
+                                    onClick={(e) => handleUpdate(e)}
+                                    disabled={projectId ? false : true}
+                                    variant="contained">
+                                    Save
+                                </Button>
+                            </div>
+                        </div>
+                    </>
+                </form>
+            ) : null}
+        </>
+    );
+}
+
+export default ProjectConfigs;
