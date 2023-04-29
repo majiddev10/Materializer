@@ -18,6 +18,7 @@ import { deleteProject } from "../redux/ProjectApiCalls";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import "../Styles/projectCollection.css";
 import { useDispatch, useSelector } from "react-redux";
+import Note from "./Note"
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -98,69 +99,76 @@ function ProjectList() {
         );
     return response.length ? (
         <>
-            <div className="project-collection">
-                <div className="collec-list">
-                    <ul>
-                        <li>
-                            <div>
-                                <span>No.</span>
-                                <div>Project Name</div>
-                                <div>No. of Collection</div>
-                                <div>No. of Apis</div>
-                            </div>
-                            <div>
-                                <span> Avtive/Deactivate</span>
-                                <span>Delete</span>
-                            </div>
-                        </li>
-                        {response.map((data, index) => (
-                            <li key={data._id} className={activeProject === data.name ? "ative-project-list" : null}>
-                                <div>
-                                    <span>{index + 1}</span>
-                                    <div>{data.name}</div>
-                                    <div>{data.collections}</div>
-                                    <div>{data.apis}</div>
-                                </div>
-                                <div>
+        <div className="overflow-auto">
+            <div className="collection-table collection-table-wraper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Project Name</th>
+                            <th>No. of Collection</th>
+                            <th>No. of Apis</th>
+                            <th>Actions</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {response.map((data, index) => (
+                            <tr key={data._id} className={activeProject === data.name ? "active-project-list" : "not-active-project-list"} >
+                                <td>{index + 1}</td>
+                                <td>{data.name}</td>
+                                <td>{data.collections}</td>
+                                <td>{data.apis}</td>
+                                <td>
                                     <button
                                         onClick={() => activeProject === data.name ? deactivateProject(data.name) : activateProject(data.name)}
                                         title="View Collection Detail"
-                                        className={"text-sm text-gray-500 cursor-pointer" + activeProject === data.name ? "ative-project" : "not-active-project"}>
+                                        className={activeProject === data.name ? "active-project" : "not-active-project"}>
                                         {activeProject === data.name ? "Deactivate" : "Active"}
                                     </button>
+                                </td> 
+                                <td>   
                                     <span
                                         data-id={data._id}
                                         onClick={() => handleClickOpen(data._id, data.name)}
-                                        className="bg-white rounded-full shadow-lg p-1 m-1">
+                                        className="bg-white rounded-full shadow-lg p-1 m-1 cursor-pointer">
                                         <DeleteOutlineOutlinedIcon sx={{ color: red["A700"] }} />
                                     </span>
-                                </div>
-                            </li>
+                                </td>
+                            </tr>
                         ))}
-                    </ul>
-                    <Dialog
-                        open={open}
-                        TransitionComponent={Transition}
-                        keepMounted
-                        onClose={handleClose}
-                        aria-describedby="alert-dialog-slide-description">
-                        <DialogTitle>Delete project named {selectedProject}</DialogTitle>
-                        <DialogContent>
-                            <DialogContentText id="alert-dialog-slide-description">
-                                Are you sure to delete {selectedProject} project permanatily? Keep
-                                in mind All collection and apis and media will be deleted related to
-                                that project.
-                            </DialogContentText>
-                        </DialogContent>
-                        <DialogActions>
-                            <Button onClick={() => handleDelete(selectedIndex)} color="error">
-                                Delete
-                            </Button>
-                            <Button onClick={handleClose}>Cancle</Button>
-                        </DialogActions>
-                    </Dialog>
-                </div>
+                    </tbody>
+                </table>
             </div>
+            <Dialog
+                open={open}
+                TransitionComponent={Transition}
+                keepMounted
+                onClose={handleClose}
+                aria-describedby="alert-dialog-slide-description">
+                <DialogTitle>Delete project named {selectedProject}</DialogTitle>
+                <DialogContent>
+                    <DialogContentText id="alert-dialog-slide-description">
+                        Are you sure to delete {selectedProject} project permanatily? Keep
+                        in mind All collection and apis and media will be deleted related to
+                        that project.
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => handleDelete(selectedIndex)} color="error">
+                        Delete
+                    </Button>
+                    <Button onClick={handleClose}>Cancle</Button>
+                </DialogActions>
+            </Dialog>
+        </div>
+        <Note
+            noteData={{
+                critical : ['hello my brother',"yes i am hear","o no"],
+                info : ['majid','hai','gg'],
+                warning : ['brother','no','gg']
+            }}  
+        />
         </>
     ) : (
         <div className="h-[84vh]">

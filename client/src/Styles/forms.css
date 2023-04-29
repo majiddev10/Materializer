@@ -1,5 +1,5 @@
 .login-form,.signUp-form{
-    @apply relative bg-white px-6 pt-10 pb-9 shadow-xl mx-auto w-full max-w-lg rounded-2xl
+    @apply relative bg-white px-6 pt-10 pb-9 shadow-xl mx-auto w-full max-w-lg rounded-2xl;
 }
 .text-field,.your-profile{
     @apply w-9/12;

@@ -1,76 +1,191 @@
 import { Button } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import Menu from "./Menu";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import "../Styles/header.css";
 
 function Header(props) {
     const { currentUser } = useSelector((state) => state.user);
+    const [menuSideClass, setMenuSlideClass] = useState("menu-slide-right");
+    function handleClassChange() {
+        setMenuSlideClass(
+            menuSideClass == "menu-slide-right"
+                ? "menu-slide-left"
+                : "menu-slide-right"
+        );
+    }
     return (
-        <div className="page-header">
-            <Link className="header-content" to="/">
-                <img src={Logo} alt="logo" className="w-12" />
-                <h1 className="uppercase text-3xl font-bold">Materializer</h1>
-            </Link>
-            <div className="header-menu">
-                <Button className={props?.activePage === "home" ? "active" : ""} variant="elevated">
-                    <Link to="/">Home</Link>
-                </Button>
+        <>
+            <div className="page-header">
+                <Link className="header-content" to="/">
+                    <img src={Logo} alt="logo" className="w-12 logo" />
+                    <h1 className="uppercase text-2xl lg:text-3xl font-bold">
+                        Materializer
+                    </h1>
+                </Link>
+                <div className="header-menu">
+                    <Button
+                        className={props?.activePage === "home" ? "active" : ""}
+                        variant="elevated"
+                    >
+                        <Link to="/">Home</Link>
+                    </Button>
+                    {currentUser?.token ? (
+                        <>
+                            <Button
+                                className={
+                                    props?.activePage === "projects"
+                                        ? "active"
+                                        : ""
+                                }
+                                variant="elevated"
+                            >
+                                <Link to="/projects">Projects</Link>
+                            </Button>
+                            <Button
+                                className={
+                                    props?.activePage === "media"
+                                        ? "active"
+                                        : ""
+                                }
+                                variant="elevated"
+                            >
+                                <Link to="/media">Media Library</Link>
+                            </Button>
+                            <Button
+                                className={
+                                    props?.activePage === "backend"
+                                        ? "active"
+                                        : ""
+                                }
+                                variant="elevated"
+                            >
+                                <Link to="/backend">Backend Designer</Link>
+                            </Button>
+                            <Button variant="elevated">
+                                <Link to="/#">Frontend Designer</Link>
+                            </Button>
+                        </>
+                    ) : null}
+                    <Button
+                        className={
+                            props?.activePage === "user-guide" ? "active" : ""
+                        }
+                        variant="elevated"
+                    >
+                        <Link to="/user-guide">User Guide</Link>
+                    </Button>
+                </div>
                 {currentUser?.token ? (
                     <>
-                        <Button
-                            className={props?.activePage === "projects" ? "active" : ""}
-                            variant="elevated">
-                            <Link to="/projects">Projects</Link>
-                        </Button>
-                        <Button
-                            className={props?.activePage === "media" ? "active" : ""}
-                            variant="elevated">
-                            <Link to="/media">Media Library</Link>
-                        </Button>
-                        <Button
-                            className={props?.activePage === "backend" ? "active" : ""}
-                            variant="elevated">
-                            <Link to="/backend">Backend Designer</Link>
-                        </Button>
-                        <Button variant="elevated">
-                            <Link to="/#">Frontend Designer</Link>
-                        </Button>
-                    </>
-                ) : null}
-                <Button
-                    className={props?.activePage === "user-guide" ? "active" : ""}
-                    variant="elevated">
-                    <Link to="/user-guide">User Guide</Link>
-                </Button>
-            </div>
-            {currentUser?.token ? (
-                <>
-                    <div>
-                        <div className="header-content">
-                            <Menu />
+                        <div>
+                            <div className="header-content hidden lg:block">
+                                <Menu />
+                            </div>
+                            <div
+                                onClick={handleClassChange}
+                                className="header-content block lg:hidden"
+                            >
+                                <MenuIcon fontSize="large" />
+                            </div>
                         </div>
+                    </>
+                ) : (
+                    <>
+                        <div className=" hidden lg:block">
+                            <div className="header-content">
+                                <Link to="/login">
+                                    <Button
+                                        variant="contained"
+                                        className="login"
+                                    >
+                                        Login
+                                    </Button>
+                                </Link>
+                                <Link to="/register">
+                                    <Button
+                                        variant="contained"
+                                        className="register "
+                                    >
+                                        SignUp
+                                    </Button>
+                                </Link>
+                            </div>
+                        </div>
+                        <div
+                            onClick={handleClassChange}
+                            className="header-content block lg:hidden"
+                        >
+                            <MenuIcon fontSize="large" />
+                        </div>
+                    </>
+                )}
+            </div>
+            <div className={"lg:hidden block " + menuSideClass}>
+                <div className="menu-page-header">
+                    <div>
+                        <img src={Logo} alt="logo" className="w-12 logo" />
+                        <h1 className="uppercase text-2xl lg:text-3xl font-bold">
+                            Materializer
+                        </h1>
                     </div>
-                </>
-            ) : (
-                <>
-                    <div className="header-content">
-                        <Link to="/login">
-                            <Button variant="contained" className="login">
-                                Login
-                            </Button>
+                    <button onClick={handleClassChange}>
+                        <CloseIcon />
+                    </button>
+                </div>
+                <div className="menu-page-body">
+                    <ul>
+                        {currentUser?.token ? (
+                            <Link to="/profile">
+                                <li>Profile</li>
+                            </Link>
+                        ) : null}
+                        <Link to="/">
+                            <li>Home</li>
                         </Link>
-                        <Link to="/register">
-                            <Button variant="contained" className="register ">
-                                SignUp
-                            </Button>
+                        {currentUser?.token ? (
+                            <>
+                                <Link to="/projects">
+                                    <li>Project</li>
+                                </Link>
+                                <Link to="/media">
+                                    <li>Media Library</li>
+                                </Link>
+                                <Link to="/backend">
+                                    <li>Backend Designer</li>
+                                </Link>
+                                <Link to="/#">
+                                    <li>Frontend Designer</li>
+                                </Link>
+                            </>
+                        ) : null}
+                        <Link to="/user-guide">
+                            <li>User Guide</li>
                         </Link>
-                    </div>
-                </>
-            )}
-        </div>
+                        {currentUser?.token ? (
+                            <>
+                                <Link>
+                                    <li className="bg-red-100">Log out</li>
+                                </Link>
+                            </>
+                        ) : (
+                            <>
+                                <Link to="/login">
+                                    <li className="bg-green-100">login</li>
+                                </Link>
+                                <Link to="/register">
+                                    <li className="bg-green-100">signup</li>
+                                </Link>
+                            </>
+                        )}
+                    </ul>
+                </div>
+            </div>
+        </>
     );
 }
 

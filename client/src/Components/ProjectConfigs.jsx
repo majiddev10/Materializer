@@ -92,10 +92,12 @@ function ProjectConfigs() {
         );
     return (
         <>
-            <h1>ENV Configs of Project {project}. </h1>
-            <p>
+            <div className="ml-header">
+                <h1 className="ml">ENV Configs of Project {project} </h1>
+            </div>
+            <p className="text-[12px] ml-[22px] col-gary -mt-3 mb-10">
                 If you want to change configs of other project then activate other project first.{" "}
-                <Link to={"/projects"}>click here</Link>{" "}
+                <Link to={"/projects"}><span className="font-semibold underline hover:no-underline">click here</span></Link>{" "}
             </p>
             {response ? (
                 <form className="project-form" onSubmit={(e) => e.preventDefault()}>
@@ -111,7 +113,7 @@ function ProjectConfigs() {
                                             name="key"
                                             label="Key"
                                             variant="outlined"
-                                            sx={{ width: 340 }}
+                                            sx={{ width: 400 }}
                                             value={attribute.key}
                                             required
                                             onChange={(e) => handleChange(e, index)}
@@ -121,12 +123,12 @@ function ProjectConfigs() {
                                             name="value"
                                             label="Value"
                                             variant="outlined"
-                                            sx={{ width: 340 }}
+                                            sx={{ width: 400 }}
                                             value={attribute.value}
                                             required
                                             onChange={(e) => handleChange(e, index)}
                                         />
-                                        <span className="bg-white rounded-full shadow-lg p-2">
+                                        <span className="bg-white rounded-full shadow-lg p-2 cursor-pointer">
                                             <DeleteOutlineOutlinedIcon
                                                 sx={{ color: red["A700"] }}
                                                 onClick={() => removeAttribute(index)}
@@ -140,7 +142,7 @@ function ProjectConfigs() {
                                     </span>
                                 </div>
                             </div>
-                            <div className="buttons">
+                            <div className="buttons env-btns">
                                 <Button
                                     type="submit"
                                     onClick={(e) => handleUpdate(e)}

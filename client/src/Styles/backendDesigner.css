@@ -1,5 +1,5 @@
 .side-menu {
-    @apply block p-1 rounded-md hover:bg-gray-700 transition duration-200 text-center;
+    @apply block p-1 mid:w-[100%] w-[90%] rounded-md hover:bg-gray-700 transition duration-200 text-center;
 }
 .side-menu.active {
     @apply bg-gray-700;
@@ -8,30 +8,54 @@
     @apply text-[9px];
 }
 .backend-menu, .media-menu, .project-menu{
-    /* /* height: 100%; */
     position: fixed;
     top: 55px;
+    left: -93px;
+    display: flex;
+    @apply text-gray-100 h-screen mid:left-0 mid:max-w-[82px];
+    transition-property: left;
+    transition-duration: 0.5s;
+}
+.backend-menu-sc, .media-menu-sc, .project-menu-sc{
     left: 0;
-    bottom: 0; 
-    max-width: 82px;
-    @apply bg-gray-800 text-gray-100 h-screen hidden sm:block shadow-lg;
+}
+.menu-holder{
+    @apply h-screen mid:hidden block;
+    cursor: pointer;
+    margin-left: -17px;
+}
+.menu-holder div{
+    width: 30px;
+    height: 30px;
+    background-color: #1f2937;
+    margin-top: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform:rotate(0deg);
+    transition-property: transform;
+    transition-duration: 0.2s;
+}
+.menu-holder-slide div{
+    transform:rotate(180deg);
 }
 .body-fheader-fsidebar{
-    margin-left: 82px;
     margin-top: 57px;
     flex-grow: 1;
+    @apply mid:ml-[82px];
 }
 .body-fsidebar{
-    margin-left: 82px;
+    @apply mid:ml-[82px];
 }
 
 .body-fheader{
     margin-top: 57px;
 }
 .collection-form, .project-form{
-    margin: 10px 100px;
     border-radius: 5px;
     border: 1px solid rgb(209, 208, 208);
+    @apply mx-[30px] lg:mx-[100px] mt-[10px] mb-[15px]; 
 }
 .c-collection, .c-project{
     display: flex;
@@ -69,6 +93,12 @@
     align-items: center;
     justify-content: space-between;
     background-color:  rgba(0, 0, 0, 0.1);
+}
+.env-btns{
+    justify-content: center !important;
+}
+.env-btns button{
+    @apply px-6;
 }
 .c-collection .c-att,.c-project .c-att{
     display: flex;

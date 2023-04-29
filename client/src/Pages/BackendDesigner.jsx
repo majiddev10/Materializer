@@ -11,9 +11,12 @@ import AddLinkIcon from "@mui/icons-material/AddLink";
 import CollectionList from "../Components/CollectionList";
 import CollectionDetails from "../Components/CollectionDetails";
 import "../Styles/backendDesigner.css";
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 
 function BackendDesigner(props) {
     const [activePage, setActivePage] = useState(props.page ?? "collections");
+    const [menuHolder, setMenuHolder] = useState("");
+    const [backendClass, setBackendClass] = useState("");
 
     const pages = {
         collections: <CollectionList />,
@@ -39,12 +42,17 @@ function BackendDesigner(props) {
         setActivePage(props.page ?? "collections");
     }, [props.page]);
 
+    const handleClassChange = () => {
+        setMenuHolder( menuHolder === "menu-holder-slide" ? "" : "menu-holder-slide");
+        setBackendClass( backendClass === "backend-menu-sc" ? "" : "backend-menu-sc");
+    }
+
     return (
         <>
             <Header activePage="backend"></Header>
             <Toaster position="top-center" reverseOrder={false}></Toaster>
-            <div className="backend-menu">
-                <div className="p-3">
+            <div className={"backend-menu "+ backendClass}>
+                <div className="p-3 w-[100px] mid:w-[100%] bg-[#1f2937] shadow-lg">
                     <ul className="space-y-2">
                         <li>
                             <Link to={"/backend/collections"}>
@@ -77,6 +85,11 @@ function BackendDesigner(props) {
                             </Link>
                         </li>
                     </ul>
+                </div>
+                <div className={"menu-holder "+ menuHolder}>
+                    <div onClick={handleClassChange}>
+                        <KeyboardArrowRightRoundedIcon className="text-white"/>
+                    </div>
                 </div>
             </div>
             <div className="backend-body body-fheader-fsidebar">

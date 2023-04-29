@@ -83,7 +83,7 @@ function ImageUploader(props) {
                 onDragOver={hanbleDragOver}
                 onDrop={hanbleDrop}
                 onDragLeave={hanbleDragLeave}
-                className="p-[150px] mx-20 my-8 border-dashed border-[2px] dropzone text-center"
+                className="mid:p-[150px] p-[50px] lg:mx-20 mx-[30px] my-8 border-dashed border-[2px] dropzone text-center"
                 onClick={() => document.getElementById("image-uploader-input").click()}>
                 <input
                     type="file"
