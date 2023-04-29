@@ -18,7 +18,6 @@ import { deleteProject } from "../redux/ProjectApiCalls";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import "../Styles/projectCollection.css";
 import { useDispatch, useSelector } from "react-redux";
-import Note from "./Note"
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -162,13 +161,6 @@ function ProjectList() {
                 </DialogActions>
             </Dialog>
         </div>
-        <Note
-            noteData={{
-                critical : ['hello my brother',"yes i am hear","o no"],
-                info : ['majid','hai','gg'],
-                warning : ['brother','no','gg']
-            }}  
-        />
         </>
     ) : (
         <div className="h-[84vh]">

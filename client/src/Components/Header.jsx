@@ -13,7 +13,7 @@ function Header(props) {
     const [menuSideClass, setMenuSlideClass] = useState("menu-slide-right");
     function handleClassChange() {
         setMenuSlideClass(
-            menuSideClass == "menu-slide-right"
+            menuSideClass === "menu-slide-right"
                 ? "menu-slide-left"
                 : "menu-slide-right"
         );

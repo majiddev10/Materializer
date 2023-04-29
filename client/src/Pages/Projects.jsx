@@ -91,7 +91,7 @@ function Projects(props) {
                 </div>
             </div>
             <div className="backend-body body-fheader-fsidebar">
-                <div>{pages[activePage]}</div>
+                <div className="flex flex-col min-h-[85.7vh]">{pages[activePage]}</div>
             </div>
             <FooterBar />
         </>

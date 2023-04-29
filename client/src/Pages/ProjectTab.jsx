@@ -12,6 +12,7 @@ import {
 
 import { useNavigate } from "react-router-dom";
 import { create, isProjectExist } from "../redux/ProjectApiCalls";
+import Notes from "../Components/Notes";
 
 function ProjectTab() {
     const [open, setOpen] = useState(false);
@@ -92,6 +93,13 @@ function ProjectTab() {
                 </DialogActions>
             </Dialog>
             <ProjectList />
+            <Notes
+            noteData={{
+                critical : ["my name is majid."],
+                info : ['majid','hai'],
+                warning : ['brother','gg']
+            }}  
+        />
         </>
     );
 }
