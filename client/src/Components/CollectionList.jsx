@@ -94,8 +94,11 @@ function CollectionList() {
                 <h3 className="ml">
                     Collections of <span className="text-grey-800">{project}</span> Project
                 </h3>
+                <Button variant="outlined" onClick={() => navigate("/backend/collection/new")}>
+                    Create New Collection
+                </Button>
             </div>
-            <div className="project-collection">
+            <div className="collection-table">
                 <div className="collec-list">
                     <ul>
                         {response.map((data, index) => (

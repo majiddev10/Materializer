@@ -95,8 +95,12 @@ function CollectionDetails() {
         <>
             <div className="ml-header">
                 <h3 className="ml">{collectionName}</h3>
+                <Button variant="contained" color="error" onClick={handleClickOpen}>
+                    Delete Collcetion
+                </Button>
             </div>
-            <div className="collection-table">
+            <div className="overflow-auto">
+            <div className="collection-table collection-table-wraper">
                 <table>
                     <thead>
                         <tr>
@@ -109,10 +113,7 @@ function CollectionDetails() {
                     <tbody>{collectionData ? tableRows : null}</tbody>
                 </table>
             </div>
-            <Button variant="contained" color="error" onClick={handleClickOpen}>
-                {" "}
-                Delete Collcetion
-            </Button>
+            </div>
             <Dialog
                 open={open}
                 TransitionComponent={Transition}

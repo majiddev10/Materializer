@@ -62,10 +62,12 @@ function ProjectTab() {
 
     return (
         <>
-            <h1>Projects</h1>
-            <Button variant="outlined" onClick={handleClickOpen}>
-                Create New Project
-            </Button>
+            <div className="ml-header">
+                <h1 className="ml">Projects</h1>
+                <Button variant="outlined" onClick={handleClickOpen}>
+                    Create New Project
+                </Button>
+            </div>
             <Dialog fullWidth open={open} onClose={handleClose}>
                 <DialogTitle>Project</DialogTitle>
                 <DialogContent>
