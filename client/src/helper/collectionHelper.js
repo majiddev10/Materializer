@@ -1,5 +1,6 @@
 // collection related helper function goes here
 import { toast } from "react-hot-toast";
+import { getCollectionByProject } from "../redux/CollectionApiCalls";
 
 export const collectionAttributesTypes = [
     { label: "String", value: "String" },
@@ -8,6 +9,23 @@ export const collectionAttributesTypes = [
     { label: "Boolean", value: "Boolean" },
     { label: "Array", value: "Array" },
 ];
+
+export const allCollectionSelectBox = async (project) => {
+    const collection = [];
+
+    let result = await getCollectionByProject(project);
+
+    if (result) {
+        result.data.map((data) =>
+            collection.push({
+                label: data.collectionName,
+                value: data._id,
+            })
+        );
+    }
+
+    return collection;
+};
 
 export const validateAndGetJson = (schemaAttributes) => {
     let hasDuplicate = hasDuplicateNames(schemaAttributes);

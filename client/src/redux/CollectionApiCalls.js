@@ -38,7 +38,7 @@ export const checkCollectionAlreadyExist = async (data) => {
 export const deleteCollection = async (id) => {
     let deleting = toast.loading("Deleting Collection...");
     try {
-        const res = await userRequest.post(`/collection/delete/${id}`);
+        const res = await userRequest.delete(`/collection/delete/${id}`);
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Collection Deleted Successfully.");
         return Promise.resolve(res);
@@ -53,7 +53,7 @@ export const deleteCollection = async (id) => {
 
 export const deleteByProject = async (project) => {
     try {
-        const res = await userRequest.post(`/collection/deleteByProject/${project}`);
+        const res = await userRequest.delete(`/collection/deleteByProject/${project}`);
         toast.success(res.data.msg ?? "Collections Deleted Successfully.");
         return Promise.resolve(res);
     } catch (err) {
@@ -76,6 +76,19 @@ export const update = async (body) => {
         toast.error(err?.response?.data?.error ?? "Couldn't Update Collection...!");
         return Promise.reject({
             error: err?.response?.data?.error ?? "Couldn't Update Collection...!",
+        });
+    }
+};
+
+export const getCollectionByProject = async (project) => {
+    try {
+        const res = await userRequest.get(`/collection/getProjectCollection`, {
+            params: { project },
+        });
+        return Promise.resolve(res);
+    } catch (err) {
+        return Promise.reject({
+            error: err?.response?.data?.error,
         });
     }
 };
