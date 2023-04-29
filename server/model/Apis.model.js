@@ -24,6 +24,7 @@ export const ApisSchema = new mongoose.Schema({
         enum: ["public", "private", "protected"],
         default: "public",
     },
+    exportIncluded: { type: Boolean, default: true },
 });
 
 export default mongoose.model.Apis || mongoose.model("Apis", ApisSchema);

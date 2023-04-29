@@ -54,6 +54,7 @@ export async function deleteCollection(req, res) {
         const response = await CollectionModel.findOneAndDelete({ _id: id, username });
         if (!response) return res.status(501).send({ error: "Unable to delete Collection" });
 
+        response.remove();
         return res.status(204).send({ msg: "Collection deleted sucessfully" });
     } catch (error) {
         return res.status(404).send({ error: "Unable to delete Collection" });
@@ -68,9 +69,14 @@ export async function deleteByProject(req, res) {
         if (!project) return res.status(501).send({ error: "Invalid project name" });
         if (!username) return res.status(501).send({ error: "Invalid username" });
 
-        const result = await CollectionModel.deleteMany({ username, project });
-        if (!result) return res.status(501).send({ error: "Unable to delete Collections" });
+        const docsToDelete = await CollectionModel.find({ username, project });
 
+        const result = await CollectionModel.deleteMany({ username, project }, { returnDocument: "deleted" });
+        if (!result.acknowledged) return res.status(501).send({ error: "Unable to delete Collections" });
+
+        for (const obj of docsToDelete) {
+            obj.remove();
+        }
         return res.status(204).send({ msg: `Collections for ${project} deleted sucessfully` });
     } catch (error) {
         return res.status(404).send({ error: "Unable to delete Collections for project" });

@@ -7,8 +7,10 @@ import Auth from '../middleware/auth.js';
 
 /** POST Methods */
 CollectionRouter.route('/create').post(Auth, collectionController.create); // create new collection
-CollectionRouter.route('/deleteByProject/:project').post(Auth, collectionController.deleteByProject); // delete by project id and username
-CollectionRouter.route('/delete/:id').post(Auth,collectionController.deleteCollection); // delete sigle collection record by collection id
+
+/** DELETE Methods */
+CollectionRouter.route('/deleteByProject/:project').delete(Auth, collectionController.deleteByProject); // delete by project id and username
+CollectionRouter.route('/delete/:id').delete(Auth, collectionController.deleteCollection); // delete sigle collection record by collection id
 
 /** GET Methods */
 CollectionRouter.route('/getProjectCollection').get(Auth, collectionController.getCollectionByProject) // return all collections for a project.

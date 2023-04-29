@@ -26,7 +26,7 @@ export const useFetch = (requestAuthType, url, method, others = {}) => {
     useEffect(() => {
         fetchData();
         // eslint-disable-next-line
-    }, []);
+    }, [url]);
 
     return { response, error, loading, fetchData };
 };

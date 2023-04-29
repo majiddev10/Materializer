@@ -35,6 +35,13 @@ CollectionSchema.pre("save", async function (next) {
             type: "public",
         },
         {
+            name: "Get" + collection.collectionName + "All",
+            apiMethod: "GET",
+            apiBaseUrl: `/${collection.collectionName.toLowerCase()}`,
+            apiEndUrl: "/all",
+            type: "public",
+        },
+        {
             name: "Create" + collection.collectionName,
             apiMethod: "POST",
             apiBaseUrl: `/${collection.collectionName.toLowerCase()}`,
@@ -71,7 +78,7 @@ CollectionSchema.pre("save", async function (next) {
         .catch((err) => next(err));
 });
 
-CollectionSchema.pre("remove", async function (next) {
+CollectionSchema.pre("remove",{ document: true }, async function (next) {
     try {
         // Find all Apis documents associated with this Collection document and delete them
         await ApisModel.deleteMany({ collectionId: this._id });
