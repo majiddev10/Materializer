@@ -61,7 +61,6 @@ function CollectionList() {
         if (monogo_id) {
             let res = deleteCollection(monogo_id);
             res.then(() => {
-                toast.success("Collection Deleted");
                 setDeleted(monogo_id);
             });
         } else {

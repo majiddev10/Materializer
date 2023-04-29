@@ -11,7 +11,7 @@ import Profile from "./Pages/Profile";
 import Reset from "./Pages/Reset";
 import Media from "./Pages/Media";
 import Projects from "./Pages/Projects";
-import UserGuide from "./Pages/UserGuid";
+import UserGuide from "./Pages/UserGuide";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
