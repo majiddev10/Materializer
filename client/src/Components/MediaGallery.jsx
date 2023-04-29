@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
-import {useMediaQuery } from '@mui/material';
+import { useMediaQuery } from '@mui/material';
 import ImageListItem from "@mui/material/ImageListItem";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { userRequest } from "../middleware/requestMethods";
@@ -10,51 +10,8 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { toast } from "react-hot-toast";
 import { deleteMediaById } from "../redux/MediaApiCalls";
 import { useSelector } from "react-redux";
-import InputBase from "@mui/material/InputBase";
-import SearchIcon from "@mui/icons-material/Search";
-import { styled, alpha } from "@mui/material/styles";
+import MediaGalleryHeading from "./MediaGalleryHeading";
 
-const Search = styled("div")(({ theme }) => ({
-    position: "relative",
-    borderRadius: theme.shape.borderRadius,
-    backgroundColor: alpha(theme.palette.common.white, 0.15),
-    "&:hover": {
-        backgroundColor: alpha(theme.palette.common.white, 0.25),
-    },
-    marginLeft: 0,
-    width: "100%",
-    [theme.breakpoints.up("sm")]: {
-        marginLeft: theme.spacing(1),
-        width: "auto",
-    },
-}));
-
-const SearchIconWrapper = styled("div")(({ theme }) => ({
-    padding: theme.spacing(0, 2),
-    height: "100%",
-    position: "absolute",
-    pointerEvents: "none",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-}));
-
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-    color: "inherit",
-    "& .MuiInputBase-input": {
-        padding: theme.spacing(1, 1, 1, 0),
-        // vertical padding + font size from searchIcon
-        paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-        transition: theme.transitions.create("width"),
-        width: "100%",
-        [theme.breakpoints.up("sm")]: {
-            width: "20ch",
-            "&:focus": {
-                width: "20ch",
-            },
-        },
-    },
-}));
 
 function MediaGallery() {
     const { project } = useSelector((state) => state.project);
@@ -67,12 +24,12 @@ function MediaGallery() {
     const matchesLg = useMediaQuery('(min-width: 901px) and (max-width: 1200px)');
     const matchesXlg = useMediaQuery('(min-width: 1201px)');
 
-    function getCols(){
+    function getCols() {
         let cols = 4;
-        if(matchesMin) cols = 1
-        if(matchesMid) cols = 2
-        if(matchesLg) cols = 3
-        if(matchesXlg) cols = 4
+        if (matchesMin) cols = 1
+        if (matchesMid) cols = 2
+        if (matchesLg) cols = 3
+        if (matchesXlg) cols = 4
 
         return cols;
     }
@@ -97,32 +54,25 @@ function MediaGallery() {
 
     if (loading)
         return (
-            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
-                <CircularProgress />
-            </h1>
+            <>
+                <MediaGalleryHeading />
+                <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
+                    <CircularProgress />
+                </h1>
+            </>
         );
     if (error)
         return (
-            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
-                {error}
-            </h1>
+            <>
+                <MediaGalleryHeading />
+                <h1 className="flex min-h-[60vh] justify-center items-center text-xl text-red-500">
+                    {error}
+                </h1>
+            </>
         );
     return response.length ? (
         <>
-            <div className="ml-header">
-                <h1 className="ml">Gallery</h1>
-                <div className="ml-header-content hidden">
-                    <Search className="shadow-md">
-                        <SearchIconWrapper>
-                            <SearchIcon />
-                        </SearchIconWrapper>
-                        <StyledInputBase
-                            placeholder="Search…"
-                            inputProps={{ "aria-label": "search" }}
-                        />
-                    </Search>
-                </div>
-            </div>
+            <MediaGalleryHeading />
             <div className="ml-img-data">
                 <ImageList variant="masonry" cols={getCols()} gap={8}>
                     {response.map((item) => (

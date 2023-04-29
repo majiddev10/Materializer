@@ -139,24 +139,31 @@ function Header(props) {
                 </div>
                 <div className="menu-page-body">
                     <ul>
-                        {currentUser?.token ? (
-                            <Link to="/profile">
-                                <li>Profile</li>
-                            </Link>
-                        ) : null}
                         <Link to="/">
-                            <li>Home</li>
+                            <li className={props?.activePage === "home" ? "active" : ""}>Home</li>
                         </Link>
                         {currentUser?.token ? (
                             <>
                                 <Link to="/projects">
-                                    <li>Project</li>
+                                    <li className={
+                                        props?.activePage === "projects"
+                                            ? "active"
+                                            : ""
+                                    }>Project</li>
                                 </Link>
                                 <Link to="/media">
-                                    <li>Media Library</li>
+                                    <li className={
+                                        props?.activePage === "media"
+                                            ? "active"
+                                            : ""
+                                    }>Media Library</li>
                                 </Link>
                                 <Link to="/backend">
-                                    <li>Backend Designer</li>
+                                    <li className={
+                                        props?.activePage === "backend"
+                                            ? "active"
+                                            : ""
+                                    }>Backend Designer</li>
                                 </Link>
                                 <Link to="/#">
                                     <li>Frontend Designer</li>
@@ -164,10 +171,15 @@ function Header(props) {
                             </>
                         ) : null}
                         <Link to="/user-guide">
-                            <li>User Guide</li>
+                            <li className={
+                                props?.activePage === "user-guide" ? "active" : ""
+                            }>User Guide</li>
                         </Link>
                         {currentUser?.token ? (
                             <>
+                                <Link to="/profile">
+                                    <li>Profile</li>
+                                </Link>
                                 <Link>
                                     <li className="bg-red-100">Log out</li>
                                 </Link>

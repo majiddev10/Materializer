@@ -2,13 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Button, CircularProgress, TextField } from "@mui/material";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { red } from "@mui/material/colors";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import QueueOutlinedIcon from "@mui/icons-material/QueueOutlined";
 import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { validateAndGetJson } from "../helper/ProjectHelper";
 import { update } from "../redux/ProjectApiCalls";
+import ProjectConfigHeading from "./ProjectConfigHeading";
 
 function ProjectConfigs() {
     const { project } = useSelector((state) => state.project);
@@ -80,25 +81,25 @@ function ProjectConfigs() {
 
     if (loading)
         return (
-            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
-                <CircularProgress />
-            </h1>
+            <>
+                <ProjectConfigHeading project={project} />
+                <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
+                    <CircularProgress />
+                </h1>
+            </>
         );
     if (error)
         return (
-            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
-                {error}
-            </h1>
+            <>
+                <ProjectConfigHeading project={project} />
+                <h1 className="flex min-h-[60vh] justify-center items-center text-xl text-red-500">
+                    {error}
+                </h1>
+            </>
         );
     return (
         <>
-            <div className="ml-header">
-                <h1 className="ml">ENV Configs of Project {project} </h1>
-            </div>
-            <p className="text-[12px] ml-[22px] col-gary -mt-3 mb-10">
-                If you want to change configs of other project then activate other project first.{" "}
-                <Link to={"/projects"}><span className="font-semibold underline hover:no-underline">click here</span></Link>{" "}
-            </p>
+            <ProjectConfigHeading project={project} />
             {response ? (
                 <form className="project-form" onSubmit={(e) => e.preventDefault()}>
                     <>

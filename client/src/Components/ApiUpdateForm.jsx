@@ -51,13 +51,13 @@ function ApiUpdateForm(props) {
 
     if (loading)
         return (
-            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
+            <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
                 <CircularProgress />
             </h1>
         );
     if (error)
         return (
-            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
+            <h1 className="flex min-h-[60vh] justify-center items-center text-xl text-red-500">
                 {error}
             </h1>
         );
