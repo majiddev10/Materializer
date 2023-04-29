@@ -10,9 +10,11 @@ import ProjectConfigs from "../Components/ProjectConfigs";
 import Export from "./Export";
 import ProjectTab from "./ProjectTab";
 import "../Styles/backendDesigner.css";
-
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 function Projects(props) {
     const [activePage, setActivePage] = useState(props.page ?? "projects");
+    const [menuHolder, setMenuHolder] = useState("");
+    const [projectClass, setProjectClass] = useState("");
 
     const pages = {
         projects: <ProjectTab/>,
@@ -39,12 +41,16 @@ function Projects(props) {
         setActivePage(props.page ?? "projects");
     }, [props.page]);
 
+    const handleClassChange = () => {
+        setMenuHolder( menuHolder === "menu-holder-slide" ? "" : "menu-holder-slide");
+        setProjectClass( projectClass === "project-menu-sc" ? "" : "project-menu-sc");
+    }
     return (
         <>
             <Header activePage="projects"></Header>
             <Toaster position="top-center" reverseOrder={false}></Toaster>
-            <div className="project-menu">
-                <div className="p-3">
+            <div className={"project-menu " + projectClass}>
+                <div className="p-3 w-[100px] mid:w-[100%] bg-[#1f2937] shadow-lg">
                     <ul className="space-y-2">
                         <li>
                             <Link to={"/projects"}>
@@ -60,7 +66,7 @@ function Projects(props) {
                         <li>
                             <Link to={"/project/configs"}>
                                 <div
-                                    className="side-menu"
+                                    className="side-menu "
                                     id="configs-page"
                                     title="configs">
                                     <ToggleOnIcon />
@@ -77,6 +83,11 @@ function Projects(props) {
                             </Link>
                         </li>
                     </ul>
+                </div>
+                <div className={"menu-holder " + menuHolder}>
+                    <div onClick={handleClassChange}>
+                        <KeyboardArrowRightRoundedIcon className="text-white"/>
+                    </div>
                 </div>
             </div>
             <div className="backend-body body-fheader-fsidebar">

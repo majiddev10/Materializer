@@ -8,9 +8,12 @@ import CollectionsRoundedIcon from "@mui/icons-material/CollectionsRounded";
 import "../Styles/media.css";
 import FooterBar from "../Components/FooterBar";
 import { Link } from "react-router-dom";
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 
 function Media(props) {
     const [activePage, setActivePage] = useState(props.page ?? "gallery");
+    const [menuHolder, setMenuHolder] = useState("");
+    const [mediaClass, setMeidaClass] = useState("");
 
     const pages = {
         gallery: <MediaGallery />,
@@ -31,11 +34,16 @@ function Media(props) {
         setActivePage(props.page ?? "gallery");
     }, [props.page]);
 
+    const handleClassChange = () => {
+        setMenuHolder( menuHolder === "menu-holder-slide" ? "" : "menu-holder-slide");
+        setMeidaClass( mediaClass === "media-menu-sc" ? "" : "media-menu-sc");
+    }
+
     return (
         <>
             <Header activePage="media"></Header>
-            <div className="media-menu">
-                <div className="p-3">
+            <div className={"media-menu " + mediaClass}>
+                <div className="p-3 w-[100px] mid:w-[100%] bg-[#1f2937] shadow-lg">
                     <ul className="space-y-2">
                         <li>
                             <Link to={"/media"}>
@@ -57,6 +65,11 @@ function Media(props) {
                             </Link>
                         </li>
                     </ul>
+                </div>
+                <div className={"menu-holder " + menuHolder}>
+                    <div onClick={handleClassChange}>
+                        <KeyboardArrowRightRoundedIcon className="text-white"/>
+                    </div>
                 </div>
             </div>
             <div className="media-body body-fheader-fsidebar">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ImageList from "@mui/material/ImageList";
+import {useMediaQuery } from '@mui/material';
 import ImageListItem from "@mui/material/ImageListItem";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { userRequest } from "../middleware/requestMethods";
@@ -61,6 +62,20 @@ function MediaGallery() {
         project,
     });
     const [deleted, setDeleted] = useState("");
+    const matchesMin = useMediaQuery('(max-width: 600px)');
+    const matchesMid = useMediaQuery('(min-width: 601px) and (max-width: 900px)');
+    const matchesLg = useMediaQuery('(min-width: 901px) and (max-width: 1200px)');
+    const matchesXlg = useMediaQuery('(min-width: 1201px)');
+
+    function getCols(){
+        let cols = 4;
+        if(matchesMin) cols = 1
+        if(matchesMid) cols = 2
+        if(matchesLg) cols = 3
+        if(matchesXlg) cols = 4
+
+        return cols;
+    }
 
     const handleCopy = (e) => {
         navigator.clipboard.writeText(e.currentTarget.dataset.secure_url);
@@ -109,7 +124,7 @@ function MediaGallery() {
                 </div>
             </div>
             <div className="ml-img-data">
-                <ImageList variant="masonry" cols={4} gap={8}>
+                <ImageList variant="masonry" cols={getCols()} gap={8}>
                     {response.map((item) => (
                         <ImageListItem key={item._id}>
                             <div className="ml-img-info">
