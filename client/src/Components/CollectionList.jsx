@@ -18,6 +18,7 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import "../Styles/projectCollection.css";
 import { deleteCollection } from "../redux/CollectionApiCalls";
 import { useNavigate } from "react-router-dom";
+import CollectionListHeading from "./CollectionListHeading";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -77,26 +78,25 @@ function CollectionList() {
 
     if (loading)
         return (
-            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
-                <CircularProgress />
-            </h1>
+            <>
+                <CollectionListHeading project={project} />
+                <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
+                    <CircularProgress />
+                </h1>
+            </>
         );
     if (error)
         return (
-            <h1 className="flex min-h-screen justify-center items-center text-xl text-red-500">
-                {error}
-            </h1>
+            <>
+                <CollectionListHeading project={project} />
+                <h1 className="flex min-h-[60vh] justify-center items-center text-xl text-red-500">
+                    {error}
+                </h1>
+            </>
         );
     return response.length ? (
         <>
-            <div className="ml-header">
-                <h3 className="ml">
-                    Collections of <span className="text-grey-800">{project}</span> Project
-                </h3>
-                <Button variant="outlined" onClick={() => navigate("/backend/collection/new")}>
-                    Create New Collection
-                </Button>
-            </div>
+            <CollectionListHeading project={project} />
             <div className="collection-table">
                 <div className="collec-list">
                     <ul>

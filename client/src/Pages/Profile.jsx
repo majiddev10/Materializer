@@ -104,7 +104,7 @@ export default function Profile() {
 
     if (loading)
         return (
-            <h1 className="text-2xl font-bold flex min-h-screen justify-center items-center">
+            <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
                 <CircularProgress />
             </h1>
         );

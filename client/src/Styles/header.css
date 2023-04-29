@@ -29,7 +29,7 @@
     padding: 6px 20px;
 }
 
-.header-menu Button.active {
+.header-menu Button.active, .menu-page-body li.active {
     @apply bg-gray-700;
     color: white;
 }
@@ -181,4 +181,5 @@
         padding: 0px 30px;
     }
 }
+
 
