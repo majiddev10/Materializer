@@ -133,21 +133,21 @@ export const verifyOTP = async ({ username, code }) => {
 };
 
 /** generate OTP */
-export const generateOTP = async (username) => {
+export const generateOTP = async (usernameOrEmail) => {
     try {
         const {
             data: { code },
             status,
-        } = await publicRequest.get("/registration/generateOTP", { params: { username } });
+        } = await publicRequest.get("/registration/generateOTP", { params: { username: usernameOrEmail } });
 
         // send mail with the OTP
         if (status === 201) {
             let {
-                data: { email },
-            } = await getUser({ username });
-            let text = `Your Password Recovery OTP is ${code}. Verify and recover your password.`;
+                data: { username ,email},
+            } = await getUser({ username: usernameOrEmail });
+            let text = `Your Password Recovery OTP is <b style="font-size: 25px">${code}</b>. Verify and recover your password.`;
             await publicRequest.post("/registration/registerMail", {
-                username,
+                username : username,
                 userEmail: email,
                 text,
                 subject: "Password Recovery OTP",

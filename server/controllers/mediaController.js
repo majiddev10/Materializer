@@ -61,17 +61,17 @@ export async function deleteMedia(req, res) {
     const { username } = req.user;
 
     try {
-        if (!id) return res.status(501).send({ error: "Invalid id" });
+        if (!id) return res.status(400).send({ error: "Invalid id" });
         const media = await MediaModel.findById(id);
         const imgId = media.image.publicId;
         deleteMediaFromStorageServer(imgId);
 
         const response = await MediaModel.findOneAndDelete({ _id: id, username });
-        if (!response) return res.status(501).send({ error: "Unable to delete media" });
+        if (!response) return res.status(400).send({ error: "Unable to delete media" });
 
         return res.status(204).send({ msg: "Media deleted sucessfully" });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete Media" });
+        return res.status(500).send({ error: "Unable to delete Media" });
     }
 }
 
@@ -85,12 +85,12 @@ export async function getMedia(req, res) {
     try {
         MediaModel.findById(id, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
 
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Media Data" });
+        return res.status(500).send({ error: "Cannot Find Media Data" });
     }
 }
 
@@ -100,7 +100,7 @@ export async function getSearchedMedia(req, res) {
     let queryArr = project ? ["demo", project] : ["demo"];
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
 
         MediaModel.find(
             {
@@ -110,13 +110,13 @@ export async function getSearchedMedia(req, res) {
             },
             function (err, data) {
                 if (err) return res.status(500).send({ err });
-                if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+                if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
 
                 return res.status(200).send(data);
             }
         );
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Media Data" });
+        return res.status(500).send({ error: "Cannot Find Media Data" });
     }
 }
 
@@ -127,15 +127,15 @@ export async function getAllMedia(req, res) {
     let queryArr = project ? ["demo", project] : ["demo"];
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
 
         MediaModel.find({ username, project: { $in: queryArr } }, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
 
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Media Data" });
+        return res.status(500).send({ error: "Cannot Find Media Data" });
     }
 }

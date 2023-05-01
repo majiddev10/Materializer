@@ -160,7 +160,7 @@ export async function ${api.name}(req, res) {
         if(id === undefined) res.status(404).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
         ${Model}.findById(id, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
             return res.status(200).send(data);
         });
     } catch (error) {
@@ -174,7 +174,7 @@ export async function ${api.name}(req, res) {
     try {
         ${Model}.find({}, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
             return res.status(200).send(data);
         });
     } catch (error) {
@@ -207,14 +207,14 @@ export async function ${api.name}(req, res) {
     const { id } = req.params;
 
     try {
-        if (!id) return res.status(501).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
+        if (!id) return res.status(400).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
 
         const response = await ${Model}.findByIdAndDelete(id);
-        if (!response) return res.status(501).send({ error: "Unable to delete document"});
+        if (!response) return res.status(404).send({ error: "Unable to delete document"});
 
         return res.status(204).send({ msg: "Document deleted sucessfully" });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete document"});
+        return res.status(500).send({ error: "Unable to delete document"});
     }
 }\n`;
                 break;
@@ -232,7 +232,7 @@ export async function ${api.name}(req, res) {
 
         res.status(200).json({ msg: "Document updated Successfully.", updatedDoc });
     } catch (error) {
-        return res.status(501).send({ error });
+        return res.status(500).send({ error });
     }
 }\n`;
                 break;
