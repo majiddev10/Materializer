@@ -48,7 +48,7 @@ function ProjectConfigs() {
         setSchemaAttributes(fillteredAttributes);
     };
     useEffect(() => {
-        if (response?.configs.length) {
+        if (response?.configs?.length) {
             let newArr = response?.configs.map(({ _id, ...rest }) => rest);
             setSchemaAttributes(newArr);
         }
@@ -57,7 +57,7 @@ function ProjectConfigs() {
 
     const handleUpdate = async (e) => {
         e.preventDefault();
-        if (schemaAttributes.length) {
+        if (schemaAttributes?.length) {
             const projectConfigsStrings = validateAndGetJson(schemaAttributes);
             if (projectConfigsStrings) {
                 const body = {
@@ -101,60 +101,66 @@ function ProjectConfigs() {
         <>
             <ProjectConfigHeading project={project} />
             {response ? (
-                <form className="project-form" onSubmit={(e) => e.preventDefault()}>
-                    <>
-                        <div className="c-project">
-                            <h3>ENV Configs</h3>
-                            <div>
-                                {schemaAttributes.map((attribute, index) => (
-                                    <div key={index} className="c-att">
-                                        <span>{index + 1}</span>
-                                        <TextField
-                                            id="key"
-                                            name="key"
-                                            label="Key"
-                                            variant="outlined"
-                                            sx={{ width: 400 }}
-                                            value={attribute.key}
-                                            required
-                                            onChange={(e) => handleChange(e, index)}
-                                        />
-                                        <TextField
-                                            id="value"
-                                            name="value"
-                                            label="Value"
-                                            variant="outlined"
-                                            sx={{ width: 400 }}
-                                            value={attribute.value}
-                                            required
-                                            onChange={(e) => handleChange(e, index)}
-                                        />
-                                        <span className="bg-white rounded-full shadow-lg p-2 cursor-pointer">
-                                            <DeleteOutlineOutlinedIcon
-                                                sx={{ color: red["A700"] }}
-                                                onClick={() => removeAttribute(index)}
+                <div className='api-form-wrapper'>
+                    <form className="project-form sm:min-w-[0] min-w-[600px]" onSubmit={(e) => e.preventDefault()}>
+                        <>
+                            <div className="c-project">
+                                <h3>ENV Configs</h3>
+                                <div>
+                                    {schemaAttributes.map((attribute, index) => (
+                                        <div key={index} className="c-att">
+                                            <span>{index + 1}</span>
+                                            <TextField
+                                                id="key"
+                                                name="key"
+                                                label="Key"
+                                                variant="outlined"
+                                                sx={{ width: 500 }}
+                                                value={attribute.key}
+                                                required
+                                                onChange={(e) => handleChange(e, index)}
                                             />
+                                            <TextField
+                                                id="value"
+                                                name="value"
+                                                label="Value"
+                                                variant="outlined"
+                                                sx={{ width: 500 }}
+                                                value={attribute.value}
+                                                required
+                                                onChange={(e) => handleChange(e, index)}
+                                            />
+                                            <span className="bg-white rounded-full shadow-lg p-2 cursor-pointer">
+                                                <DeleteOutlineOutlinedIcon
+                                                    sx={{ color: red["A700"] }}
+                                                    onClick={() => removeAttribute(index)}
+                                                />
+                                            </span>
+                                        </div>
+                                    ))}
+                                    <div className="m-att">
+                                        <span onClick={() => addMoreAttribute()}>
+                                            <QueueOutlinedIcon /> Add More Configs
                                         </span>
                                     </div>
-                                ))}
-                                <div className="m-att">
-                                    <span onClick={() => addMoreAttribute()}>
-                                        <QueueOutlinedIcon /> Add More Configs
-                                    </span>
+                                </div>
+                                <div className="buttons env-btns">
+                                    <Button
+                                        style={{
+                                            borderRadius: 0,
+                                            backgroundColor: "#1f2937"
+                                        }}
+                                        type="submit"
+                                        onClick={(e) => handleUpdate(e)}
+                                        disabled={projectId ? false : true}
+                                        variant="contained">
+                                        Save
+                                    </Button>
                                 </div>
                             </div>
-                            <div className="buttons env-btns">
-                                <Button
-                                    type="submit"
-                                    onClick={(e) => handleUpdate(e)}
-                                    disabled={projectId ? false : true}
-                                    variant="contained">
-                                    Save
-                                </Button>
-                            </div>
-                        </div>
-                    </>
-                </form>
+                        </>
+                    </form>
+                </div>
             ) : null}
         </>
     );

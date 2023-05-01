@@ -94,7 +94,7 @@ function ImageUploader(props) {
                     hidden
                     onChange={changeHandler}
                 />
-                <CloudUploadOutlinedIcon fontSize="large" />
+                <CloudUploadOutlinedIcon fontSize="large" className="cursor-pointer"/>
                 <div>
                     {files.length ? (
                         <div className="select-fils">
@@ -109,6 +109,10 @@ function ImageUploader(props) {
             <div className="text-center mb-10">
                 {files.length ? (
                     <Button
+                        style={{
+                            borderRadius: 0,
+                            backgroundColor: "#1f2937"
+                        }}
                         variant="contained"
                         className="center"
                         disabled={enableBtn}

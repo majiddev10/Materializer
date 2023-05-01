@@ -11,8 +11,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../redux/reducers/userRedux";
 import { Link } from "react-router-dom";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import DashboardIcon from "@mui/icons-material/Dashboard";
 import avatar from "../assets/profile.png";
+import PersonIcon from '@mui/icons-material/Person';
 
 export default function AccountMenu() {
     const [anchorEl, setAnchorEl] = React.useState(null);
@@ -109,12 +109,14 @@ export default function AccountMenu() {
                     </MenuItem>
                 </Link>
                 <Divider />
-                <MenuItem onClick={handleClose}>
-                    <ListItemIcon>
-                        <DashboardIcon fontSize="small" />
-                    </ListItemIcon>
-                    Dashboard
-                </MenuItem>
+                <Link to="/profile">
+                    <MenuItem>
+                        <ListItemIcon>
+                            <PersonIcon fontSize="small" />
+                        </ListItemIcon>
+                        Profile
+                    </MenuItem>
+                </Link>
                 <MenuItem onClick={handleLogout}>
                     <ListItemIcon>
                         <Logout fontSize="small" />

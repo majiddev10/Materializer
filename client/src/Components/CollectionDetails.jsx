@@ -68,15 +68,15 @@ function CollectionDetails() {
 
     const tableRows = rowKeys
         ? rowKeys.map((key, index) => {
-              return (
-                  <tr key={index}>
-                      <td>{key}</td>
-                      <td>{collectionData[key].type}</td>
-                      <td>{collectionData[key].unique ? "Yes" : "No"}</td>
-                      <td>{collectionData[key].required ? "Yes" : "No"}</td>
-                  </tr>
-              );
-          })
+            return (
+                <tr key={index}>
+                    <td>{key}</td>
+                    <td>{collectionData[key].type}</td>
+                    <td>{collectionData[key].unique ? "Yes" : "No"}</td>
+                    <td>{collectionData[key].required ? "Yes" : "No"}</td>
+                </tr>
+            );
+        })
         : null;
 
     if (loading)
@@ -95,9 +95,23 @@ function CollectionDetails() {
         <>
             <div className="ml-header">
                 <h3 className="ml">{collectionName}</h3>
-                <Button variant="contained" color="error" onClick={handleClickOpen}>
-                    Delete Collcetion
-                </Button>
+                <div className="header-content">
+                    <Button variant="contained" onClick={() => navigate("/backend/collection/new")} 
+                    style={{
+                        borderRadius: 0,
+                        backgroundColor: "#1f2937",
+                    }}
+                    >
+                        Create New Collection
+                    </Button>
+                    <Button variant="contained" color="error" onClick={handleClickOpen}
+                    style={{
+                        borderRadius: 0,
+                    }}
+                    >
+                        Delete Collcetion
+                    </Button>
+                </div>
             </div>
             <div className="overflow-auto">
             <div className="collection-table collection-table-wraper">
@@ -130,7 +144,15 @@ function CollectionDetails() {
                     <Button onClick={handleDelete} color="error">
                         Delete
                     </Button>
-                    <Button onClick={handleClose}>Cancle</Button>
+                    <Button onClick={handleClose}
+                    variant="contained"
+                    style={{
+                        borderRadius: 0,
+                        backgroundColor: "#1f2937"
+                    }}
+                    >
+                        Cancle
+                    </Button>
                 </DialogActions>
             </Dialog>
         </>

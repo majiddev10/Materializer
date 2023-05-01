@@ -79,7 +79,7 @@ export default function Recovery() {
                                         <div>
                                             <button
                                                 type="button"
-                                                className="flex flex-row items-center justify-center text-center w-full border rounded-xl outline-none py-5 bg-blue-700 border-none text-white text-sm shadow-sm"
+                                                className="flex flex-row items-center justify-center text-center w-full border rounded-xl outline-none py-5 bg-[#1f2937] border-none text-white text-sm shadow-sm cursor-pointer"
                                                 onClick={handleVerify}
                                                 disabled={
                                                     OTP.toString().length === 4 ? false : true
