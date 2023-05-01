@@ -35,7 +35,7 @@ CollectionSchema.pre("save", async function (next) {
             type: "public",
         },
         {
-            name: "Get" + collection.collectionName + "All",
+            name: "GetAll" + collection.collectionName,
             apiMethod: "GET",
             apiBaseUrl: `/${collection.collectionName.toLowerCase()}`,
             apiEndUrl: "/all",
@@ -59,7 +59,7 @@ CollectionSchema.pre("save", async function (next) {
             name: "Update" + collection.collectionName,
             apiMethod: "PUT",
             apiBaseUrl: `/${collection.collectionName.toLowerCase()}`,
-            apiEndUrl: "/update",
+            apiEndUrl: "/update/:id",
             type: "private",
         },
     ];

@@ -10,6 +10,7 @@ import { useFetch } from "../Hooks/useFetch.hook";
 import { validateAndGetJson } from "../helper/ProjectHelper";
 import { update } from "../redux/ProjectApiCalls";
 import ProjectConfigHeading from "./ProjectConfigHeading";
+import { toast } from "react-hot-toast";
 
 function ProjectConfigs() {
     const { project } = useSelector((state) => state.project);
@@ -35,6 +36,11 @@ function ProjectConfigs() {
                     name === "key"
                         ? e.target.value.replace(/\s+/g, "").toUpperCase()
                         : e.target.value;
+
+                    if (value ===  'MONGO_ATLAS_URI') {
+                        toast.error('MONGO_ATLAS_URI is researved for mongo uri, which you can set at export time')
+                        return Object.assign({ ...attribute });
+                    }
                 return Object.assign({ ...attribute }, { [name]: value });
             }
             return attribute;
