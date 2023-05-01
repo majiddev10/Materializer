@@ -38,7 +38,7 @@ function ProjectConfigs() {
                         : e.target.value;
 
                     if (value ===  'MONGO_ATLAS_URI') {
-                        toast.error('MONGO_ATLAS_URI is researved for mongo uri, which you can set at export time')
+                        toast.error('MONGO_ATLAS_URI is reserved for mongo uri, which you can set at export time')
                         return Object.assign({ ...attribute });
                     }
                 return Object.assign({ ...attribute }, { [name]: value });
