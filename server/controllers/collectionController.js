@@ -49,15 +49,15 @@ export async function deleteCollection(req, res) {
     const { username } = req.user;
 
     try {
-        if (!id) return res.status(501).send({ error: "Invalid id" });
+        if (!id) return res.status(400).send({ error: "Invalid id" });
 
         const response = await CollectionModel.findOneAndDelete({ _id: id, username });
-        if (!response) return res.status(501).send({ error: "Unable to delete Collection" });
+        if (!response) return res.status(400).send({ error: "Unable to delete Collection" });
 
         response.remove();
         return res.status(204).send({ msg: "Collection deleted sucessfully" });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete Collection" });
+        return res.status(500).send({ error: "Unable to delete Collection" });
     }
 }
 
@@ -66,20 +66,20 @@ export async function deleteByProject(req, res) {
     const { project } = req.params;
 
     try {
-        if (!project) return res.status(501).send({ error: "Invalid project name" });
-        if (!username) return res.status(501).send({ error: "Invalid username" });
+        if (!project) return res.status(500).send({ error: "Invalid project name" });
+        if (!username) return res.status(500).send({ error: "Invalid username" });
 
         const docsToDelete = await CollectionModel.find({ username, project });
 
         const result = await CollectionModel.deleteMany({ username, project }, { returnDocument: "deleted" });
-        if (!result.acknowledged) return res.status(501).send({ error: "Unable to delete Collections" });
+        if (!result.acknowledged) return res.status(400).send({ error: "Unable to delete Collections" });
 
         for (const obj of docsToDelete) {
             obj.remove();
         }
         return res.status(204).send({ msg: `Collections for ${project} deleted sucessfully` });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete Collections for project" });
+        return res.status(500).send({ error: "Unable to delete Collections for project" });
     }
 }
 
@@ -95,7 +95,7 @@ export async function getCollectionByName(req, res) {
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Collection Data" });
+        return res.status(500).send({ error: "Cannot Find Collection Data" });
     }
 }
 
@@ -111,7 +111,7 @@ export async function isCollectionExist(req, res) {
             return res.status(200).send( {exist: true});
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Collection Data" });
+        return res.status(500).send({ error: "Cannot Find Collection Data" });
     }
 }
 
@@ -122,17 +122,17 @@ export async function getCollection(req, res) {
     try {
         CollectionModel.findById( id , function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(400).send({ error: "Couldn't Find the Data" });
 
             if(data.username === user.username){
                 return res.status(200).send(data);
             }else{
-                return res.status(501).send({ error: "You are not Authorized for this collection." });
+                return res.status(400).send({ error: "You are not Authorized for this collection." });
             }
 
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Collection Data" });
+        return res.status(500).send({ error: "Cannot Find Collection Data" });
     }
 }
 
@@ -141,17 +141,17 @@ export async function getCollectionByProject(req, res) {
     const { project } = req.query;
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
-        if (!project) return res.status(501).send({ error: "Invalid PROJECT" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
+        if (!project) return res.status(400).send({ error: "Invalid PROJECT" });
 
         CollectionModel.find({ username, project }, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(400).send({ error: "Couldn't Find the Data" });
 
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Collection Data" });
+        return res.status(500).send({ error: "Cannot Find Collection Data" });
     }
 }
 
@@ -187,6 +187,6 @@ export async function update(req, res) {
 
         res.status(200).json({msg: "Collection updated Successfully." ,updatedCollection});
     } catch (error) {
-        return res.status(501).send({ error });
+        return res.status(500).send({ error });
     }
 }

@@ -11,7 +11,7 @@ export async function verifyUser(req, res, next) {
         const { username } = req.method == "GET" ? req.query : req.body;
 
         // check the user existance
-        let exist = await UserModel.findOne({ username });
+        let exist = await UserModel.findOne({ $or: [ { email: username }, { username: username } ]});
         if (!exist) return res.status(404).send({ error: "Can't find User!" });
         next();
     } catch (error) {
@@ -94,7 +94,7 @@ export async function login(req, res) {
     const { username, password } = req.body;
 
     try {
-        UserModel.findOne({ username })
+        UserModel.findOne({ $or: [ { email: username }, { username: username } ]})
             .then((user) => {
                 bcrypt
                     .compare(password, user.password)
@@ -139,11 +139,11 @@ export async function getUser(req, res) {
     const { username } = req.params;
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
 
-        UserModel.findOne({ username }, function (err, user) {
+        UserModel.findOne({ $or: [ { email: username }, { username: username } ]}, function (err, user) {
             if (err) return res.status(500).send({ err });
-            if (!user) return res.status(501).send({ error: "Couldn't Find the User" });
+            if (!user) return res.status(400).send({ error: "Couldn't Find the User" });
 
             /** remove password from user */
             // mongoose return unnecessary data with object so convert it into json
@@ -152,7 +152,7 @@ export async function getUser(req, res) {
             return res.status(201).send(rest);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find User Data" });
+        return res.status(500).send({ error: "Cannot Find User Data" });
     }
 }
 
@@ -160,16 +160,16 @@ export async function deleteAccount(req, res) {
     const { username } = req.body;
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
 
         UserModel.deleteOne({ username }, function (err, user) {
             if (err) return res.status(500).send({ err });
-            if (!user) return res.status(501).send({ error: "Unable to delete Account" });
+            if (!user) return res.status(400).send({ error: "Unable to delete Account" });
 
             return res.status(204).send({ msg: "Account deleted sucessfully" });
         });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete Account" });
+        return res.status(500).send({ error: "Unable to delete Account" });
     }
 }
 
@@ -214,7 +214,7 @@ export async function updateUser(req, res) {
         }
     } catch (error) {
         if(req.file) unlinkFile(req.file.path);
-        return res.status(401).send({ error });
+        return res.status(500).send({ error });
     }
 }
 
@@ -266,7 +266,7 @@ export async function resetPassword(req, res) {
         const { username, password } = req.body;
 
         try {
-            UserModel.findOne({ username })
+            UserModel.findOne({ $or: [ { email: username }, { username: username } ]})
                 .then((user) => {
                     bcrypt
                         .hash(password, 10)
@@ -294,6 +294,6 @@ export async function resetPassword(req, res) {
             return res.status(500).send({ error });
         }
     } catch (error) {
-        return res.status(401).send({ error });
+        return res.status(500).send({ error });
     }
 }

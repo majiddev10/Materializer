@@ -18,12 +18,12 @@ let mailConfig = {
 
 let transporter = nodemailer.createTransport(mailConfig);
 
-let MailGenerator = new Mailgen({
+let mailGenerator = new Mailgen({
     theme: "default",
     product : {
-        name: "Mailgen",
-        link: 'https://mailgen.js/'
-    }
+        name: "Materializer",
+        link: 'https://materializer/'
+    },
 })
 
 /** POST: http://localhost:8080/api/registration/registerMail 
@@ -45,7 +45,7 @@ export const registerMail = async (req, res) => {
         }
     }
 
-    var emailBody = MailGenerator.generate(email);
+    var emailBody = mailGenerator.generate(email);
 
     let message = {
         from : process.env.SENDER_EMAIL,
