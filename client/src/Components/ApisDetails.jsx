@@ -33,12 +33,20 @@ function ApisDetails(props) {
         );
     return (
         <>
-            <h1>
-                RestFul API routes for <span>{response?.collectionName}</span>
-            </h1>
-            {response ? response?.apis.map((api, index) => (
-                <ApiUpdateForm key={api.apiId} apiId={api.apiId} />
-            )) : null}
+        <div className='api-form-wrapper'>
+            <div className="project-form min-w-[800px]">
+                <div className="c-project gap-0">
+                    <h3>
+                        RestFul API routes for <span>{response?.collectionName}</span>
+                    </h3>
+                    <div className='api-collection-forms'>
+                        {response ? response?.apis.map((api, index) => (
+                            <ApiUpdateForm key={api.apiId} apiId={api.apiId} />
+                        )) : null}
+                    </div>
+                </div>
+            </div>
+        </div>
         </>
     )
 }

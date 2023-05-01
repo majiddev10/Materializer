@@ -10,7 +10,12 @@ function CollectionListHeading(props) {
                 <h3 className="ml">
                     Collections of <span className="text-grey-800">{props?.project}</span> Project
                 </h3>
-                <Button variant="outlined" onClick={() => navigate("/backend/collection/new")}>
+                <Button variant="contained" onClick={() => navigate("/backend/collection/new")} 
+                style={{
+                    borderRadius: 0,
+                    backgroundColor: "#1f2937"
+                }}
+                >
                     Create New Collection
                 </Button>
             </div>
