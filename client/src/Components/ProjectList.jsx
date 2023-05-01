@@ -16,8 +16,8 @@ import { toast } from "react-hot-toast";
 import { red } from "@mui/material/colors";
 import { deleteProject } from "../redux/ProjectApiCalls";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import "../Styles/projectCollection.css";
 import { useDispatch, useSelector } from "react-redux";
+import "../Styles/projectCollection.css";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;

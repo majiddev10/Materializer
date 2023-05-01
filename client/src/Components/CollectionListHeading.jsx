@@ -6,9 +6,9 @@ function CollectionListHeading(props) {
     const navigate = useNavigate();
     return (
         <>
-            <div className="ml-header">
-                <h3 className="ml">
-                    Collections of <span className="text-grey-800">{props?.project}</span> Project
+            <div className="page-header-block">
+                <h3 className="page-heading">
+                    Collections of Project <span className="text-grey-800">{props?.project}</span>
                 </h3>
                 <Button variant="contained" onClick={() => navigate("/backend/collection/new")} 
                 style={{
