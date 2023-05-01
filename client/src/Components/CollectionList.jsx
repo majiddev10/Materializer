@@ -97,53 +97,62 @@ function CollectionList() {
     return response.length ? (
         <>
             <CollectionListHeading project={project} />
-            <div className="collection-table">
-                <div className="collec-list">
-                    <ul>
-                        {response.map((data, index) => (
-                            <li key={data._id}>
-                                <div>
-                                    <span>{index + 1}</span>
-                                    <div>{data.collectionName}</div>
-                                </div>
-                                <div>
-                                    <span
-                                        onClick={() => viewDetail(data._id)}
-                                        title="View Collection Detail"
-                                        className=" text-sm text-gray-500 cursor-pointer underline">
-                                        View Detail
-                                    </span>
-                                    <span
-                                        data-id={data._id}
-                                        onClick={() =>
-                                            handleClickOpen(data._id, data.collectionName)
-                                        }
-                                        className="bg-white rounded-full shadow-lg p-1 m-1">
-                                        <DeleteOutlineOutlinedIcon sx={{ color: red["A700"] }} />
-                                    </span>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                    <Dialog
-                        open={open}
-                        TransitionComponent={Transition}
-                        keepMounted
-                        onClose={handleClose}
-                        aria-describedby="alert-dialog-slide-description">
-                        <DialogTitle>Delete collection named {selectedCollection}</DialogTitle>
-                        <DialogContent>
-                            <DialogContentText id="alert-dialog-slide-description">
-                                Are you sure to delete {selectedCollection} collection permanatily?
-                            </DialogContentText>
-                        </DialogContent>
-                        <DialogActions>
-                            <Button onClick={() => handleDelete(selectedIndex)} color="error">
-                                Delete
-                            </Button>
-                            <Button onClick={handleClose}>Cancle</Button>
-                        </DialogActions>
-                    </Dialog>
+            <div className='api-form-wrapper'>
+                <div className="collection-table sm:min-w-[0] min-w-[500px]">
+                    <div className="collec-list">
+                        <ul>
+                            {response.map((data, index) => (
+                                <li key={data._id}>
+                                    <div>
+                                        <span>{index + 1}</span>
+                                        <div>{data.collectionName}</div>
+                                    </div>
+                                    <div>
+                                        <span
+                                            onClick={() => viewDetail(data._id)}
+                                            title="View Collection Detail"
+                                            className=" text-sm text-gray-500 cursor-pointer underline">
+                                            View Detail
+                                        </span>
+                                        <span
+                                            data-id={data._id}
+                                            onClick={() =>
+                                                handleClickOpen(data._id, data.collectionName)
+                                            }
+                                            className="bg-white rounded-full shadow-lg p-1 m-1">
+                                            <DeleteOutlineOutlinedIcon sx={{ color: red["A700"] }} />
+                                        </span>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                        <Dialog
+                            open={open}
+                            TransitionComponent={Transition}
+                            keepMounted
+                            onClose={handleClose}
+                            aria-describedby="alert-dialog-slide-description">
+                            <DialogTitle>Delete collection named {selectedCollection}</DialogTitle>
+                            <DialogContent>
+                                <DialogContentText id="alert-dialog-slide-description">
+                                    Are you sure to delete {selectedCollection} collection permanatily?
+                                </DialogContentText>
+                            </DialogContent>
+                            <DialogActions>
+                                <Button onClick={() => handleDelete(selectedIndex)} color="error">
+                                    Delete
+                                </Button>
+                                <Button variant="contained" onClick={handleClose}
+                                style={{
+                                    borderRadius: 0,
+                                    backgroundColor: "#1f2937"
+                                }}
+                                >
+                                    Cancle
+                                </Button>
+                            </DialogActions>
+                        </Dialog>
+                    </div>
                 </div>
             </div>
         </>

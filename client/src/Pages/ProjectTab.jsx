@@ -65,7 +65,12 @@ function ProjectTab() {
         <>
             <div className="ml-header">
                 <h1 className="ml">Projects</h1>
-                <Button variant="outlined" onClick={handleClickOpen}>
+                <Button variant="contained" onClick={handleClickOpen}
+                style={{
+                    borderRadius: 0,
+                    backgroundColor: "#1f2937"
+                }}
+                >
                     Create New Project
                 </Button>
             </div>
@@ -88,8 +93,8 @@ function ProjectTab() {
                     />
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>Cancel</Button>
-                    <Button onClick={handleCreate}>Create</Button>
+                    <Button variant="contained" onClick={handleClose} style={{borderRadius: 0,backgroundColor: "#1f2937"}}>Cancel</Button>
+                    <Button variant="contained" onClick={handleCreate} style={{borderRadius: 0,backgroundColor: "#1f2937"}}>Create</Button>
                 </DialogActions>
             </Dialog>
             <ProjectList />

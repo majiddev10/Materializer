@@ -80,8 +80,8 @@
 }
 .ml-error {
     text-align: center;
-    font-size: xx-large;
     color: rgb(1, 6, 62);
     padding: 30px 0px;
     font-weight: bolder;
+    @apply lg:text-3xl md:text-2xl text-xl
 }

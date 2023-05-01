@@ -110,7 +110,12 @@ export default function Login() {
                                     }}
                                 />
 
-                                <Button variant="contained" type="submit">
+                                <Button variant="contained" type="submit" 
+                                style={{
+                                    borderRadius: 0,
+                                    backgroundColor: "#1f2937"
+                                }}
+                                >
                                     Login
                                 </Button>
                             </div>
