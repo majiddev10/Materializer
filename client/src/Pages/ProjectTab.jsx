@@ -99,12 +99,12 @@ function ProjectTab() {
             </Dialog>
             <ProjectList />
             <Notes
-            noteData={{
-                critical : ["my name is majid."],
-                info : ['majid','hai'],
-                warning : ['brother','gg']
-            }}  
-        />
+                noteData={{
+                    info: ['BY default Demo project is ACTIVE'],
+                    warning: ['warning messsage here'],
+                    critical: ["critical message here"]
+                }}
+            />
         </>
     );
 }

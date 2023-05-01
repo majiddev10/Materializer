@@ -10,6 +10,7 @@ import CollectionRouter from "./router/collectionRouter.js";
 import ProjectRouter from "./router/projectRouter.js";
 import ApiRouter from "./router/ApiRouter.js";
 
+dotenv.config();
 const app = express();
 
 /** middlewares */
@@ -17,7 +18,6 @@ app.use(express.json());
 app.use(cors());
 app.use(morgan("tiny"));
 app.use(express.urlencoded({ extended: true }));
-dotenv.config();
 app.disable("x-powered-by"); // less hackers know about our stack
 
 const port = process.env.PORT || 8080;
