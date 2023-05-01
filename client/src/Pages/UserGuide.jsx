@@ -7,7 +7,7 @@ function UserGuide() {
     return (
         <>
             <Header activePage="user-guide"/>
-            <div className="body-fheader ml-header">
+            <div className="body-fheader page-header-block">
                 <h1 className="ml sm:ml-[20px]">User Guide</h1>
             </div>
             <div className="ug-container">

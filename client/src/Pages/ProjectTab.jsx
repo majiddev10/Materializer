@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { create, isProjectExist } from "../redux/ProjectApiCalls";
 import Notes from "../Components/Notes";
 
+
 function ProjectTab() {
     const [open, setOpen] = useState(false);
     const [name, setName] = useState("");
@@ -63,8 +64,8 @@ function ProjectTab() {
 
     return (
         <>
-            <div className="ml-header">
-                <h1 className="ml">Projects</h1>
+            <div className="page-header-block">
+                <h1 className="page-heading">Projects</h1>
                 <Button variant="contained" onClick={handleClickOpen}
                 style={{
                     borderRadius: 0,

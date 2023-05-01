@@ -2,6 +2,8 @@ import React from 'react'
 import InputBase from "@mui/material/InputBase";
 import SearchIcon from "@mui/icons-material/Search";
 import { styled, alpha } from "@mui/material/styles";
+import { Button } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 const Search = styled("div")(({ theme }) => ({
     position: "relative",
@@ -46,10 +48,12 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 function MediaGalleryHeading() {
+
+    const navigate = useNavigate();
     return (<>
-        <div className="ml-header">
-            <h1 className="ml">Gallery</h1>
-            <div className="ml-header-content hidden">
+        <div className="page-header-block">
+            <h1 className="page-heading">Gallery</h1>
+            <div className="page-header-block-content hidden">
                 <Search className="shadow-md">
                     <SearchIconWrapper>
                         <SearchIcon />
@@ -60,9 +64,17 @@ function MediaGalleryHeading() {
                     />
                 </Search>
             </div>
+            <Button variant="contained" onClick={() => navigate("/media/uploader")} 
+                style={{
+                    borderRadius: 0,
+                    backgroundColor: "#1f2937"
+                }}
+            >
+                   Uploade More Images
+            </Button>
         </div>
     </>
     )
 }
 
-export default MediaGalleryHeading
+export default MediaGalleryHeading;

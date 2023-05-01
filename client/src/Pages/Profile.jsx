@@ -242,7 +242,9 @@ export default function Profile() {
                         <div className="text-center pb-4">
                             <span className="text-gray-500">
                                 Delete My Account Permanatily.?{" "}
-                                <Button onClick={handleClickOpen} variant="contained" color="error">
+                                <Button 
+                                style={{borderRadius: 0}}
+                                onClick={handleClickOpen} variant="contained" color="error">
                                     Delete Account
                                 </Button>
                                 <Dialog

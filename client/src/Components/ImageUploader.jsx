@@ -76,8 +76,8 @@ function ImageUploader(props) {
 
     return (
         <>
-            <div className="ml-header">
-                <h1 className="ml">Images Uploader</h1>
+            <div className="page-header-block">
+                <h1 className="page-heading">Images Uploader</h1>
             </div>
             <form
                 onDragOver={hanbleDragOver}
@@ -111,6 +111,7 @@ function ImageUploader(props) {
                     <Button
                         style={{
                             borderRadius: 0,
+                            color: '#FFFFFF',
                             backgroundColor: "#1f2937"
                         }}
                         variant="contained"
