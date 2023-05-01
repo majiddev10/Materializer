@@ -31,8 +31,8 @@ function Apis() {
 
     return (
         <>
-            <div className="ml-header">
-                <h1 className="ml">APIs</h1>
+            <div className="page-header-block">
+                <h1 className="page-heading">APIs</h1>
             </div>
             {collections.length ? (
                 <>

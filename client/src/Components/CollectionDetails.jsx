@@ -93,8 +93,8 @@ function CollectionDetails() {
         );
     return response ? (
         <>
-            <div className="ml-header">
-                <h3 className="ml">{collectionName}</h3>
+            <div className="page-header-block">
+                <h3 className="page-heading">{collectionName}</h3>
                 <div className="header-content">
                     <Button variant="contained" onClick={() => navigate("/backend/collection/new")} 
                     style={{
