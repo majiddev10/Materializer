@@ -4,13 +4,20 @@ import { useSelector } from "react-redux";
 import Menu from "./Menu";
 import Logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import { logout } from "../redux/reducers/userRedux";
 import "../Styles/header.css";
 
 function Header(props) {
     const { currentUser } = useSelector((state) => state.user);
     const [menuSideClass, setMenuSlideClass] = useState("menu-slide-right");
+
+    const dispatch = useDispatch();
+
+    const handleLogout = () => dispatch(logout());
+
     function handleClassChange() {
         setMenuSlideClass(
             menuSideClass === "menu-slide-right"
@@ -102,6 +109,10 @@ function Header(props) {
                                     <Button
                                         variant="contained"
                                         className="login"
+                                        style={{
+                                            borderRadius: 0,
+                                            backgroundColor: "#1f2937"
+                                        }}
                                     >
                                         Login
                                     </Button>
@@ -109,7 +120,11 @@ function Header(props) {
                                 <Link to="/register">
                                     <Button
                                         variant="contained"
-                                        className="register "
+                                        className="register"
+                                        style={{
+                                            borderRadius: 0,
+                                            backgroundColor: "#1f2937"
+                                        }}
                                     >
                                         SignUp
                                     </Button>
@@ -180,7 +195,7 @@ function Header(props) {
                                 <Link to="/profile">
                                     <li>Profile</li>
                                 </Link>
-                                <Link>
+                                <Link onClick={handleLogout}>
                                     <li className="bg-red-100">Log out</li>
                                 </Link>
                             </>

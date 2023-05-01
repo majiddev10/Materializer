@@ -127,7 +127,11 @@ export default function Register() {
                                         ),
                                     }}
                                 />
-                                <Button variant="contained" type="submit">
+                                <Button variant="contained" type="submit"
+                                style={{
+                                    borderRadius: 0,
+                                    backgroundColor: "#1f2937"
+                                }}>
                                     Register
                                 </Button>
                             </div>

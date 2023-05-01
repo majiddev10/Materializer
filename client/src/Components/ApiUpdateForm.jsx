@@ -1,15 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from "react";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from '../middleware/requestMethods';
-import { Button, Checkbox, CircularProgress, FormControlLabel, MenuItem, TextField } from '@mui/material';
+import { userRequest } from "../middleware/requestMethods";
+import {
+    Button,
+    Checkbox,
+    CircularProgress,
+    FormControlLabel,
+    MenuItem,
+    TextField,
+} from "@mui/material";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import { toast } from 'react-hot-toast';
-import { methods, types } from '../helper/apiHelper';
-import { update } from '../redux/ApisServerCalls';
+import { toast } from "react-hot-toast";
+import { methods, types } from "../helper/apiHelper";
+import { update } from "../redux/ApisServerCalls";
 
 function ApiUpdateForm(props) {
-
-    const [apiId, setApiId] = useState(props.apiId)
+    const [apiId, setApiId] = useState(props.apiId);
     const [resData, setResData] = useState({});
 
     const { response, loading, error, fetchData } = useFetch(
@@ -19,22 +25,28 @@ function ApiUpdateForm(props) {
     );
 
     useEffect(() => {
-        setApiId(props.apiId)
-    }, [props.apiId])
+        setApiId(props.apiId);
+    }, [props.apiId]);
 
     useEffect(() => {
         setResData(Object.assign({}, response));
-    }, [response])
-
+    }, [response]);
 
     const handleChange = (e) => {
         if (e.target.name === "exportIncluded") {
-            setResData(Object.assign({}, resData, { [e.target.name]: e.target.checked }))
+            setResData(
+                Object.assign({}, resData, {
+                    [e.target.name]: e.target.checked,
+                })
+            );
         } else {
-            setResData(Object.assign({}, resData, { [e.target.name]: e.target.value.replace(/\s+/g, '') }))
+            setResData(
+                Object.assign({}, resData, {
+                    [e.target.name]: e.target.value.replace(/\s+/g, ""),
+                })
+            );
         }
-
-    }
+    };
 
     const handleCopy = (e) => {
         navigator.clipboard.writeText(e.currentTarget.dataset.full_url);
@@ -44,10 +56,9 @@ function ApiUpdateForm(props) {
     const handleSubmit = (_id) => {
         let res = update(_id, resData);
         res.then((data) => {
-            fetchData()
-        })
-
-    }
+            fetchData();
+        });
+    };
 
     if (loading)
         return (
@@ -63,9 +74,13 @@ function ApiUpdateForm(props) {
         );
     return (
         <>
-            {resData ?
-                <form className='flex felx-row' key={resData._id} onSubmit={(e) => e.preventDefault()}>
-                    {resData?.name ? <TextField
+            {resData ? (
+                <form
+                    className="api-routes-form"
+                    key={resData._id}
+                    onSubmit={(e) => e.preventDefault()}
+                >
+                    <TextField
                         id="name"
                         name="name"
                         label="Name"
@@ -73,8 +88,8 @@ function ApiUpdateForm(props) {
                         value={resData?.name}
                         required
                         disabled
-                    /> : null}
-                    {resData?.apiBaseUrl ? <TextField
+                    />
+                    <TextField
                         id="apiBaseUrl"
                         name="apiBaseUrl"
                         label="Base URL"
@@ -82,8 +97,8 @@ function ApiUpdateForm(props) {
                         value={resData?.apiBaseUrl}
                         required
                         disabled
-                    /> : null}
-                    {resData?.apiEndUrl ? <TextField
+                    />
+                    <TextField
                         id="apiEndUrl"
                         name="apiEndUrl"
                         label="End URL"
@@ -91,61 +106,80 @@ function ApiUpdateForm(props) {
                         value={resData?.apiEndUrl}
                         required
                         onChange={(e) => handleChange(e)}
-                    /> : null}
-                    {resData?.apiMethod ? <TextField
-                        id="apiMethod"
-                        name="apiMethod"
-                        label="Method"
-                        variant="standard"
-                        value={resData?.apiMethod}
-                        required
-                        select
-                        onChange={(e) => handleChange(e)} //drop down ]
-                    >
-                        {methods.map((option) => (
-                            <MenuItem key={option.label} value={option.value}>
-                                {option.value}
-                            </MenuItem>
-                        ))}
-                    </TextField> : null}
-                    {resData?.type ? <TextField
-                        id="type"
-                        name="type"
-                        label="Type"
-                        variant="standard"
-                        value={resData?.type}
-                        required
-                        select
-                        onChange={(e) => handleChange(e)}
-                    >
-                        {types.map((option) => (
-                            <MenuItem key={option.label} value={option.value}>
-                                {option.value}
-                            </MenuItem>
-                        ))}
-
-                    </TextField> : null}
+                    />
+                    <div className="w-[100px]">
+                        <TextField
+                            id="apiMethod"
+                            name="apiMethod"
+                            label="Method"
+                            variant="standard"
+                            fullWidth
+                            value={resData?.apiMethod}
+                            required
+                            select
+                            onChange={(e) => handleChange(e)} //drop down ]
+                        >
+                            {methods.map((option) => (
+                                <MenuItem key={option.label} value={option.value}>
+                                    {option.value}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    </div>
+                    <div className="w-[90px]">
+                        <TextField
+                            id="type"
+                            name="type"
+                            label="Type"
+                            variant="standard"
+                            fullWidth
+                            value={resData?.type}
+                            required
+                            select
+                            onChange={(e) => handleChange(e)}
+                        >
+                            {types.map((option) => (
+                                <MenuItem key={option.label} value={option.value}>
+                                    {option.value}
+                                </MenuItem>
+                            ))}
+                        </TextField>
+                    </div>
                     <FormControlLabel
-                        control={<Checkbox />}
+                        control={<Checkbox sx={{color:'#1f2937','&.Mui-checked': {
+                            color: "#1f2937",
+                        }}}/>}
                         checked={resData.exportIncluded}
-                        label="Include in Export"
+                        label="Added in Export"
                         name="exportIncluded"
                         onChange={(e) => handleChange(e)}
                     />
                     <span
-                        title='copy URL'
-                        data-full_url={(resData.apiBaseUrl + resData.apiEndUrl).toString()}
+                        title="copy URL"
+                        data-full_url={(
+                            resData.apiBaseUrl + resData.apiEndUrl
+                        ).toString()}
                         onClick={handleCopy}
-                        className="bg-white rounded-full p-2 drop-shadow-lg">
+                        className="bg-white rounded-full p-2 drop-shadow-lg cursor-pointer"
+                    >
                         <ContentCopyIcon className="copy-icon" />
                     </span>
-                    <Button type='submit' variant='contained' onClick={(e) => handleSubmit(resData._id)}>Update</Button>
-
-
-                </form> : null
-            }
+                    <Button
+                        style={{
+                            borderRadius: 0,
+                            backgroundColor: "#1f2937",
+                        
+                        }}
+                        type="submit"
+                        variant="contained"
+                        onClick={(e) => handleSubmit(resData._id)}
+                    >
+                        Update
+                    </Button>
+                </form>
+            ) : null}
         </>
-    )
+    );
 }
 
-export default ApiUpdateForm
+export default ApiUpdateForm;

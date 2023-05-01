@@ -221,7 +221,12 @@ export default function Profile() {
                                     multiline
                                     rows={2}
                                 />
-                                <Button variant="contained" type="submit">
+                                <Button variant="contained" type="submit"
+                                style={{
+                                    borderRadius: 0,
+                                    backgroundColor: "#1f2937"
+                                }}
+                                >
                                     Update
                                 </Button>
                             </div>
@@ -259,7 +264,14 @@ export default function Profile() {
                                         <Button onClick={userDelete} color="error">
                                             Delete
                                         </Button>
-                                        <Button onClick={handleClose}>Cancle</Button>
+                                        <Button onClick={handleClose} variant="contained"
+                                        style={{
+                                            borderRadius: 0,
+                                            backgroundColor: "#1f2937"
+                                        }}
+                                        >
+                                            Cancle
+                                        </Button>
                                     </DialogActions>
                                 </Dialog>
                             </span>

@@ -157,7 +157,14 @@ function ProjectList() {
                     <Button onClick={() => handleDelete(selectedIndex)} color="error">
                         Delete
                     </Button>
-                    <Button onClick={handleClose}>Cancle</Button>
+                    <Button variant="contained" onClick={handleClose}
+                    style={{
+                        borderRadius: 0,
+                        backgroundColor: "#1f2937"
+                    }}
+                    >
+                        Cancle
+                    </Button>
                 </DialogActions>
             </Dialog>
         </div>
