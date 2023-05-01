@@ -2,7 +2,9 @@ import React from 'react'
 
 function Export() {
   return (
-    <div>Export</div>
+    <div className="page-header-block">
+    <h1 className="page-heading">Export Project</h1>
+</div>
   )
 }
 

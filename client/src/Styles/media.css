@@ -1,24 +1,25 @@
-.ml-header,
-.ml-header-content {
+.page-header-block,
+.page-header-block-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
-.ml {
+.page-heading {
+    font-family: 'Fjalla One';
     @apply text-xl lg:text-3xl font-bold;
 }
-.ml-header {
+.page-header-block {
     padding: 20px 32px 20px 20px;
 }
-.ml-header-content {
+.page-header-block-content {
     gap: 20px;
 }
 .ml-img-data {
     padding: 30px 50px;
     @apply h-[76vh] overflow-y-auto;
 }
-.ml-img-info {
-    z-index: -99;
+.ml-img-info, .ml-img-info.always {
+    z-index: 99;
     width: 100%;
     position: relative;
 }
@@ -30,7 +31,9 @@
 .copy-icon:hover{
     color: #0ea70e;
 }
-.ml-img-info:hover > .imgbox {
+.ml-img-info:hover > .imgbox,
+.ml-img-info.always > .imgbox
+ {
     filter: brightness(60%);
 }
 .imgbox img {
@@ -55,7 +58,9 @@
     cursor: pointer;
     display: none;
 }
-.ml-img-info .title {
+.ml-img-info .title,
+.ml-img-info.always .title
+{
     text-align: center;
     position: absolute;
     bottom: 0px;
@@ -67,10 +72,15 @@
     display: none;
 }
 .ml-img-info:hover > .btn span,
-.ml-img-info:hover > .title {
+.ml-img-info.always > .btn span,
+.ml-img-info:hover > .title,
+.ml-img-info.always > .title
+ {
     display: block;
 }
-.ml-img-info:hover > .title {
+.ml-img-info:hover > .title,
+.ml-img-info.always > .title
+ {
     display: block;
     text-overflow: ellipsis;
 

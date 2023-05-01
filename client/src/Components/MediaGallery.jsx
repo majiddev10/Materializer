@@ -15,6 +15,7 @@ import MediaGalleryHeading from "./MediaGalleryHeading";
 
 function MediaGallery() {
     const { project } = useSelector((state) => state.project);
+    const [isMobile, setIsMobile] = useState(false);
     const { response, loading, error, fetchData } = useFetch(userRequest, `/media/all`, "get", {
         project,
     });
@@ -52,6 +53,21 @@ function MediaGallery() {
         // eslint-disable-next-line
     }, [deleted, project]);
 
+    useEffect(() => {
+        const handleResize = () => {
+          if (window.innerWidth < 768) {
+            setIsMobile(true);
+          } else {
+            setIsMobile(false);
+          }
+        };
+    
+        handleResize();
+        window.addEventListener('resize', handleResize);
+    
+        return () => window.removeEventListener('resize', handleResize);
+      }, []);
+
     if (loading)
         return (
             <>
@@ -77,7 +93,7 @@ function MediaGallery() {
                 <ImageList variant="masonry" cols={getCols()} gap={8}>
                     {response.map((item) => (
                         <ImageListItem key={item._id}>
-                            <div className="ml-img-info">
+                            <div className={`ml-img-info ${isMobile ? ' always' : ''}`}>
                                 <div className="imgbox">
                                     <img
                                         className="shadow-md"
@@ -110,7 +126,7 @@ function MediaGallery() {
         </>
     ) : (
         <div className="h-[84vh]">
-            <h1 className="ml">Gallery</h1>
+            <h1 className="page-heading">Gallery</h1>
             <p className="ml-error h-[84vh] flex justify-center items-center">
                 <i>User have no Image Data</i> {".·´¯`(>▂<)´¯`·."}
             </p>

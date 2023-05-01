@@ -53,11 +53,24 @@ function ApiUpdateForm(props) {
         toast.success("copied: " + e.currentTarget.dataset.full_url);
     };
 
-    const handleSubmit = (_id) => {
+    const submitRequest = (_id) => {
         let res = update(_id, resData);
         res.then((data) => {
             fetchData();
         });
+    }
+
+    const handleSubmit = (_id) => {
+        let colName = props?.collectionName;
+        if ([`Get${colName}`, `Delete${colName}`, `Update${colName}`].includes(resData.name)){
+            if (!resData.apiEndUrl.endsWith("/:id")){
+                toast.error("End URL must ends with /:id.")
+            }else{
+                submitRequest(_id);
+            }
+        }else{
+            submitRequest(_id);
+        }
     };
 
     if (loading)

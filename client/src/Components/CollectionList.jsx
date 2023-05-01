@@ -158,11 +158,7 @@ function CollectionList() {
         </>
     ) : (
         <div className="h-[84vh]">
-            <div className="ml-header">
-                <h3 className="ml">
-                    Collections of <span className="text-grey-800">{project}</span> Project
-                </h3>
-            </div>
+            <CollectionListHeading project={project} />
             <p className="ml-error h-[84vh] flex justify-center items-center">
                 <i>You have no Collection</i> {".·´¯`(>▂<)´¯`·."}
             </p>

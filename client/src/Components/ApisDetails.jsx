@@ -41,7 +41,7 @@ function ApisDetails(props) {
                     </h3>
                     <div className='api-collection-forms'>
                         {response ? response?.apis.map((api, index) => (
-                            <ApiUpdateForm key={api.apiId} apiId={api.apiId} />
+                            <ApiUpdateForm key={api.apiId} apiId={api.apiId} collectionName={response?.collectionName} />
                         )) : null}
                     </div>
                 </div>
