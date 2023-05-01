@@ -39,15 +39,15 @@ export async function deleteProject(req, res, next) {
     const { username } = req.user;
 
     try {
-        if (!id) return res.status(501).send({ error: "Invalid id" });
+        if (!id) return res.status(400).send({ error: "Invalid id" });
         const project = await ProjectModel.findOne({ _id: id, username });
         const response = await ProjectModel.findOneAndDelete({ _id: id, username });
-        if (!response) return res.status(501).send({ error: "Unable to delete Project" });
+        if (!response) return res.status(404).send({ error: "Unable to delete Project" });
         req.params.project = project.name;
         next();
 
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete Project" });
+        return res.status(500).send({ error: "Unable to delete Project" });
     }
 }
 
@@ -63,7 +63,7 @@ export async function configs(req, res) {
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Preoject Data" });
+        return res.status(500).send({ error: "Cannot Find Preoject Data" });
     }
 }
 
@@ -79,7 +79,7 @@ export async function isProjectExist(req, res) {
             return res.status(200).send({ exist: true });
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Project Data" });
+        return res.status(500).send({ error: "Cannot Find Project Data" });
     }
 }
 
@@ -90,16 +90,16 @@ export async function getById(req, res) {
     try {
         ProjectModel.findById(id, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(400).send({ error: "Couldn't Find the Data" });
 
             if (data.username === username) {
                 return res.status(200).send(data);
             } else {
-                return res.status(501).send({ error: "You are not Authorized for this project." });
+                return res.status(400).send({ error: "You are not Authorized for this project." });
             }
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find Project Data" });
+        return res.status(500).send({ error: "Cannot Find Project Data" });
     }
 }
 
@@ -107,16 +107,16 @@ export async function getAll(req, res) {
     const { username } = req.user;
 
     try {
-        if (!username) return res.status(501).send({ error: "Invalid Username" });
+        if (!username) return res.status(400).send({ error: "Invalid Username" });
 
         ProjectModel.find({ username }, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
 
             return res.status(200).send(data);
         });
     } catch (error) {
-        return res.status(404).send({ error: "Cannot Find project Data" });
+        return res.status(500).send({ error: "Cannot Find project Data" });
     }
 }
 
@@ -128,11 +128,11 @@ export async function update(req, res) {
 
         ProjectModel.findOneAndUpdate({ _id: id, username, name: project }, {configs: data },function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(400).send({ error: "Unable to update data" });
+            if (!data) return res.status(404).send({ error: "Unable to update data" });
 
             return res.status(201).send(data);
         });
     } catch (error) {
-        return res.status(501).send({ error });
+        return res.status(500).send({ error });
     }
 }
