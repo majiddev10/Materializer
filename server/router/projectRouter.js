@@ -4,10 +4,13 @@ const ProjectRouter = Router();
 /** import all controllers */
 import * as projectController from "../controllers/projectController.js";
 import * as collectionController from "../controllers/collectionController.js";
+import * as exportController from "../controllers/exportController.js";
 import Auth from "../middleware/auth.js";
 
 /** POST Methods */
 ProjectRouter.route("/create").post(Auth, projectController.create); // create new project
+ProjectRouter.route("/export/:project").post(Auth, exportController.exportProject); // Export project
+
 ProjectRouter.route("/delete").post(
     Auth,
     projectController.deleteProject,

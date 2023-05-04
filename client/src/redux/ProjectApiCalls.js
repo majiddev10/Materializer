@@ -1,10 +1,11 @@
 import { userRequest } from "../middleware/requestMethods";
 import { toast } from "react-hot-toast";
+import JSZip from "jszip";
 
 export const create = async (name) => {
     const projectCreation = toast.loading("Creating...");
     try {
-        const res = await userRequest.post("/project/create", {name});
+        const res = await userRequest.post("/project/create", { name });
         toast.dismiss(projectCreation);
         toast.success(res.data?.msg ?? "Project Createded Successfully.");
         return Promise.resolve(res);
@@ -36,7 +37,7 @@ export const isProjectExist = async (name) => {
 export const deleteProject = async (id) => {
     let deleting = toast.loading("Deleting Project...");
     try {
-        const res = await userRequest.post(`/project/delete`, {id});
+        const res = await userRequest.post(`/project/delete`, { id });
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Project Deleted Successfully.");
         return Promise.resolve(res);
@@ -61,6 +62,56 @@ export const update = async (body) => {
         toast.error(err?.response?.data?.error ?? "Couldn't Update Project Configs...!");
         return Promise.reject({
             error: err?.response?.data?.error ?? "Couldn't Update Configs...!",
+        });
+    }
+};
+
+export const exportProject = async (project) => {
+    let exporting = toast.loading("Exporting");
+    try {
+        userRequest
+            .post(`/project/export/${project}`, { responseType: "application/zip" })
+            .then((res) => {
+                const blob = new Blob([res.data], { type: "application/zip" });
+
+                // create a new JSZip instance
+                const zip = new JSZip();
+
+                // use the file() method to load the zip file from the blob
+                zip.loadAsync(blob).then(function (zip) {
+                    // create a new zip file containing the unzipped contents
+                    const newZip = new JSZip();
+                    zip.forEach(function (relativePath, file) {
+                        newZip.file(relativePath, file.async("blob"));
+                    });
+
+                    // create a new Blob containing the unzipped contents
+                    newZip.generateAsync({ type: "blob" }).then(function (content) {
+                        // create a download link for the Blob
+                        const link = document.createElement("a");
+                        link.download = `${project}.zip`;
+                        link.href = URL.createObjectURL(content);
+
+                        // click the link to trigger the download
+                        link.click();
+                    });
+                });
+                toast.dismiss(exporting);
+                // toast.success(res.data.msg ?? "Project Exported");
+                // const url = window.URL.createObjectURL(new Blob([res.data],{type: 'application/zip'}));
+                // const link = document.createElement('a');
+                //  link.href = url;
+                //  link.setAttribute('download', 'name.zip');
+                //  document.body.appendChild(link);
+                //  link.click();
+            });
+
+        // return Promise.resolve(res);
+    } catch (err) {
+        // toast.dismiss(exporting);
+        toast.error(err?.response?.data?.error ?? "Couldn't export Project");
+        return Promise.reject({
+            error: err?.response?.data?.error ?? "Couldn't Export ",
         });
     }
 };
