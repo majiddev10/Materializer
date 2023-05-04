@@ -9,32 +9,43 @@ const dependenciesList = {
     path: "^0.12.7",
 };
 
-export const getpackageJson = (name, dependencies= Object.assign({},dependenciesList)) => {
-    let file = `{
-        "name": "${name ?? ""}",
-        "version": "1.0.0",
-        "description": "",
-        "main": "index.js",
-        "type": "module",
-        "scripts": {
-          "start": "node server/index.js",
-          "dev": "nodemon server/index.js"
-        },
-        "keywords": [],
-        "author": "",
-        "license": "ISC",
-        "dependencies": {
-            `;
+const defaultDependencies = [
+    "bcrypt",
+    "cors",
+    "dotenv",
+    "express",
+    "jsonwebtoken",
+    "mongoose",
+    "nodemon",
+    "path",
+]
 
+export const getpackageJson = (projectName, dependencies = defaultDependencies) => {
+    let file = `{
+    "name": "${projectName ?? ""}",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server/index.js",
+        "dev": "nodemon server/index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {\n`;
+
+    let first = true;
     for (const dep of dependencies) {
         if (typeof dependenciesList[dep] !== "undefined") {
-            file += `"${dep}": "${dependenciesList[dep]}",
-            `;
+            if (!first) file += `,\n`
+            file += `\t    "${dep}": "${dependenciesList[dep]}"`;
+            first = false;
         }
     }
-    file += `
-        }
-      }`;
+    file += `\n\t}
+}`;
 
     return file;
 };
@@ -87,7 +98,7 @@ export default connect;`;
     return file;
 };
 
-export const getRouter = (colName , routes) => {
+export const getRouter = (colName , apis) => {
 
     let file = `import { Router } from "express";
 const ${colName}Router = Router();
@@ -98,7 +109,7 @@ import Auth from "../middleware/auth.js";
     
 /** API Routes Methods */\n`
 
-    for (const data of routes) {
+    for (const data of apis) {
         if (data.exportIncluded){
             const middleware = data.type === "private" ? "Auth, " : "";
             const templateString = `${colName}Router.route("${data.apiEndUrl}").${data.apiMethod.toLowerCase()}(${middleware}${colName}Controller.${data.name}());\n`;
@@ -112,7 +123,7 @@ export default ${colName}Router;
 }
 
 
-const getAuthMid = () => {
+export const getAuthMid = () => {
     let file = `import jwt from 'jsonwebtoken';
 
     /** auth middleware */
@@ -289,7 +300,7 @@ app.get("/", (req, res) => {
 /** api routes */\n`
 
 for (const collection of collections) {
-    file += `app.use("${collection.collectionName.toLowerCase()}", ${collection.collectionName}Router);\n`
+    file += `app.use("/${collection.collectionName.toLowerCase()}", ${collection.collectionName}Router);\n`
 }
 file +=`
 /** start server only when we have valid connection */
