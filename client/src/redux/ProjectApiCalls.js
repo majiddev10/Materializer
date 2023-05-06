@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 export const create = async (name) => {
     const projectCreation = toast.loading("Creating...");
     try {
-        const res = await userRequest.post("/project/create", {name});
+        const res = await userRequest.post("/project/create", { name });
         toast.dismiss(projectCreation);
         toast.success(res.data?.msg ?? "Project Createded Successfully.");
         return Promise.resolve(res);
@@ -36,7 +36,7 @@ export const isProjectExist = async (name) => {
 export const deleteProject = async (id) => {
     let deleting = toast.loading("Deleting Project...");
     try {
-        const res = await userRequest.post(`/project/delete`, {id});
+        const res = await userRequest.post(`/project/delete`, { id });
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Project Deleted Successfully.");
         return Promise.resolve(res);
@@ -61,6 +61,29 @@ export const update = async (body) => {
         toast.error(err?.response?.data?.error ?? "Couldn't Update Project Configs...!");
         return Promise.reject({
             error: err?.response?.data?.error ?? "Couldn't Update Configs...!",
+        });
+    }
+};
+
+export const exportProject = async (project) => {
+    let exporting = toast.loading("Exporting");
+    try {
+        userRequest
+            .get(`/project/export/${project}`, { responseType: "blob" })
+            .then((res) => {
+                const blob = new Blob([res.data], { type: "application/zip" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = `Materializer_${project}.zip`;
+                link.click();
+                toast.dismiss(exporting);
+            });
+
+    } catch (err) {
+        toast.dismiss(exporting);
+        toast.error(err?.response?.data?.error ?? "Couldn't export Project");
+        return Promise.reject({
+            error: err?.response?.data?.error ?? "Couldn't Export ",
         });
     }
 };
