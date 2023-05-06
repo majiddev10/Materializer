@@ -14,18 +14,20 @@ import CollectionModel from "../model/Collection.model.js";
 import path from "node:path";
 import ApisModel from "../model/Apis.model.js";
 export async function exportProject(req, res) {
-    const { username } = req.user;
+    const { _id, username } = req.user;
     const { project } = req.params;
-    const directoryName = username;
-
-    const archive = archiver("zip", { zlib: { level: 9 } });
-    const output = createWriteStream(`${project}.zip`);
+    const directoryName = path.join("server", "public", "users", username);
+    const zipFileLocation = path.join("server", "public", "users", "downloads", _id + username );
 
     if (existsSync(directoryName)) {
         rmSync(directoryName, { recursive: true });
     }
+    if (existsSync(zipFileLocation)) {
+        rmSync(zipFileLocation, { recursive: true });
+    }
 
     mkdirSync(directoryName);
+    mkdirSync(zipFileLocation);
 
     let packageJsonFile = getpackageJson(project);
 
@@ -113,31 +115,24 @@ export async function exportProject(req, res) {
         ...routePromices,
         ...controllerPromices,
         ...indexFilePromise,
-    ]).then((data) => {
-        console.log(data);
+    ]).then(() => {
+        createZip(project, directoryName, zipFileLocation)
+            .then(() => {
+                res.setHeader("Content-Type", "blob");
+                res.setHeader("Content-Disposition", `attachment; filename=${project}.zip`);
 
-        archive.pipe(output);
-        archive.directory(path.join(`${username}`), false);
-        archive.finalize();
+                res.download(path.join(zipFileLocation, `${project}.zip`), (err) => {
+                    if (err) {
+                        console.error(err);
+                        res.status(504).send({ error });
+                    } else {
+                        rmSync(directoryName, { recursive: true });
+                        rmSync(zipFileLocation, { recursive: true });
 
-        res.setHeader("Content-Type", "application/zip");
-        res.setHeader("Content-Disposition", `attachment; filename=${project}.zip`);
-        // res.setHeader("maxHeaderSize", "448631357");
-
-        output.on("close", () => {
-            console.log(`File ${project}.zip has been created`);
-            output.close(); // Close the output stream
-        });
-
-        output.on("finish", () => {
-            res.download(path.join(`${project}.zip`), (err) => {
-                if (err) {
-                    console.error(err);
-                } else {
-                    unlinkSync(`${project}.zip`);
-                }
-            });
-        });
+                    }
+                });
+            })
+            .catch((error) => res.status(504).send({ error }));
     });
 }
 
@@ -145,4 +140,28 @@ function checkAndCreeatePath(path) {
     if (!existsSync(path)) {
         mkdirSync(path);
     }
+}
+
+function createZip(project, directoryName, zipFileLocation) {
+    return new Promise((resolve, reject) => {
+        const archive = archiver("zip", { zlib: { level: 9 } });
+        const output = createWriteStream(`${zipFileLocation}/${project}.zip`);
+
+        archive.pipe(output);
+        archive.directory(directoryName, false);
+        archive.finalize();
+
+        output.on("close", () => {
+            console.log(`File ${project}.zip has been created`);
+            resolve();
+        });
+
+        output.on("end", () => {
+            reject(new Error("ZIP creation failed"));
+        });
+
+        archive.on("error", (error) => {
+            reject(error);
+        });
+    });
 }
