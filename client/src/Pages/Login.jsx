@@ -75,7 +75,7 @@ export default function Login() {
                                     id="username"
                                     name="username"
                                     className="text-field"
-                                    label="Username"
+                                    label="Username / Email"
                                     value={formik.values.username}
                                     onChange={formik.handleChange}
                                     type="text"

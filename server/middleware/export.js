@@ -9,32 +9,43 @@ const dependenciesList = {
     path: "^0.12.7",
 };
 
-export const getpackageJson = (name, dependencies= Object.assign({},dependenciesList)) => {
-    let file = `{
-        "name": "${name ?? ""}",
-        "version": "1.0.0",
-        "description": "",
-        "main": "index.js",
-        "type": "module",
-        "scripts": {
-          "start": "node server/index.js",
-          "dev": "nodemon server/index.js"
-        },
-        "keywords": [],
-        "author": "",
-        "license": "ISC",
-        "dependencies": {
-            `;
+const defaultDependencies = [
+    "bcrypt",
+    "cors",
+    "dotenv",
+    "express",
+    "jsonwebtoken",
+    "mongoose",
+    "nodemon",
+    "path",
+]
 
+export const getpackageJson = (projectName, dependencies = defaultDependencies) => {
+    let file = `{
+    "name": "${projectName ?? ""}",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server/index.js",
+        "dev": "nodemon server/index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {\n`;
+
+    let first = true;
     for (const dep of dependencies) {
         if (typeof dependenciesList[dep] !== "undefined") {
-            file += `"${dep}": "${dependenciesList[dep]}",
-            `;
+            if (!first) file += `,\n`
+            file += `\t    "${dep}": "${dependenciesList[dep]}"`;
+            first = false;
         }
     }
-    file += `
-        }
-      }`;
+    file += `\n\t}
+}`;
 
     return file;
 };
@@ -87,7 +98,7 @@ export default connect;`;
     return file;
 };
 
-export const getRouter = (colName , routes) => {
+export const getRouter = (colName , apis) => {
 
     let file = `import { Router } from "express";
 const ${colName}Router = Router();
@@ -98,7 +109,7 @@ import Auth from "../middleware/auth.js";
     
 /** API Routes Methods */\n`
 
-    for (const data of routes) {
+    for (const data of apis) {
         if (data.exportIncluded){
             const middleware = data.type === "private" ? "Auth, " : "";
             const templateString = `${colName}Router.route("${data.apiEndUrl}").${data.apiMethod.toLowerCase()}(${middleware}${colName}Controller.${data.name}());\n`;
@@ -112,7 +123,7 @@ export default ${colName}Router;
 }
 
 
-const getAuthMid = () => {
+export const getAuthMid = () => {
     let file = `import jwt from 'jsonwebtoken';
 
     /** auth middleware */
@@ -160,7 +171,7 @@ export async function ${api.name}(req, res) {
         if(id === undefined) res.status(404).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
         ${Model}.findById(id, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
             return res.status(200).send(data);
         });
     } catch (error) {
@@ -174,7 +185,7 @@ export async function ${api.name}(req, res) {
     try {
         ${Model}.find({}, function (err, data) {
             if (err) return res.status(500).send({ err });
-            if (!data) return res.status(501).send({ error: "Couldn't Find the Data" });
+            if (!data) return res.status(404).send({ error: "Couldn't Find the Data" });
             return res.status(200).send(data);
         });
     } catch (error) {
@@ -207,14 +218,14 @@ export async function ${api.name}(req, res) {
     const { id } = req.params;
 
     try {
-        if (!id) return res.status(501).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
+        if (!id) return res.status(400).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
 
         const response = await ${Model}.findByIdAndDelete(id);
-        if (!response) return res.status(501).send({ error: "Unable to delete document"});
+        if (!response) return res.status(404).send({ error: "Unable to delete document"});
 
         return res.status(204).send({ msg: "Document deleted sucessfully" });
     } catch (error) {
-        return res.status(404).send({ error: "Unable to delete document"});
+        return res.status(500).send({ error: "Unable to delete document"});
     }
 }\n`;
                 break;
@@ -232,7 +243,7 @@ export async function ${api.name}(req, res) {
 
         res.status(200).json({ msg: "Document updated Successfully.", updatedDoc });
     } catch (error) {
-        return res.status(501).send({ error });
+        return res.status(500).send({ error });
     }
 }\n`;
                 break;
@@ -289,7 +300,7 @@ app.get("/", (req, res) => {
 /** api routes */\n`
 
 for (const collection of collections) {
-    file += `app.use("${collection.collectionName.toLowerCase()}", ${collection.collectionName}Router);\n`
+    file += `app.use("/${collection.collectionName.toLowerCase()}", ${collection.collectionName}Router);\n`
 }
 file +=`
 /** start server only when we have valid connection */
