@@ -97,7 +97,7 @@ export async function getMedia(req, res) {
 export async function getSearchedMedia(req, res) {
     const { username } = req.user;
     const { project, query } = req.params;
-    let queryArr = project ? ["demo", project] : ["demo"];
+    let queryArr = project ? [project] : ["demo"];
 
     try {
         if (!username) return res.status(400).send({ error: "Invalid Username" });
@@ -124,7 +124,7 @@ export async function getAllMedia(req, res) {
     const { username } = req.user;
     const { project } = req.query;
 
-    let queryArr = project ? ["demo", project] : ["demo"];
+    let queryArr = project ? [project] : ["demo"];
 
     try {
         if (!username) return res.status(400).send({ error: "Invalid Username" });

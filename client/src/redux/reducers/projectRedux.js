@@ -14,14 +14,14 @@ const projectSlice = createSlice({
             state.project =  "demo";
         },
         setDatabase: (state, action) => {
-            state.project =  action.payload.database;
+            state.database =  action.payload.database;
         },
         unSetDatabase: (state) => {
-            state.project =  "demo";
+            state.database =  "demo";
         },
         reset: (state) => {
             state.project =  "demo";
-            state.project =  "demo";
+            state.database =  "demo";
         },
     },
 });
