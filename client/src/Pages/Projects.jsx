@@ -4,13 +4,12 @@ import { Link } from "react-router-dom";
 import Header from "../Components/Header";
 import FooterBar from "../Components/FooterBar";
 import FolderZipIcon from '@mui/icons-material/FolderZip';
-import BrowserUpdatedIcon from '@mui/icons-material/BrowserUpdated';
 import ToggleOnIcon from '@mui/icons-material/ToggleOn';
 import ProjectConfigs from "../Components/ProjectConfigs";
-import Export from "./Export";
 import ProjectTab from "./ProjectTab";
-import "../Styles/backendDesigner.css";
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
+import "../Styles/backendDesigner.css";
+
 function Projects(props) {
     const [activePage, setActivePage] = useState(props.page ?? "projects");
     const [menuHolder, setMenuHolder] = useState("");
@@ -19,7 +18,6 @@ function Projects(props) {
     const pages = {
         projects: <ProjectTab/>,
         configs: <ProjectConfigs />,
-        export: <Export />,
     };
 
     useEffect(() => {
@@ -71,14 +69,6 @@ function Projects(props) {
                                     title="configs">
                                     <ToggleOnIcon />
                                     <div className="icons-title">Configs</div>
-                                </div>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to={"/project/export"}>
-                                <div className="side-menu" id="export-page" title="export">
-                                    <BrowserUpdatedIcon />
-                                    <div className="icons-title">Export</div>
                                 </div>
                             </Link>
                         </li>

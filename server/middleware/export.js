@@ -122,6 +122,19 @@ export default ${colName}Router;
     return file;
 }
 
+export const getEnvFile = (configs = []) => {
+    let isPortExist = false;
+    let file = `MONGO_ATLAS_URI = ""\n`;
+    for (const config of configs) {
+        if (config.key === 'PORT') isPortExist = true;
+        file += `${config.key} = "${config.value}"\n`;
+    }
+
+    if (!isPortExist) file += `PORT = "8080"\n`;
+
+    return file;
+};
+
 
 export const getAuthMid = () => {
     let file = `import jwt from 'jsonwebtoken';

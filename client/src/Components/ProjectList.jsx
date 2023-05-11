@@ -14,9 +14,10 @@ import {
 } from "@mui/material";
 import { toast } from "react-hot-toast";
 import { red } from "@mui/material/colors";
-import { deleteProject } from "../redux/ProjectApiCalls";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import { deleteProject, exportProject } from "../redux/ProjectApiCalls";
 import { useDispatch, useSelector } from "react-redux";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import DownloadForOfflineIcon from '@mui/icons-material/DownloadForOffline';
 import "../Styles/projectCollection.css";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -77,6 +78,14 @@ function ProjectList() {
         }
     };
 
+    const downloadProject = (projectName) => {
+        if (projectName) {
+          exportProject(projectName);
+        }else{
+            toast.error('Unable to find project name')
+        }
+      }
+
     useEffect(() => {
         if (deleted) {
             fetchData();
@@ -105,9 +114,8 @@ function ProjectList() {
                         <tr>
                             <th>No.</th>
                             <th>Project Name</th>
-                            <th>No. of Collection</th>
-                            <th>No. of Apis</th>
                             <th>Actions</th>
+                            <th>Export</th>
                             <th>Delete</th>
                         </tr>
                     </thead>
@@ -116,8 +124,6 @@ function ProjectList() {
                             <tr key={data._id} className={activeProject === data.name ? "active-project-list" : "not-active-project-list"} >
                                 <td>{index + 1}</td>
                                 <td>{data.name}</td>
-                                <td>{data.collections}</td>
-                                <td>{data.apis}</td>
                                 <td>
                                     <button
                                         onClick={() => activeProject === data.name ? deactivateProject(data.name) : activateProject(data.name)}
@@ -126,11 +132,20 @@ function ProjectList() {
                                         {activeProject === data.name ? "Deactivate" : "Active"}
                                     </button>
                                 </td> 
+                                <td>
+                                    <span
+                                        onClick={() => downloadProject(data.name)}
+                                        className="bg-white rounded-full shadow-lg p-2 m-1 cursor-pointer"
+                                        title="Download Project"
+                                    >
+                                        <DownloadForOfflineIcon sx={{ fontSize: 28 }}/>
+                                    </span>
+                                </td> 
                                 <td>   
                                     <span
                                         data-id={data._id}
                                         onClick={() => handleClickOpen(data._id, data.name)}
-                                        className="bg-white rounded-full shadow-lg p-1 m-1 cursor-pointer">
+                                        className="bg-white rounded-full shadow-lg p-2 m-1 cursor-pointer">
                                         <DeleteOutlineOutlinedIcon sx={{ color: red["A700"] }} />
                                     </span>
                                 </td>

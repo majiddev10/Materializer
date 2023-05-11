@@ -24,6 +24,7 @@ import {
     TextField,
 } from "@mui/material";
 import { deleteUserAccount, updateUser } from "../redux/RegistrationApiCalls";
+import { reset } from "../redux/reducers/projectRedux";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -88,6 +89,7 @@ export default function Profile() {
     // logout handler function
     function userLogout() {
         dispatch(logout());
+        dispatch(reset());
         navigate("/");
     }
 
