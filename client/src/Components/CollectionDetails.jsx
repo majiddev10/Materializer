@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from "../middleware/requestMethods";
 import {
     Button,
     CircularProgress,
@@ -27,7 +26,7 @@ function CollectionDetails() {
     const [collectionName, setCollectionName] = useState(null);
     const [rowKeys, setRowKeys] = useState(null);
     const { response, loading, error } = useFetch(
-        userRequest,
+        'user',
         `/collection/get/${collectionId}`,
         "get"
     );

@@ -6,7 +6,6 @@ import { profileValidation } from "../helper/validate";
 import convertToBase64 from "../helper/convert";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { logout } from "../redux/reducers/userRedux";
 import Header from "../Components/Header";
@@ -24,6 +23,7 @@ import {
     TextField,
 } from "@mui/material";
 import { deleteUserAccount, updateUser } from "../redux/RegistrationApiCalls";
+import { reset } from "../redux/reducers/projectRedux";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -41,7 +41,7 @@ export default function Profile() {
     const [previewFile, setPreviewFile] = useState();
     const [changedFlag, setChangedFlag] = useState(false);
     const { response, loading, error } = useFetch(
-        userRequest,
+        'user',
         `/registration/user/${username}`,
         "get"
     );
@@ -88,6 +88,7 @@ export default function Profile() {
     // logout handler function
     function userLogout() {
         dispatch(logout());
+        dispatch(reset());
         navigate("/");
     }
 

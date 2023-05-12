@@ -9,10 +9,13 @@ import {
     getIndexFile,
     getController,
     getRouter,
+    getEnvFile,
 } from "../middleware/export.js";
 import CollectionModel from "../model/Collection.model.js";
 import path from "node:path";
 import ApisModel from "../model/Apis.model.js";
+import ProjectModel from "../model/Project.model.js";
+
 export async function exportProject(req, res) {
     const { _id, username } = req.user;
     const { project } = req.params;
@@ -32,9 +35,6 @@ export async function exportProject(req, res) {
     let packageJsonFile = getpackageJson(project);
 
     let packageFile = writeFile(path.join(directoryName, "package.json"), packageJsonFile);
-    packageFile
-        .then(() => console.log("Package.json file created."))
-        .catch((error) => console.log(error));
 
     checkAndCreeatePath(path.join(directoryName, "database"));
     checkAndCreeatePath(path.join(directoryName, "controllers"));
@@ -44,18 +44,24 @@ export async function exportProject(req, res) {
 
     let connFile = getDbConnection();
     let dbConnFile = writeFile(path.join(directoryName, "database", "conn.js"), connFile);
-    dbConnFile
-        .then(() => console.log("database/conn.js file created."))
-        .catch((error) => console.log(error));
 
     let authMiddleware = getAuthMid();
     let authMiddlewareFile = writeFile(
         path.join(directoryName, "middleware", "auth.js"),
         authMiddleware
     );
-    authMiddlewareFile
-        .then(() => console.log("middleware/Auth.js file created."))
-        .catch((error) => console.log(error));
+
+    let  projectDoc = await ProjectModel.findOne({ username, name : project });
+
+    let envFileContent = '';
+    if (projectDoc){
+        envFileContent = getEnvFile(projectDoc.configs);
+    }
+
+    let envFilePromise = writeFile(
+        path.join(directoryName, ".env"),
+        envFileContent
+    );
 
     let modelPromises = [];
     let routePromices = [];
@@ -111,6 +117,7 @@ export async function exportProject(req, res) {
         packageFile,
         dbConnFile,
         authMiddlewareFile,
+        envFilePromise,
         ...modelPromises,
         ...routePromices,
         ...controllerPromices,
@@ -124,11 +131,10 @@ export async function exportProject(req, res) {
                 res.download(path.join(zipFileLocation, `${project}.zip`), (err) => {
                     if (err) {
                         console.error(err);
-                        res.status(504).send({ error });
+                        res.status(504).send({ err });
                     } else {
                         rmSync(directoryName, { recursive: true });
                         rmSync(zipFileLocation, { recursive: true });
-
                     }
                 });
             })

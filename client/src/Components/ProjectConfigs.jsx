@@ -5,7 +5,6 @@ import { red } from "@mui/material/colors";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import QueueOutlinedIcon from "@mui/icons-material/QueueOutlined";
-import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { validateAndGetJson } from "../helper/ProjectHelper";
 import { update } from "../redux/ProjectApiCalls";
@@ -16,7 +15,7 @@ function ProjectConfigs() {
     const { project } = useSelector((state) => state.project);
     const [projectId, setProjectId] = useState(null);
 
-    const { response, loading, error } = useFetch(userRequest, `/project/configs`, "get", {
+    const { response, loading, error } = useFetch('user', `/project/configs`, "get", {
         name: project,
     });
 
