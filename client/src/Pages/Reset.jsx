@@ -13,7 +13,6 @@ import {
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Visibility from "@mui/icons-material/Visibility";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { publicRequest } from "../middleware/requestMethods";
 import { resetPassword } from "../redux/RegistrationApiCalls";
 
 export default function Reset() {
@@ -28,7 +27,7 @@ export default function Reset() {
 
     const navigate = useNavigate();
     const { response, loading, error } = useFetch(
-        publicRequest,
+        'public',
         "/registration/createResetSession",
         "get"
     );

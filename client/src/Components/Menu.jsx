@@ -13,6 +13,8 @@ import { Link } from "react-router-dom";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import avatar from "../assets/profile.png";
 import PersonIcon from '@mui/icons-material/Person';
+import { reset } from "../redux/reducers/projectRedux";
+
 
 export default function AccountMenu() {
     const [anchorEl, setAnchorEl] = React.useState(null);
@@ -26,7 +28,10 @@ export default function AccountMenu() {
     const { currentUser } = useSelector((state) => state.user);
     const dispatch = useDispatch();
 
-    const handleLogout = () => dispatch(logout());
+    const handleLogout = () => {
+        dispatch(logout())
+        dispatch(reset())
+    };
 
     const getUserNameLabel = () => {
         if (currentUser.firstName && currentUser.lastName) {

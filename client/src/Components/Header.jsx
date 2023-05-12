@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import { logout } from "../redux/reducers/userRedux";
+import { reset } from "../redux/reducers/projectRedux";
 import "../Styles/header.css";
 
 function Header(props) {
@@ -16,7 +17,10 @@ function Header(props) {
 
     const dispatch = useDispatch();
 
-    const handleLogout = () => dispatch(logout());
+    const handleLogout = () => {
+        dispatch(logout())
+        dispatch(reset())
+    };
 
     function handleClassChange() {
         setMenuSlideClass(
