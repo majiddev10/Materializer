@@ -3,7 +3,6 @@ import ImageList from "@mui/material/ImageList";
 import { useMediaQuery } from '@mui/material';
 import ImageListItem from "@mui/material/ImageListItem";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from "../middleware/requestMethods";
 import { CircularProgress } from "@mui/material";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -16,7 +15,7 @@ import MediaGalleryHeading from "./MediaGalleryHeading";
 function MediaGallery() {
     const { project } = useSelector((state) => state.project);
     const [isMobile, setIsMobile] = useState(false);
-    const { response, loading, error, fetchData } = useFetch(userRequest, `/media/all`, "get", {
+    const { response, loading, error, fetchData } = useFetch('user', `/media/all`, "get", {
         project,
     });
     const [deleted, setDeleted] = useState("");

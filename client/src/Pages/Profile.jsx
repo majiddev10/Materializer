@@ -6,7 +6,6 @@ import { profileValidation } from "../helper/validate";
 import convertToBase64 from "../helper/convert";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { userRequest } from "../middleware/requestMethods";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { logout } from "../redux/reducers/userRedux";
 import Header from "../Components/Header";
@@ -42,7 +41,7 @@ export default function Profile() {
     const [previewFile, setPreviewFile] = useState();
     const [changedFlag, setChangedFlag] = useState(false);
     const { response, loading, error } = useFetch(
-        userRequest,
+        'user',
         `/registration/user/${username}`,
         "get"
     );

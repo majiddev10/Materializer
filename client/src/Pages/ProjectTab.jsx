@@ -14,7 +14,6 @@ import { useNavigate } from "react-router-dom";
 import { create, isProjectExist } from "../redux/ProjectApiCalls";
 import Notes from "../Components/Notes";
 
-
 function ProjectTab() {
     const [open, setOpen] = useState(false);
     const [name, setName] = useState("");
@@ -61,6 +60,8 @@ function ProjectTab() {
         setErrorMessage("");
         setName(value);
     };
+
+
 
     return (
         <>
