@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from '../middleware/requestMethods';
 import { CircularProgress } from '@mui/material';
 import ApiUpdateForm from './ApiUpdateForm';
 
@@ -9,7 +8,7 @@ function ApisDetails(props) {
     const [collectionId, setCollectionId] = useState(props.collectionId)
 
     const { response, loading, error } = useFetch(
-        userRequest,
+        'user',
         `/collection/get/${collectionId}`,
         "get"
     );

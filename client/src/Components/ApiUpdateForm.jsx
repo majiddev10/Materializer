@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from "../middleware/requestMethods";
 import {
     Button,
     Checkbox,
@@ -19,7 +18,7 @@ function ApiUpdateForm(props) {
     const [resData, setResData] = useState({});
 
     const { response, loading, error, fetchData } = useFetch(
-        userRequest,
+        'user',
         `/backendApis/get/${apiId}`,
         "get"
     );

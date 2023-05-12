@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useFetch } from "../Hooks/useFetch.hook";
-import { userRequest } from "../middleware/requestMethods";
 import { setProject, unSetProject } from "../redux/reducers/projectRedux";
 import {
     Button,
@@ -30,11 +29,12 @@ function ProjectList() {
     const [selectedProject, setSelectedProject] = useState(null);
     const [deleted, setDeleted] = useState("");
     const { project } = useSelector((state) => state.project);
+    const { currentUser } = useSelector((state) => state.user);
     const [activeProject, setActiveProject] = useState(project);
     const dispatch = useDispatch();
 
     const { response, loading, error, fetchData } = useFetch(
-        userRequest,
+        'user',
         `/project/get/all`,
         "get"
     );
@@ -92,6 +92,11 @@ function ProjectList() {
         }
         // eslint-disable-next-line
     }, [deleted]);
+
+    useEffect(() => {
+        fetchData();
+        // eslint-disable-next-line
+      }, [currentUser]);
 
     if (loading)
         return (
