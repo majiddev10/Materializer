@@ -11,7 +11,7 @@ import AddLinkIcon from "@mui/icons-material/AddLink";
 import CollectionList from "../Components/CollectionList";
 import CollectionDetails from "../Components/CollectionDetails";
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
-import "../Styles/backendDesigner.css";
+import "../Styles/backendAndFrontendDesigner.css";
 
 function BackendDesigner(props) {
     const [activePage, setActivePage] = useState(props.page ?? "collections");
