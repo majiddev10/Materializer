@@ -124,7 +124,11 @@ export default ${colName}Router;
 
 export const getEnvFile = (configs = []) => {
     let isPortExist = false;
-    let file = `MONGO_ATLAS_URI = ""\n`;
+    let file = `# Default Config which is required to run application #\n
+# MONGO_ATLAS_URI = ""\n
+# JWT_SECRET = ""\n
+# PORT = "8080"\n
+`;
     for (const config of configs) {
         if (config.key === 'PORT') isPortExist = true;
         file += `${config.key} = "${config.value}"\n`;

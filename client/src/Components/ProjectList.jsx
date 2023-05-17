@@ -16,7 +16,7 @@ import { red } from "@mui/material/colors";
 import { deleteProject, exportProject } from "../redux/ProjectApiCalls";
 import { useDispatch, useSelector } from "react-redux";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import DownloadForOfflineIcon from '@mui/icons-material/DownloadForOffline';
+import SaveAltIcon from '@mui/icons-material/SaveAlt';
 import "../Styles/projectCollection.css";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -140,17 +140,17 @@ function ProjectList() {
                                 <td>
                                     <span
                                         onClick={() => downloadProject(data.name)}
-                                        className="bg-white rounded-full shadow-lg p-2 m-1 cursor-pointer"
+                                        className="bg-white rounded-full shadow-lg p-[0.35rem] m-1 cursor-pointer"
                                         title="Download Project"
                                     >
-                                        <DownloadForOfflineIcon sx={{ fontSize: 28 }}/>
+                                        <SaveAltIcon sx={{ fontSize: 23 }}/>
                                     </span>
                                 </td> 
                                 <td>   
                                     <span
                                         data-id={data._id}
                                         onClick={() => handleClickOpen(data._id, data.name)}
-                                        className="bg-white rounded-full shadow-lg p-2 m-1 cursor-pointer">
+                                        className="bg-white rounded-full shadow-lg p-[0.35rem] m-1 cursor-pointer">
                                         <DeleteOutlineOutlinedIcon sx={{ color: red["A700"] }} />
                                     </span>
                                 </td>
