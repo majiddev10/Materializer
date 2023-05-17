@@ -77,8 +77,14 @@ function Header(props) {
                             >
                                 <Link to="/backend">Backend Designer</Link>
                             </Button>
-                            <Button variant="elevated">
-                                <Link to="/#">Frontend Designer</Link>
+                            <Button
+                                className={
+                                    props?.activePage === "frontend"
+                                        ? "active"
+                                        : ""
+                                }
+                                variant="elevated">
+                                <Link to="/frontend">Frontend Designer</Link>
                             </Button>
                         </>
                     ) : null}
@@ -184,8 +190,12 @@ function Header(props) {
                                             : ""
                                     }>Backend Designer</li>
                                 </Link>
-                                <Link to="/#">
-                                    <li>Frontend Designer</li>
+                                <Link to="/frontend">
+                                    <li className={
+                                        props?.activePage === "frontend"
+                                            ? "active"
+                                            : ""
+                                    }>Frontend Designer</li>
                                 </Link>
                             </>
                         ) : null}

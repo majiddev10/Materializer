@@ -12,6 +12,7 @@ import Reset from "./Pages/Reset";
 import Media from "./Pages/Media";
 import Projects from "./Pages/Projects";
 import UserGuide from "./Pages/UserGuide";
+import FrontendDesigner from "./Pages/FrontendDesigner";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
@@ -121,6 +122,46 @@ const router = createBrowserRouter([
         element: (
             <AuthorizeUser>
                 <BackendDesigner page="apis"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner />
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/pages",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner page="pages"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/page/new",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner page="newpage"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/components",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner page="components"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/component/new",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner page="newcomponent"/>
             </AuthorizeUser>
         ),
     },

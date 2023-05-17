@@ -94,6 +94,10 @@ function CollectionDynamicForm() {
         }
     };
 
+    const handleBackStep = () => {
+        setCurrentStep(currentStep -1);
+    }
+
     return (
         <>
             <div className='api-form-wrapper'>        
@@ -193,7 +197,8 @@ function CollectionDynamicForm() {
                                     </div>
                                 </div>
                                 <div className="buttons">
-                                    <Button variant="contained" color="success" onClick={() => setCurrentStep(currentStep - 1)} className="z-[-99]" style={{borderRadius : 0}}>Back</Button>
+                                    <Button variant="contained" color="success"
+                                     onClick={handleBackStep} className="z-[99]" style={{borderRadius : 0}}>Back</Button>
                                     <Button type="submit" onClick={(e) => handleCreate(e)} variant="contained" 
                                     style={{
                                         borderRadius: 0,

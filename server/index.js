@@ -9,6 +9,7 @@ import MediaRouter from "./router/mediaRouter.js";
 import CollectionRouter from "./router/collectionRouter.js";
 import ProjectRouter from "./router/projectRouter.js";
 import ApiRouter from "./router/ApiRouter.js";
+import ClassesRouter from "./router/cssClassesRouter.js";
 
 dotenv.config();
 const app = express();
@@ -33,6 +34,7 @@ app.use("/api/media", MediaRouter);
 app.use("/api/collection", CollectionRouter);
 app.use("/api/project", ProjectRouter);
 app.use("/api/backendApis", ApiRouter);
+app.use("/api/classes", ClassesRouter);
 
 /** start server only when we have valid connection */
 connect()

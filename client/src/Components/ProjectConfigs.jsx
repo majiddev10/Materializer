@@ -36,8 +36,8 @@ function ProjectConfigs() {
                         ? e.target.value.replace(/\s+/g, "").toUpperCase()
                         : e.target.value;
 
-                    if (value ===  'MONGO_ATLAS_URI') {
-                        toast.error('MONGO_ATLAS_URI is reserved for mongo uri, which you can set at export time')
+                    if (['MONGO_ATLAS_URI', 'JWT_SECRET', 'PORT'].includes(value)) {
+                        toast.error(`${value} is reserved for project, which you can set in .env file after export`)
                         return Object.assign({ ...attribute });
                     }
                 return Object.assign({ ...attribute }, { [name]: value });
