@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 export const create = async (data) => {
     const ApiCreation = toast.loading("Creating...");
     try {
-        const res = await userRequest.post("/backendApis/create", data);
+        const res = await userRequest().post("/backendApis/create", data);
         toast.dismiss(ApiCreation);
         toast.success(res.data?.msg ?? "Api Createded Successfully.");
         return Promise.resolve(res);
@@ -20,7 +20,7 @@ export const create = async (data) => {
 export const deleteApi = async (id) => {
     let deleting = toast.loading("Deleting Api...");
     try {
-        const res = await userRequest.delete(`/backendApis/delete/${id}`);
+        const res = await userRequest().delete(`/backendApis/delete/${id}`);
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "API Deleted Successfully.");
         return Promise.resolve(res);
@@ -35,7 +35,7 @@ export const deleteApi = async (id) => {
 
 export const deleteApiByCollection = async (collectionId) => {
     try {
-        const res = await userRequest.delete(`/backendApis/deleteByCollection/${collectionId}`);
+        const res = await userRequest().delete(`/backendApis/deleteByCollection/${collectionId}`);
         toast.success(res.data.msg ?? "APIs Deleted Successfully.");
         return Promise.resolve(res);
     } catch (err) {
@@ -48,7 +48,7 @@ export const deleteApiByCollection = async (collectionId) => {
 export const update = async (id ,body) => {
     let updating = toast.loading("Updating");
     try {
-        const res = await userRequest.put(`/backendApis/update/${id}`, body);
+        const res = await userRequest().put(`/backendApis/update/${id}`, body);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Api Updated");
         return Promise.resolve(res);
@@ -63,7 +63,7 @@ export const update = async (id ,body) => {
 
 export const getApi = async (id) => {
     try {
-        const res = await userRequest.get(`/backendApis/get/${id}`);
+        const res = await userRequest().get(`/backendApis/get/${id}`);
         return Promise.resolve(res);
     } catch (err) {
         return Promise.reject({

@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 export const upload = async (formData) => {
     const filesUploadingLoading = toast.loading("Uploading...");
     try {
-        const res = await userRequest.post("/media/upload", formData);
+        const res = await userRequest().post("/media/upload", formData);
         toast.dismiss(filesUploadingLoading);
         toast.success(res.data?.msg ?? "Images Uploaded Successfully");
         return Promise.resolve(res);
@@ -19,7 +19,7 @@ export const upload = async (formData) => {
 export const deleteMediaById = async (id) => {
     let deleting = toast.loading("Deleting image...");
     try {
-        const res = await userRequest.post(`/media/delete/${id}`);
+        const res = await userRequest().post(`/media/delete/${id}`);
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Image Deleted Successfully.");
         return Promise.resolve(res);
