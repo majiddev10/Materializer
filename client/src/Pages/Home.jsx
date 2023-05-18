@@ -25,7 +25,7 @@ function Home() {
                     </div>
                     <div className="check-btn">
                         {currentUser?.token ? <button className="demo-btn bg-[#1f2937]" onClick={() => navigate('/projects')}>Get Started</button> : null}
-                        {currentUser?.token ? null : <button className="sign-btn ">Sign Up</button>}
+                        {currentUser?.token ? null : <button className="sign-btn" onClick={() => navigate('/register')} >Sign Up</button>}
                     </div>
                     <div className="sp-fream">Supported frameworks</div>
                     <div className="fream">
