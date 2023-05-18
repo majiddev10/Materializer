@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Header from "../Components/Header";
 import FooterBar from "../Components/FooterBar";
 import "../Styles/home.css";
@@ -10,7 +10,29 @@ import Placeholder from "../assets/elementor-placeholder-image.webp"
 
 function Home() {
     const { currentUser } = useSelector((state) => state.user);
+    const videoRefs = useRef([]);
     const navigate = useNavigate()
+
+    useEffect(() => {
+        const playVideos = () => {
+            videoRefs.current.forEach((video) => {
+              video.playbackRate = 1.25; // Set playback speed to 1.25x
+              video?.play(); // Start playing the video
+            });
+          };
+        
+          const handleInteraction = () => {
+            document.removeEventListener('click', handleInteraction);
+            playVideos();
+          };
+        
+          document.addEventListener('click', handleInteraction);
+        
+          return () => {
+            document.removeEventListener('click', handleInteraction);
+          };
+    }, []);
+
     return (
         <>
             <Header activePage="home" />
@@ -69,13 +91,14 @@ function Home() {
                     <div className="hidden lg:block absolute h-24 w-20 bottom-[8rem] right-0 -mr-20 mb-31 rounded-bl-xl rounded-tr-[6rem] bg-red-400"></div>
                     <div className="hidden lg:block absolute h-24 w-20 bottom-0 right-0 -mr-20 mb-2 rounded-xl bg-green-50"></div>
 
-                    <div className="sm:px-8 pt-4 sm:pt-9 w-full relative">
+                    <div className="sm:px-8 pt-4 sm:pt-9 w-full relative h-[500px]">
                         <video
-                            autoPlay
+                            ref={(ref) => (videoRefs.current[0] = ref)}
                             loop
+                            autoPlay
                             controls
-                            src="https://static.shuffle.dev/files/hero-video-atis.mp4"
-                            className="rounded-xl"></video>
+                            src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684431804/de_v4imq9.mov"
+                            className="rounded-xl w-full h-full"></video>
                     </div>
                 </div>
 
@@ -264,25 +287,15 @@ function Home() {
                                 alt=""
                             />
 
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-poster="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
-                                data-video="https://static.shuffle.dev/files/select-favorite-tech.mp4">
-                                <img
-                                    src="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="group hidden xl:block absolute inset-0 group-hover:bg-gray-500 group-hover:opacity-5"></div>
-                                    <button className="bg-teal-400 group-hover:bg-teal-500 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[1] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684426589/System/1_rrnxd3.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -312,26 +325,15 @@ function Home() {
                                 src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-orange.svg"
                                 alt=""
                             />
-
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-poster="https://static.shuffle.dev/files/choose-ui-components-poster2.jpeg"
-                                data-video="https://static.shuffle.dev/files/choose-ui-components.mp4">
-                                <img
-                                    src="https://static.shuffle.dev/files/choose-ui-components.jpeg"
-                                    alt=""
-                                    className="rounded-xl"
-                                />
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <div className="group hidden xl:block absolute inset-0 group-hover:bg-gray-500 group-hover:opacity-5"></div>
-                                    <button className="bg-[#1f2937] hover:bg-blue-700 rounded-full p-5 hover:cursor-pointer">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[2] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684432435/2.2_y8ns6v.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -415,25 +417,15 @@ function Home() {
                                 alt=""
                             />
 
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-poster="/static/video/shuffle/bootstrap/styles-poster.jpg"
-                                data-video="/static/video/shuffle/bootstrap/styles.mp4">
-                                <img
-                                    src="https://shuffle.dev/static/video/shuffle/bootstrap/styles-poster.jpg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
-                                    <button className="bg-red-300 group-hover:bg-red-400 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[3] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684432402/3.2_hjpoy3.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -525,27 +517,15 @@ function Home() {
                                 src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-blue.svg"
                                 alt=""
                             />
-
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-toggle="video-modal"
-                                data-poster="https://static.shuffle.dev/files/video/20230224/export.jpg"
-                                data-video="https://static.shuffle.dev/files/video/20230224/export.mp4">
-                                <img
-                                    src="https://static.shuffle.dev/files/video/20230224/export.jpg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
-                                    <button className="bg-red-400 group-hover:bg-red-500 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[4] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684432671/4.2_rjqxhx.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -630,25 +610,15 @@ function Home() {
                                 alt=""
                             />
 
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-poster="/static/video/shuffle/bootstrap/styles-poster.jpg"
-                                data-video="/static/video/shuffle/bootstrap/styles.mp4">
-                                <img
-                                    src="https://shuffle.dev/static/video/shuffle/bootstrap/styles-poster.jpg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
-                                    <button className="bg-red-300 group-hover:bg-red-400 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[5] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684432930/5.2_atjnyy.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -712,11 +682,11 @@ function Home() {
 
                                 </ul>
                                 {currentUser?.token ?
-                                <a
-                                    className="block md:inline-block py-3 px-6 bg-[#1f2937] hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
-                                    href="/frontend/page/new">
-                                    Try Demo
-                                </a> : null}
+                                    <a
+                                        className="block md:inline-block py-3 px-6 bg-[#1f2937] hover:bg-blue-700 text-sm text-white text-center font-semibold leading-none rounded-3xl"
+                                        href="/frontend/page/new">
+                                        Try Demo
+                                    </a> : null}
                             </div>
                         </div>
                         <div className="relative flex items-center w-full xl:w-1/2 px-4 xl:order-0">
@@ -726,27 +696,15 @@ function Home() {
                                 src="https://shuffle.dev/vendor/shuffle/img/elements/dots-full-blue.svg"
                                 alt=""
                             />
-
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-toggle="video-modal"
-                                data-poster="https://static.shuffle.dev/files/video/20230224/export.jpg"
-                                data-video="https://static.shuffle.dev/files/video/20230224/export.mp4">
-                                <img
-                                    src="https://static.shuffle.dev/files/video/20230224/export.jpg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="hidden xl:block absolute inset-0 group-hover:bg-blueGray-900 group-hover:opacity-5"></div>
-                                    <button className="bg-red-400 group-hover:bg-red-500 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[6] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684431804/de_v4imq9.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
@@ -829,25 +787,15 @@ function Home() {
                                 alt=""
                             />
 
-                            <div
-                                className="relative px-4 md:px-12 xl:px-0"
-                                data-poster="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
-                                data-video="https://static.shuffle.dev/files/select-favorite-tech.mp4">
-                                <img
-                                    src="https://static.shuffle.dev/files/select-favorite-tech.jpeg"
-                                    alt=""
-                                    className="cursor-play rounded-xl shadow-video"
-                                />
-                                <div className="group absolute inset-0 flex items-center justify-center hover:cursor-pointer">
-                                    <div className="group hidden xl:block absolute inset-0 group-hover:bg-gray-500 group-hover:opacity-5"></div>
-                                    <button className="bg-teal-400 group-hover:bg-teal-500 rounded-full p-5">
-                                        <img
-                                            src="https://shuffle.dev/vendor/shuffle/img/icons/play_icon.svg"
-                                            alt=""
-                                            className="h-6"
-                                        />
-                                    </button>
-                                </div>
+                            <div className="relative px-4 md:px-12 xl:px-0 w-full">
+                                <video
+                                    ref={(ref) => (videoRefs.current[7] = ref)}
+                                    autoPlay
+                                    loop
+                                    controls
+                                    src="https://res.cloudinary.com/dzagwkseq/video/upload/v1684433074/6.3_xsmh4p.mov"
+                                    className="rounded-xl w-full">
+                                </video>
                             </div>
                         </div>
                     </div>
