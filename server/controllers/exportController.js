@@ -1,5 +1,5 @@
-import { writeFile } from "node:fs/promises";
-import { existsSync, rmSync, unlinkSync, mkdirSync, createWriteStream } from "node:fs";
+import { rm, writeFile } from "node:fs/promises";
+import { existsSync, rmSync, unlinkSync, mkdirSync, createWriteStream, rmdirSync } from "node:fs";
 import archiver from "archiver";
 import {
     getpackageJson,
@@ -17,20 +17,20 @@ import ApisModel from "../model/Apis.model.js";
 import ProjectModel from "../model/Project.model.js";
 
 export async function exportProject(req, res) {
-    const { _id, username } = req.user;
+    const { userId, username } = req.user;
     const { project } = req.params;
     const directoryName = path.join("server", "public", "users", username);
-    const zipFileLocation = path.join("server", "public", "users", "downloads", _id + username );
+    const zipFileLocation = path.join("server", "public", "users", "downloads", userId + username );
 
     if (existsSync(directoryName)) {
-        rmSync(directoryName, { recursive: true });
+        rmSync(directoryName, { recursive: true, force: true });
     }
     if (existsSync(zipFileLocation)) {
-        rmSync(zipFileLocation, { recursive: true });
+        rmSync(zipFileLocation, { recursive: true, force: true });
     }
 
-    mkdirSync(directoryName);
-    mkdirSync(zipFileLocation);
+    mkdirSync(directoryName ,{ recursive: true });
+    mkdirSync(zipFileLocation ,{ recursive: true });
 
     let packageJsonFile = getpackageJson(project);
 
@@ -133,8 +133,8 @@ export async function exportProject(req, res) {
                         console.error(err);
                         res.status(504).send({ err });
                     } else {
-                        rmSync(directoryName, { recursive: true });
-                        rmSync(zipFileLocation, { recursive: true });
+                        rmSync(directoryName, { recursive: true, force: true});
+                        rm(zipFileLocation, { recursive: true, force: true });
                     }
                 });
             })
@@ -144,7 +144,7 @@ export async function exportProject(req, res) {
 
 function checkAndCreeatePath(path) {
     if (!existsSync(path)) {
-        mkdirSync(path);
+        mkdirSync(path ,{ recursive: true });
     }
 }
 
