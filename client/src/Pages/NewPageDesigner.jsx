@@ -269,6 +269,8 @@ function NewPageDesigner() {
           }
             style={{
               borderRadius: 0,
+              marginTop: 25,
+              marginBottom: 5,
               backgroundColor: editMode ? '#2ECC71' : "#1f2937"
             }}
           >
@@ -340,6 +342,8 @@ function NewPageDesigner() {
           <Button variant="contained" onClick={handleLog}
             style={{
               borderRadius: 0,
+              marginTop: 10,
+              marginBottom: 10,
               backgroundColor: "#1f2937"
             }}
           >
