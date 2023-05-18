@@ -1,5 +1,5 @@
 import { rm, writeFile } from "node:fs/promises";
-import { existsSync, rmSync, unlinkSync, mkdirSync, createWriteStream, rmdirSync } from "node:fs";
+import { existsSync, rmSync, mkdirSync, createWriteStream } from "node:fs";
 import archiver from "archiver";
 import {
     getpackageJson,
