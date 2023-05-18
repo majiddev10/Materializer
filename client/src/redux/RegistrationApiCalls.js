@@ -94,7 +94,7 @@ export const resetPassword = async ({ username, password }) => {
 export const updateUser = async (dispatch, params) => {
     let updating = toast.loading("Updating");
     try {
-        const res = await userRequest.put("/registration/updateuser", params);
+        const res = await userRequest().put("/registration/updateuser", params);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Account Updated");
         dispatch(updateData(res.data));
@@ -109,7 +109,7 @@ export const updateUser = async (dispatch, params) => {
 export const deleteUserAccount = async (username) => {
     let deleting = toast.loading("Deleting Acccount...");
     try {
-        const res = await userRequest.post("/registration/deleteAccount", { username });
+        const res = await userRequest().post("/registration/deleteAccount", { username });
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Account Deleted Successfully.");
         return Promise.resolve(res);
