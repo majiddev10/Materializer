@@ -7,7 +7,7 @@
 .icons-title{
     @apply text-[9px];
 }
-.backend-menu, .media-menu, .project-menu{
+.backend-menu, .media-menu, .project-menu, .frontend-menu {
     position: fixed;
     top: 55px;
     left: -93px;
@@ -16,7 +16,7 @@
     transition-property: left;
     transition-duration: 0.5s;
 }
-.backend-menu-sc, .media-menu-sc, .project-menu-sc{
+.backend-menu-sc, .frontend-menu-sc, .media-menu-sc, .project-menu-sc{
     left: 0;
 }
 .menu-holder{

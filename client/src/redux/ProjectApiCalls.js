@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 export const create = async (name) => {
     const projectCreation = toast.loading("Creating...");
     try {
-        const res = await userRequest.post("/project/create", { name });
+        const res = await userRequest().post("/project/create", { name });
         toast.dismiss(projectCreation);
         toast.success(res.data?.msg ?? "Project Createded Successfully.");
         return Promise.resolve(res);
@@ -20,7 +20,7 @@ export const create = async (name) => {
 export const isProjectExist = async (name) => {
     const verifying = toast.loading("verifying...");
     try {
-        const res = await userRequest.get("/project/exist", {
+        const res = await userRequest().get("/project/exist", {
             params: { name },
         });
         toast.dismiss(verifying);
@@ -36,7 +36,7 @@ export const isProjectExist = async (name) => {
 export const deleteProject = async (id) => {
     let deleting = toast.loading("Deleting Project...");
     try {
-        const res = await userRequest.post(`/project/delete`, { id });
+        const res = await userRequest().post(`/project/delete`, { id });
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Project Deleted Successfully.");
         return Promise.resolve(res);
@@ -52,7 +52,7 @@ export const deleteProject = async (id) => {
 export const update = async (body) => {
     let updating = toast.loading("Updating");
     try {
-        const res = await userRequest.put(`/project/update`, body);
+        const res = await userRequest().put(`/project/update`, body);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Project Updated");
         return Promise.resolve(res);
@@ -68,7 +68,7 @@ export const update = async (body) => {
 export const exportProject = async (project) => {
     let exporting = toast.loading("Exporting");
     try {
-        userRequest
+        userRequest()
             .get(`/project/export/${project}`, { responseType: "blob" })
             .then((res) => {
                 const blob = new Blob([res.data], { type: "application/zip" });

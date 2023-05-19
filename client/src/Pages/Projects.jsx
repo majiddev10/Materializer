@@ -8,7 +8,7 @@ import ToggleOnIcon from '@mui/icons-material/ToggleOn';
 import ProjectConfigs from "../Components/ProjectConfigs";
 import ProjectTab from "./ProjectTab";
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
-import "../Styles/backendDesigner.css";
+import "../Styles/backendAndFrontendDesigner.css";
 
 function Projects(props) {
     const [activePage, setActivePage] = useState(props.page ?? "projects");

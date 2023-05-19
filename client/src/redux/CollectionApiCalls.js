@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 export const create = async (data) => {
     const collectionCreation = toast.loading("Loading...");
     try {
-        const res = await userRequest.post("/collection/create", data);
+        const res = await userRequest().post("/collection/create", data);
         toast.dismiss(collectionCreation);
         toast.success(res.data?.msg ?? "Collection Createded Successfully.");
         return Promise.resolve(res);
@@ -21,7 +21,7 @@ export const checkCollectionAlreadyExist = async (data) => {
     const verifying = toast.loading("verifying...");
     try {
         const { project, collectionName } = data;
-        const res = await userRequest.get("/collection/isCollectionExist", {
+        const res = await userRequest().get("/collection/isCollectionExist", {
             params: { project, collectionName },
         });
         toast.dismiss(verifying);
@@ -38,7 +38,7 @@ export const checkCollectionAlreadyExist = async (data) => {
 export const deleteCollection = async (id) => {
     let deleting = toast.loading("Deleting Collection...");
     try {
-        const res = await userRequest.delete(`/collection/delete/${id}`);
+        const res = await userRequest().delete(`/collection/delete/${id}`);
         toast.dismiss(deleting);
         toast.success(res.data.msg ?? "Collection Deleted Successfully.");
         return Promise.resolve(res);
@@ -53,7 +53,7 @@ export const deleteCollection = async (id) => {
 
 export const deleteByProject = async (project) => {
     try {
-        const res = await userRequest.delete(`/collection/deleteByProject/${project}`);
+        const res = await userRequest().delete(`/collection/deleteByProject/${project}`);
         toast.success(res.data.msg ?? "Collections Deleted Successfully.");
         return Promise.resolve(res);
     } catch (err) {
@@ -67,7 +67,7 @@ export const update = async (body) => {
     let updating = toast.loading("Updating");
     const { id } = body;
     try {
-        const res = await userRequest.put(`/collection/update/${id}`, body);
+        const res = await userRequest().put(`/collection/update/${id}`, body);
         toast.dismiss(updating);
         toast.success(res.data.msg ?? "Collection Updated");
         return Promise.resolve(res);
@@ -82,7 +82,7 @@ export const update = async (body) => {
 
 export const getCollectionByProject = async (project) => {
     try {
-        const res = await userRequest.get(`/collection/getProjectCollection`, {
+        const res = await userRequest().get(`/collection/getProjectCollection`, {
             params: { project },
         });
         return Promise.resolve(res);
