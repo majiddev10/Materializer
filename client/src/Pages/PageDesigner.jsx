@@ -1,27 +1,38 @@
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { v4 as uuidv4 } from 'uuid';
 import { headerTW } from "../TestCompoemnts/TestHeader";
 import { TestHeroSection } from "../TestCompoemnts/TestHeroSection";
 import { TestPriceSection } from "../TestCompoemnts/TestPriceSection";
 import classes from '../assets/Tailwind/classes';
-import { Autocomplete, Button, Chip, TextField } from '@mui/material';
-import { renderToStaticMarkup } from 'react-dom/server'
-import { useNavigate } from "react-router-dom";
+import { Autocomplete, Button, Chip, CircularProgress, TextField } from '@mui/material';
+import { renderToString } from 'react-dom/server'
+import { useNavigate, useParams } from "react-router-dom";
 import { CardGrid } from "../TestCompoemnts/TestGrid";
 import { HeroSection2 } from "../TestCompoemnts/TestHeroSection2";
+import parse from "html-react-parser";
+import { useFetch } from "../Hooks/useFetch.hook";
+import { update } from "../redux/PageApiCalls";
 
-function NewPageDesigner() {
+function PageDesigner() {
+  const { pageId } = useParams();
+  
+
+  const { response, loading, error } = useFetch(
+    'user',
+    `/pages/get/${pageId}`,
+    "get"
+  );
 
   const navigate = useNavigate();
 
   const itemsFromBackend = [
-    { id: uuidv4(), content: (headerTW()) },
-    { id: uuidv4(), content: (TestHeroSection()) },
-    { id: uuidv4(), content: (TestPriceSection()) },
-    { id: uuidv4(), content: (CardGrid()) },
-    { id: uuidv4(), content: (HeroSection2()) },
-    { id: uuidv4(), content: (<div>Just Div</div>) }
+    { id: uuidv4(), name: 'Header', content: (headerTW()) },
+    { id: uuidv4(), name: 'HeroSection', content: (TestHeroSection()) },
+    { id: uuidv4(), name: 'Header1', content: (TestPriceSection()) },
+    { id: uuidv4(), name: 'Header2', content: (CardGrid()) },
+    { id: uuidv4(), name: 'Header3', content: (HeroSection2()) },
+    { id: uuidv4(), name: 'Header4', content: parse('<div>Just Div</div>') }
   ];
 
   const columnsFromBackend = {
@@ -39,6 +50,12 @@ function NewPageDesigner() {
     }
   };
 
+  const [columns, setColumns] = useState(columnsFromBackend);
+  const [selectedItem, setSelectedItem] = useState([]);
+  const [ancherLink, setAncherLink] = useState(null);
+  const [imageSource, setImageSource] = useState(null);
+  const [editMode, setEditMode] = useState(false)
+
   const onDragEnd = (result, columns, setColumns) => {
     if (!result.destination) return;
     const { source, destination } = result;
@@ -48,10 +65,9 @@ function NewPageDesigner() {
       const destColumn = columns[destination.droppableId];
       const sourceItems = [...sourceColumn.items];
       const destItems = [...destColumn.items];
-      // const [removed] = sourceItems.splice(source.index, 1);
       if (sourceColumn.name === 'Designer' && destColumn.name === "Delete") {
         sourceItems.splice(source.index, 1);
-      } else {
+      } else if (destColumn.name === "Designer") {
         const removed = Object.assign({}, sourceItems[source.index]);
         console.log(removed);
         removed.id = uuidv4();
@@ -82,26 +98,40 @@ function NewPageDesigner() {
       });
     }
   };
-  const [columns, setColumns] = useState(columnsFromBackend);
-  const [selectedItem, setSelectedItem] = useState([]);
-  const [ancherLink, setAncherLink] = useState(null);
-  const [imageSource, setImageSource] = useState(null);
-
-  // const initialHtml = null;
-  const [editMode, setEditMode] = useState(false)
-
-  // const [html, setHtml] = useState(initialHtml);
+  
 
   useEffect(() => {
     setSelectedItem(selectedItem);
   }, [selectedItem, setSelectedItem]);
+
+  useEffect(() => {
+
+    if(response?.pageContent){
+      const convertedArray = response?.pageContent.map(obj => {
+        return {
+          id: obj._id,
+          name: obj.componentName,
+          content:  parse(obj.componentContent)
+        };
+      });
+
+      setColumns(prevColumns => ({
+        ...prevColumns,
+        designer: {
+          ...prevColumns.designer,
+          items: convertedArray
+        }
+      }));
+    } 
+  
+  }, [response])
+  
 
   function handleDelete(e, item) {
     const newSelectedItem = selectedItem.filter(selected => selected !== item);
     setSelectedItem(newSelectedItem);
     e.target.classList.remove(item);
   }
-
 
   const handleEdit = (event) => {
     if (!editMode) return;
@@ -132,7 +162,9 @@ function NewPageDesigner() {
     setSelectedItem(classList)
   };
 
-  const handleSave = () => {
+
+
+  const handleSave = async () => {
     const element = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
     element?.removeAttribute('materializer-hl-focus');
     const editableElements = document.querySelectorAll('.editable');
@@ -140,25 +172,65 @@ function NewPageDesigner() {
       element.contentEditable = false;
     });
 
-    // const updatedHtml = document.getElementById('editableContent').innerHTML;
-    // setHtml(updatedHtml);
-  };
+    let updatedContent = [];
 
-  const handleLog = () => {
-    columns.designer.items.map((data) => {
-      console.log(renderToStaticMarkup(data.content));
-      return data.content;
+    const elements = document.querySelectorAll('[columnname="Designer"] #editableContent');
+
+    elements.forEach((data, index) => {
+      columns.designer.items[index].content = parse(data.innerHTML)
     })
+
+    columns.designer.items.forEach((data) => {
+      updatedContent.push({
+        componentName: data.name,
+        componentContent: renderToString(data.content)
+      });
+    });
+
+
+    if (pageId && updatedContent) {
+      let updated = await update(pageId, { pageContent: updatedContent })
+      if (updated) {
+        return true;
+      }
+    }
   };
 
-  return (
+  async function handleSaveAndContinue(isContinue = true) {
+    let isSaved = await handleSave();
+
+    if (isSaved && !isContinue) {
+      navigate('/frontend/pages');
+    }
+
+  }
+
+  if (loading)
+    return (
+      <>
+        <h1 className="text-2xl font-bold flex min-h-[60vh] justify-center items-center">
+          <CircularProgress />
+        </h1>
+      </>
+    );
+  if (error)
+    return (
+      <>
+        <div className="flex  min-h-[60vh] justify-center items-center text-xl text-red-500">
+          <p className="ml-error h-[84vh] flex justify-center items-center">
+            <i>Network Error - No Page Found against Id : {pageId}   . </i>
+          </p>
+        </div>
+      </>
+    );
+  return response ? (
     <>
       <div className="page-header-block">
         <h3 className="page-heading">
-          New Pages
+          Page: {response?.pageName}
         </h3>
         <div>
-          <Button variant="contained" onClick={handleSave}
+          <Button variant="contained" onClick={handleSaveAndContinue}
             style={{
               borderRadius: 0,
               backgroundColor: "#1f2937"
@@ -166,7 +238,7 @@ function NewPageDesigner() {
           >
             Save and Continue
           </Button>
-          <Button variant="contained" onClick={() => navigate("/frontend/pages")}
+          <Button variant="contained" onClick={() => handleSaveAndContinue(false)}
             style={{
               borderRadius: 0,
               marginLeft: 5,
@@ -175,7 +247,6 @@ function NewPageDesigner() {
           >
             Save and Exist
           </Button>
-
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "center", height: "100%" }}>
@@ -190,6 +261,7 @@ function NewPageDesigner() {
                   flexDirection: "column",
                   alignItems: "center"
                 }}
+                columnname={column.name}
                 key={columnId}
               >
                 <h2>{column.name}</h2>
@@ -265,6 +337,7 @@ function NewPageDesigner() {
             const element = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
             element?.removeAttribute('materializer-hl-focus');
             setEditMode(!editMode)
+            setSelectedItem([]);
           }
           }
             style={{
@@ -284,13 +357,11 @@ function NewPageDesigner() {
             value={selectedItem}
             onChange={(event, newValue) => {
               setSelectedItem(newValue);
-
               let e = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');;
               e.classList = '';
               newValue.forEach(className => {
                 e.classList.add(className);
               });
-              // setHtml(document.getElementById('editableContent').innerHTML)
             }}
             renderTags={(value, getTagProps) =>
               value.map((option, index) => (
@@ -339,20 +410,10 @@ function NewPageDesigner() {
               event.setAttribute('href', e.target.value)
             }}
           /> : null}
-          <Button variant="contained" onClick={handleLog}
-            style={{
-              borderRadius: 0,
-              marginTop: 10,
-              marginBottom: 10,
-              backgroundColor: "#1f2937"
-            }}
-          >
-            Log Page Html
-          </Button>
         </div>
       </div>
     </>
-  );
+  ) : (null)
 }
 
-export default NewPageDesigner;
+export default PageDesigner;
