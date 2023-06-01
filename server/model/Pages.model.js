@@ -8,10 +8,7 @@ export const PagesSchema = new mongoose.Schema({
     project: { type: String, required: true },
     database: { type: String, default: "demo" },
     pageName: { type: String, required: [true, "Undefined Page name not allowed"] },
-    pageContent: {
-        type: Function,
-        required: [true, "Page Function must required"],
-    },
+    pageContent: [{ componentName: String, componentContent: String }],
 });
 
 export default mongoose.model.Pages || mongoose.model("Pages", PagesSchema);
