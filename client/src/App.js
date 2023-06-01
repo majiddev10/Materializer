@@ -13,10 +13,11 @@ import Media from "./Pages/Media";
 import Projects from "./Pages/Projects";
 import UserGuide from "./Pages/UserGuide";
 import FrontendDesigner from "./Pages/FrontendDesigner";
+import PreviewPage from "./Pages/PreviewPage";
+import BackendDesigner from "./Pages/BackendDesigner";
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
-import BackendDesigner from "./Pages/BackendDesigner";
 
 
 /** root routes */
@@ -146,6 +147,22 @@ const router = createBrowserRouter([
         element: (
             <AuthorizeUser>
                 <FrontendDesigner page="newpage"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/page/edit/:pageId",
+        element: (
+            <AuthorizeUser>
+                <FrontendDesigner page="editpage"/>
+            </AuthorizeUser>
+        ),
+    },
+    {
+        path: "/frontend/page/preview/:pageId",
+        element: (
+            <AuthorizeUser>
+                <PreviewPage/>
             </AuthorizeUser>
         ),
     },

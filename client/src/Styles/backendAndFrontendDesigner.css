@@ -52,33 +52,33 @@
 .body-fheader{
     margin-top: 57px;
 }
-.collection-form, .project-form{
+.collection-form, .project-form, .page-form{
     border-radius: 5px;
     border: 1px solid rgb(209, 208, 208);
     @apply mx-[30px] lg:mx-[100px] mt-[10px] mb-[25px]; 
 }
-.c-collection, .c-project{
+.c-collection, .c-project, .c-page{
     display: flex;
     flex-direction: column;
     gap: 50px;
     justify-content: space-between;
 }
-.c-collection h3, .c-project h3{
+.c-collection h3, .c-project h3, .c-page h3 {
     width: 100%;
     font-size: large;
     font-weight: 500;
     padding: 3px 10px;
     background-color:  rgba(0, 0, 0, 0.1);
 }
-.c-collection .text-field-box, .c-project .text-field-box{
+.c-collection .text-field-box, .c-project .text-field-box, .c-page .text-field-box{
     display: flex;
     justify-content: center;
     padding: 0px 10px;
 }
-.c-collection .text-field, .c-project .text-field{
+.c-collection .text-field, .c-project .text-field, .c-page .text-field{
     width: 90%;
 }
-.c-collection .btns, .c-project .btns{
+.c-collection .btns, .c-project .btns, .c-page .btns{
     width: 100%;
     padding: 10px;
     display: flex;
@@ -86,7 +86,7 @@
     justify-content: flex-end;
     background-color:  rgba(0, 0, 0, 0.1);
 }
-.c-collection .buttons, .c-project .buttons{
+.c-collection .buttons, .c-project .buttons, .c-page .buttons{
     width: 100%;
     padding: 10px;
     display: flex;
@@ -94,24 +94,35 @@
     justify-content: space-between;
     background-color:  rgba(0, 0, 0, 0.1);
 }
+.c-collection .center-buttons, .c-project .center-buttons, .c-page .center-buttons{
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    background-color:  rgba(0, 0, 0, 0.1);
+    @apply justify-center
+}
+.c-collection .center-buttons button, .c-project .center-buttons button, .c-page .center-buttons button{
+    width: 20%;
+}
 .env-btns{
     justify-content: center !important;
 }
 .env-btns button{
     @apply px-6;
 }
-.c-collection .c-att,.c-project .c-att{
+.c-collection .c-att,.c-project .c-att, .c-page .c-att{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     padding: 5px 20px;
 }
-.c-collection .m-att, .c-project .m-att{
+.c-collection .m-att, .c-project .m-att, .c-page .m-att{
     text-align: center;
     margin-top: 30px;
 }
-.c-collection .m-att span, .c-project .m-att span{
+.c-collection .m-att span, .c-project .m-att span, .c-page .m-att span{
     cursor: pointer;
     padding: 5px 10px;
     border-radius: 5px;
@@ -121,6 +132,6 @@
     transition-property:background-color ;
     transition-duration: 0.2s;
 }
-.c-collection .m-att span:hover, .c-project .m-att span:hover{
+.c-collection .m-att span:hover, .c-project .m-att span:hover, .c-page .m-att span:hover{
     background-color: rgba(0, 0, 0, 0.2);
 }

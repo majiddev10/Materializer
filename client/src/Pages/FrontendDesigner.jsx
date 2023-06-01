@@ -5,15 +5,15 @@ import Header from "../Components/Header";
 import WebStoriesIcon from '@mui/icons-material/WebStories';
 import FooterBar from "../Components/FooterBar";
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
-import WidgetsIcon from '@mui/icons-material/Widgets';
 import ViewQuiltIcon from '@mui/icons-material/ViewQuilt';
-import GridViewIcon from '@mui/icons-material/GridView';
-import EditPage from "./EditPage";
+// import WidgetsIcon from '@mui/icons-material/Widgets';
+// import GridViewIcon from '@mui/icons-material/GridView';
 import PreviewPage from "./PreviewPage";
-import NewPageDesigner from "./NewPageDesigner";
+import PageDesigner from "./PageDesigner";
 import ComponentList from "./ComponentList";
 import NewComponentDesigner from "./NewComponentDesigner";
 import PageList from "../Components/PageList";
+import CreateNewPage from "./CreateNewPage";
 import "../Styles/backendAndFrontendDesigner.css";
 
 function FrontendDesigner(props) {
@@ -23,15 +23,15 @@ function FrontendDesigner(props) {
 
     const pages = {
         pages: <PageList />,
-        newpage: <NewPageDesigner />,
+        newpage: <CreateNewPage />,
         components: <ComponentList />,
         newcomponent: <NewComponentDesigner />,
-        pagepreview: <PreviewPage />,
-        pageedit: <EditPage />,
+        previewpage: <PreviewPage />,
+        editpage: <PageDesigner />,
     };
 
     useEffect(() => {
-        let newactivePage = activePage === "pagepreview" || activePage === "pageedit" ? "pages" : activePage;
+        let newactivePage = activePage === "previewpage" || activePage === "editpage" ? "newpage" : activePage;
         const element = document.querySelectorAll(`.frontend-menu .side-menu#${newactivePage}-page`);
         if (element.length) element[0].classList.add("active");
 
