@@ -7,11 +7,8 @@ export const ComponentsSchema = new mongoose.Schema({
     },
     project: { type: String, required: true },
     database: { type: String, default: "demo" },
-    pageName: { type: String, required: [true, "Undefined Page name not allowed"] },
-    pageContent: {
-        type: Function,
-        required: [true, "Page String must required"],
-    },
+    componentName: { type: String, required: [true, "Undefined Page Component not allowed"] },
+    componentContent: { type: String, required: [true, "Undefined Page Component is not allowed"] },
 });
 
 export default mongoose.model.Components || mongoose.model("Components", ComponentsSchema);
