@@ -20,6 +20,7 @@ import {
     getPageContents,
     getPageFile,
     getComponentFile,
+    getAppJsFile,
 } from "../middleware/exportFrontend.js";
 import CollectionModel from "../model/Collection.model.js";
 import PagesModel from "../model/Pages.model.js";
@@ -87,6 +88,12 @@ export async function exportProject(req, res) {
 
         let pages = await PagesModel.find({ username, project });
 
+        let appJsFile = getAppJsFile(pages);
+        let appJsFileProm = writeFile(
+            path.join(clientDirectoryName, "src", "App.js"),
+            appJsFile
+        );
+
         if (pages) {
             await Promise.all(
                 pages.map(async (page) => {
@@ -136,6 +143,7 @@ export async function exportProject(req, res) {
             tailwindConfigFile,
             rootIndexFileProm,
             publicIndexFileProm,
+            appJsFileProm,
             ...pagesPromise,
             ...componentsPromise,
         ];

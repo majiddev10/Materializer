@@ -141,6 +141,7 @@ export const getRootIndexFile = () => {
     let file = `import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import "./tailwind_style.css";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -284,6 +285,42 @@ function ${componentName}() {
 }
 
 export default ${componentName};\n`;
+
+    return formatBabel(file);
+};
+
+export const getAppJsFile = (pages) => {
+    let file = `
+import React from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+/** import all pages */\n`;
+
+    pages.forEach((page) => {
+        file += `import ${page?.pageName} from "./Pages/${page?.pageName}";\n`;
+    });
+
+    /** root routes */
+    file += `const router = createBrowserRouter([\n`;
+
+    pages.forEach((page) => {
+        file += `{
+        path: "${page.url ?? "/"}",
+        element: <${page.pageName} />,
+    },`;
+    });
+    file += `
+]);
+
+function App() {
+    return (
+        <main>
+            <RouterProvider router={router}></RouterProvider>
+        </main>
+    );
+}
+export default App;
+`;
 
     return formatBabel(file);
 };
