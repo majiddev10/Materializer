@@ -1,4 +1,4 @@
-import React, {useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { v4 as uuidv4 } from 'uuid';
 import { headerTW } from "../TestCompoemnts/TestHeader";
@@ -16,7 +16,8 @@ import { update } from "../redux/PageApiCalls";
 
 function PageDesigner() {
   const { pageId } = useParams();
-  
+  const [url, setUrl] = useState(null)
+
 
   const { response, loading, error } = useFetch(
     'user',
@@ -98,7 +99,7 @@ function PageDesigner() {
       });
     }
   };
-  
+
 
   useEffect(() => {
     setSelectedItem(selectedItem);
@@ -106,12 +107,12 @@ function PageDesigner() {
 
   useEffect(() => {
 
-    if(response?.pageContent){
+    if (response?.pageContent) {
       const convertedArray = response?.pageContent.map(obj => {
         return {
           id: obj._id,
           name: obj.componentName,
-          content:  parse(obj.componentContent)
+          content: parse(obj.componentContent)
         };
       });
 
@@ -122,10 +123,14 @@ function PageDesigner() {
           items: convertedArray
         }
       }));
-    } 
-  
+    }
+
+    if(response?.url){
+      setUrl(response.url);
+    }
+
   }, [response])
-  
+
 
   function handleDelete(e, item) {
     const newSelectedItem = selectedItem.filter(selected => selected !== item);
@@ -189,7 +194,7 @@ function PageDesigner() {
 
 
     if (pageId && updatedContent) {
-      let updated = await update(pageId, { pageContent: updatedContent })
+      let updated = await update(pageId, { url, pageContent: updatedContent })
       if (updated) {
         return true;
       }
@@ -202,8 +207,21 @@ function PageDesigner() {
     if (isSaved && !isContinue) {
       navigate('/frontend/pages');
     }
-
   }
+
+  const handleChangePageUrl = (e) => {
+    let value = e.target.value.trim(); // Remove leading/trailing spaces
+    const regex = /^(\/|[a-zA-Z])[a-zA-Z0-9_/-]*$/; // Only allow letters, numbers, underscore, hyphen, and forward slash
+
+    if (value === "") {
+      setUrl("");
+    } else if (regex.test(value)) {
+      if (!value.startsWith("/")) {
+        value = "/" + value;
+      }
+      setUrl(value.toLowerCase());
+    }
+  };
 
   if (loading)
     return (
@@ -229,6 +247,20 @@ function PageDesigner() {
         <h3 className="page-heading">
           Page: {response?.pageName}
         </h3>
+        <div>
+          <TextField
+            className="text-field"
+            id="url"
+            size="small"
+            name="url"
+            label="Page End URL"
+            variant="standard"
+            value={url ?? ""}
+            sx={{ width: 400 }}
+            placeholder="pagename/others... i.e category/apple"
+            onChange={(e) => handleChangePageUrl(e)}
+          />
+        </div>
         <div>
           <Button variant="contained" onClick={handleSaveAndContinue}
             style={{

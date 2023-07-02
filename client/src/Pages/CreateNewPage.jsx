@@ -7,6 +7,7 @@ import { create } from "../redux/PageApiCalls";
 
 function CreateNewPage() {
   const [pageName, setPageName] = useState(null);
+  const [url, setUrl] = useState(null);
   const [pageNameError, setPageNameError] = useState(false);
   const [pageNameErrorMessage, setPageNameErrorMessage] = useState("");
   const { project } = useSelector((state) => state.project);
@@ -15,7 +16,7 @@ function CreateNewPage() {
 
   const handleCreate = async () => {
     if (!pageNameError && pageName) {
-      let page = await create({ project, pageName });
+      let page = await create({ project, pageName , url});
       if (page) {
         navigate(`/frontend/page/edit/${page._id}`)
       }
@@ -37,6 +38,20 @@ function CreateNewPage() {
       setPageNameError(true);
       setPageNameErrorMessage("Page name Must contain only alphabets letters, number, underscore and hyphen \n The first characters must be alphabets");
       setPageName(value);
+    }
+  };
+
+  const handleChangePageUrl = (e) => {
+    let value = e.target.value.trim(); // Remove leading/trailing spaces
+    const regex = /^(\/|[a-zA-Z])[a-zA-Z0-9_/-]*$/; // Only allow letters, numbers, underscore, hyphen, and forward slash
+  
+    if (value === "") {
+      setUrl("");
+    } else if (regex.test(value)) {
+      if (!value.startsWith("/")) {
+        value = "/" + value;
+      }
+      setUrl(value.toLowerCase());
     }
   };
 
@@ -63,6 +78,16 @@ function CreateNewPage() {
               value={pageName ?? ""}
               required
               onChange={(e) => handlePageNameChange(e)}
+            />
+            <TextField
+              className="text-field"
+              id="url"
+              name="url"
+              label="Page End URL"
+              variant="outlined"
+              value={url ?? ""}
+              placeholder="pagename/others... i.e category/apple"
+              onChange={(e) => handleChangePageUrl(e)}
             />
           </div>
           <div className="center-buttons">

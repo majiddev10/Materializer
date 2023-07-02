@@ -28,8 +28,8 @@ export const getpackageJson = (projectName, dependencies = defaultDependencies) 
     "main": "index.js",
     "type": "module",
     "scripts": {
-        "start": "node server/index.js",
-        "dev": "nodemon server/index.js"
+        "start": "node index.js",
+        "dev": "nodemon index.js"
     },
     "keywords": [],
     "author": "",
@@ -112,7 +112,7 @@ import Auth from "../middleware/auth.js";
     for (const data of apis) {
         if (data.exportIncluded){
             const middleware = data.type === "private" ? "Auth, " : "";
-            const templateString = `${colName}Router.route("${data.apiEndUrl}").${data.apiMethod.toLowerCase()}(${middleware}${colName}Controller.${data.name}());\n`;
+            const templateString = `${colName}Router.route("${data.apiEndUrl}").${data.apiMethod.toLowerCase()}(${middleware}${colName}Controller.${data.name.charAt(0).toLowerCase() + data.name.slice(1)});\n`;
             file += templateString;
          }
       }
@@ -182,7 +182,7 @@ const getControllerFunction = (colName, api) => {
         switch (api.name) {
             case "Get" + colName:
                 functionBody += `
-export async function ${api.name}(req, res) {
+export async function ${api.name.charAt(0).toLowerCase() + api.name.slice(1)}(req, res) {
     const { id } = req.params;
     try {
         if(id === undefined) res.status(404).send({ error: "ID must required. Make sure your endUrl ends with /:id" });
@@ -198,7 +198,7 @@ export async function ${api.name}(req, res) {
                 break;
             case "GetAll" + colName:
                 functionBody += `
-export async function ${api.name}(req, res) {
+export async function ${api.name.charAt(0).toLowerCase() + api.name.slice(1)}(req, res) {
     try {
         ${Model}.find({}, function (err, data) {
             if (err) return res.status(500).send({ err });
@@ -213,7 +213,7 @@ export async function ${api.name}(req, res) {
 
             case "Create" + colName:
                 functionBody += `            
-export async function ${api.name}(req, res) {
+export async function ${api.name.charAt(0).toLowerCase() + api.name.slice(1)}(req, res) {
     try {
         const new${colName} = new ${Model}(req.body);
         new${colName}
@@ -231,7 +231,7 @@ export async function ${api.name}(req, res) {
                 break;
             case "Delete" + colName:
                 functionBody += `
-export async function ${api.name}(req, res) {
+export async function ${api.name.charAt(0).toLowerCase() + api.name.slice(1)}(req, res) {
     const { id } = req.params;
 
     try {
@@ -249,7 +249,7 @@ export async function ${api.name}(req, res) {
             case "Update" + colName:
                 functionBody += `
 
-export async function ${api.name}(req, res) {
+export async function ${api.name.charAt(0).toLowerCase() + api.name.slice(1)}(req, res) {
     try {
         const { id } = req.params;
         const obj = Object.assign({}, req.body);

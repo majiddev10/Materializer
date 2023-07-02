@@ -7,6 +7,7 @@ export const PagesSchema = new mongoose.Schema({
     },
     project: { type: String, required: true },
     database: { type: String, default: "demo" },
+    url: { type: String, default: "/" },
     pageName: { type: String, required: [true, "Undefined Page name not allowed"] },
     pageContent: [{ componentName: String, componentContent: String }],
 });

@@ -65,11 +65,11 @@ export const update = async (body) => {
     }
 };
 
-export const exportProject = async (project) => {
+export const exportProject = async (project, client, server) => {
     let exporting = toast.loading("Exporting");
     try {
         userRequest()
-            .get(`/project/export/${project}`, { responseType: "blob" })
+            .get(`/project/export/${project}/${client?1:0}/${server?1:0}`, { responseType: "blob" })
             .then((res) => {
                 const blob = new Blob([res.data], { type: "application/zip" });
                 const link = document.createElement("a");
