@@ -108,6 +108,9 @@ function PageList() {
                                         <div>{data.pageName}</div>
                                     </div>
                                     <div>
+                                        <div>{data.url}</div>
+                                    </div>
+                                    <div>
                                         <Link
                                             to={`/frontend/page/preview/${data._id}`}
                                             title="Page Preview"

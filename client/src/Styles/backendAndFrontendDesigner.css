@@ -75,6 +75,9 @@
     justify-content: center;
     padding: 0px 10px;
 }
+.c-page .text-field-box{
+    gap: 20px;
+}
 .c-collection .text-field, .c-project .text-field, .c-page .text-field{
     width: 90%;
 }

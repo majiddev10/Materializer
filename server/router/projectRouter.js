@@ -21,7 +21,7 @@ ProjectRouter.route("/getById/:id").get(Auth, projectController.getById); // ret
 ProjectRouter.route("/get/all").get(Auth, projectController.getAll); // return signle record
 ProjectRouter.route("/configs").get(Auth, projectController.configs); // return configs
 ProjectRouter.route("/exist").get(Auth, projectController.isProjectExist); // return signle record
-ProjectRouter.route("/export/:project").get(Auth, exportController.exportProject); // Export project
+ProjectRouter.route("/export/:project/:client/:server").get(Auth, exportController.exportProject); // Export project
 
 /** PUT Methods */
 ProjectRouter.route("/update").put(Auth, projectController.update); // Update single collection(record)

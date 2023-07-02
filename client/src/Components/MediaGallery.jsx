@@ -125,7 +125,7 @@ function MediaGallery() {
         </>
     ) : (
         <div className="h-[84vh]">
-            <h1 className="page-heading">Gallery</h1>
+           <MediaGalleryHeading />
             <p className="ml-error h-[84vh] flex justify-center items-center">
                 <i>User have no Image Data</i> {".·´¯`(>▂<)´¯`·."}
             </p>
