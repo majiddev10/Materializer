@@ -13,17 +13,22 @@ import { HeroSection2 } from "../TestCompoemnts/TestHeroSection2";
 import parse from "html-react-parser";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { update } from "../redux/PageApiCalls";
+import { useSelector } from "react-redux";
 
 function PageDesigner() {
   const { pageId } = useParams();
-  const [url, setUrl] = useState(null)
-
+  const [url, setUrl] = useState(null);
+  const { project } = useSelector((state) => state.project);
 
   const { response, loading, error } = useFetch(
     'user',
     `/pages/get/${pageId}`,
     "get"
   );
+
+  const { response: mediares } = useFetch('user', `/media/all`, "get", {
+    project,
+  });
 
   const navigate = useNavigate();
 
@@ -125,7 +130,7 @@ function PageDesigner() {
       }));
     }
 
-    if(response?.url){
+    if (response?.url) {
       setUrl(response.url);
     }
 
@@ -418,18 +423,30 @@ function PageDesigner() {
             )}
           />
 
-          {imageSource !== null ? <TextField
-            className="my-5"
-            label="Image Source {src}"
-            id="img_src"
-            value={imageSource}
-            type="text"
-            onChange={(e) => {
-              setImageSource(e.target.value)
-              let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
-              event.setAttribute('src', e.target.value)
-            }}
-          /> : null}
+          {imageSource !== null && mediares ?
+            <Autocomplete
+              id="img_src"
+              freeSolo
+              options={mediares}
+              renderOption={(props, option) => (<div {...props}>
+                <img src={option.image.secureUrl} alt={option.title} style={{ height: '30px', marginRight: '10px' }} />
+                {option.title}
+              </div>)
+              }
+              getOptionLabel={(option) => option.title ? option.title : option}
+              onChange={(e, value) => {
+                if(typeof(value) === 'string'){
+                  setImageSource(value)
+                let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
+                event.setAttribute('src', value)
+                }else{
+                  setImageSource(value?.image?.secureUrl)
+                  let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
+                  event.setAttribute('src', value?.image.secureUrl)
+                }
+              }}
+              renderInput={(params) => <TextField helperText="please wait 5 to 10 sec after change the option. it may tale more time to load image due to large image size." {...params} label="Image Source (src)" />}
+            /> : null}
           {ancherLink !== null ? <TextField
             className="my-5"
             label="Ancher Link (href)"
