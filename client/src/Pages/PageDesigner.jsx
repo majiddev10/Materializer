@@ -247,7 +247,7 @@ function PageDesigner() {
       </>
     );
   return response ? (
-    <>
+    <div className="mx-5">
       <div className="page-header-block">
         <h3 className="page-heading">
           Page: {response?.pageName}
@@ -286,7 +286,7 @@ function PageDesigner() {
           </Button>
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "center", height: "100%" }}>
+      <div  className="flex justify-center gap-4" style={{height: "100%" }}>
         <DragDropContext
           onDragEnd={result => onDragEnd(result, columns, setColumns)}
         >
@@ -299,10 +299,11 @@ function PageDesigner() {
                   alignItems: "center"
                 }}
                 columnname={column.name}
+                className={column.name === 'Components' ? "overflow-scroll  h-[80vh] basis-[18%]" :  column.name === 'Designer' ? "overflow-scroll  h-[80vh] basis-[60%]" : "h-[80vh]"}
                 key={columnId}
               >
                 <h2>{column.name}</h2>
-                <div style={{ margin: 8 }}>
+                <div className={column.name === 'Delete'? "m-2": "w-full m-2"}>
                   <Droppable isDropDisabled={column.name === 'Components' ? true : false} droppableId={columnId} key={columnId}>
                     {(provided, snapshot) => {
                       return (
@@ -315,8 +316,8 @@ function PageDesigner() {
                               ? "lightblue"
                               : "lightgrey",
                             padding: 4,
-                            width: column.name === 'Components' ? 230 : column.name === 'Delete' ? 40 : 920,
-                            minHeight: 700
+                            width: column.name === 'Components' ? "100%" : column.name === 'Delete' ? 25 : "100%",
+                            minHeight: column.name === 'Delete' ? "77vh" :"81vh"
                           }}
                         >
                           {column.items.map((item, index) => {
@@ -368,7 +369,7 @@ function PageDesigner() {
             );
           })}
         </DragDropContext>
-        <div className="m-3">
+        <div className="m-3 basis-[15%]">
           <Button variant="contained" onClick={() => {
             // const element = document.getElementById('highlight-border-focus');
             const element = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
@@ -418,6 +419,7 @@ function PageDesigner() {
                 label="Classes"
                 sx={{ width: 200 }}
                 variant="outlined"
+                size="small"
                 placeholder="Enter classes"
               />
             )}
@@ -428,6 +430,7 @@ function PageDesigner() {
               id="img_src"
               freeSolo
               options={mediares}
+              size="small"
               renderOption={(props, option) => (<div {...props}>
                 <img src={option.image.secureUrl} alt={option.title} style={{ height: '30px', marginRight: '10px' }} />
                 {option.title}
@@ -452,6 +455,7 @@ function PageDesigner() {
             label="Ancher Link (href)"
             id="link_href"
             value={ancherLink}
+            size="small"
             type="text"
             onChange={(e) => {
               setAncherLink(e.target.value)
@@ -461,7 +465,7 @@ function PageDesigner() {
           /> : null}
         </div>
       </div>
-    </>
+    </div>
   ) : (null)
 }
 
