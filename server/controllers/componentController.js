@@ -3,8 +3,7 @@ import ComponentModel from "../model/Components.model.js";
 export async function create(req, res) {
     try {
         const Component = new ComponentModel(req.body);
-        Component
-            .save()
+        Component.save()
             .then((page) => {
                 res.status(201).send({ msg: "Component Created Successfully.", page });
             })
@@ -17,15 +16,15 @@ export async function create(req, res) {
 }
 
 export async function getComponent(req, res) {
-    const { query } = req.params;
+    const { query } = req.query;
 
     try {
         ComponentModel.find(
             {
                 $or: [
-                    { name: { $regex: ".*" + query + ".*" } },
-                    { section: { $regex: ".*" + query + ".*" } },
-                    { uiName: { $regex: ".*" + query + ".*" } },
+                    { name: { $regex: new RegExp(".*" + query + ".*", "i") } },
+                    { section: { $regex: new RegExp(".*" + query + ".*", "i") } },
+                    { uiName: { $regex: new RegExp(".*" + query + ".*", "i") } },
                 ],
             },
             function (err, data) {

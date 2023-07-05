@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { Toaster, toast } from "react-hot-toast";
+import { publicRequest } from '../middleware/requestMethods';
 
 const NewComponentForm = () => {
   const [formData, setFormData] = useState({
@@ -27,7 +27,7 @@ const NewComponentForm = () => {
 
 
     try {
-      const response = await axios.post('http://localhost:8080/api/admin/component/new/31d6c8a', formData);
+      const response = await publicRequest.post('admin/component/new/31d6c8a', formData);
       toast.error("Component Added");
       navigate(0);
     } catch (error) {

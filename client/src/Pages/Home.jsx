@@ -6,7 +6,6 @@ import CodeOffSharpIcon from "@mui/icons-material/CodeOffSharp";
 import NewspaperSharpIcon from "@mui/icons-material/NewspaperSharp";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import Placeholder from "../assets/elementor-placeholder-image.webp"
 
 function Home() {
     const { currentUser } = useSelector((state) => state.user);
@@ -102,104 +101,10 @@ function Home() {
                     </div>
                 </div>
 
-                <section className="shuffle-temp">
-                    <div className="container px-4 mx-auto">
-                        <div className="max-w-5xl mx-auto">
-                            <h3>Templates made in Materializer</h3>
-                            <p>
-                                Easily create landing pages, dashboards, and e-commerce templates.
-                            </p>
-                            <div className="flex flex-wrap -mx-4 mb-12">
-                                <div className="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
-                                    <a
-                                        href="/"
-                                        className="group max-w-sm mx-auto"
-                                        rel="noopener">
-                                        <img
-                                            className="block"
-                                            src={Placeholder}
-                                            alt=""
-                                        />
-                                        <div className="py-4 px-4 bg-white rounded-b-2xl text-center">
-                                            <span className="relative font-semibold group-hover:text-[#1f2937]">
-                                                Landing
-                                                <sup className="absolute right-0 -mr-1 hidden group-hover:block">
-                                                    <svg
-                                                        className="w-4 h-4"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                                    </svg>
-                                                </sup>
-                                            </span>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div className="w-full lg:w-1/3 px-4 mb-8 lg:mb-0">
-                                    <a
-                                        href="http://localhost:3000/"
-                                        className="group max-w-sm mx-auto"
-                                        rel="noopener">
-                                        <img
-                                            className="block"
-                                            src={Placeholder}
-                                            alt=""
-                                        />
-                                        <div className="py-4 px-4 bg-white rounded-b-2xl shadow-improvements text-center">
-                                            <span className="relative font-semibold group-hover:text-[#1f2937] col-gary">
-                                                Dashboard
-                                                <sup className="absolute right-0 -mr-1 hidden group-hover:block">
-                                                    <svg
-                                                        className="w-4 h-4"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                                    </svg>
-                                                </sup>
-                                            </span>
-                                        </div>
-                                    </a>
-                                </div>
-                                <div className="w-full lg:w-1/3 px-4">
-                                    <a
-                                        href="http://localhost:3000/"
-                                        className="group max-w-sm mx-auto"
-                                        rel="noopener">
-                                        <img
-                                            className="block"
-                                            src={Placeholder}
-                                            alt=""
-                                        />
-                                        <div className="py-4 px-4 bg-white rounded-b-2xl shadow-improvements text-center">
-                                            <span className="relative font-semibold leading-tighter group-hover:text-[#1f2937] col-gary">
-                                                E-commerce
-                                                <sup className="absolute right-0 -mr-1 hidden group-hover:block">
-                                                    <svg
-                                                        className="w-4 h-4"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                                    </svg>
-                                                </sup>
-                                            </span>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <section className="pb-20 overflow-hidden">
                     <div className="container px-4 mx-auto">
                         <div className=" mb-12 md:mb-20 xl:mb-40 text-center">
-                            <h2 className="max-w-xl mx-auto mb-4 text-5xl md:text-6xl font-bold leading-tight">
+                            <h2 className="max-w-3xl mx-auto mb-4 text-5xl md:text-6xl font-bold leading-tight">
                                 Build stunning layouts quickly
                             </h2>
                             <p className="max-w-2xl mx-auto md:text-lg text-center leading-loose col-gary">
