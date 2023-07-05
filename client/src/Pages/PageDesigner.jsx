@@ -369,7 +369,7 @@ function PageDesigner() {
             );
           })}
         </DragDropContext>
-        <div className="m-3 basis-[15%]">
+        <div className="basis-[15%]">
           <Button variant="contained" onClick={() => {
             // const element = document.getElementById('highlight-border-focus');
             const element = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
