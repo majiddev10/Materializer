@@ -133,7 +133,7 @@ function PageDesigner() {
       const convertedComponentArray = componentResponse?.map(obj => {
         return {
           id: obj._id,
-          name: obj.componentName,
+          name: obj.name,
           content: parse(obj.content),
           section: obj.section
         };
