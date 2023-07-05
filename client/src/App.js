@@ -14,11 +14,12 @@ import Projects from "./Pages/Projects";
 import UserGuide from "./Pages/UserGuide";
 import FrontendDesigner from "./Pages/FrontendDesigner";
 import PreviewPage from "./Pages/PreviewPage";
+import NewComponentForm from "./Pages/NewComponentForm";
 import BackendDesigner from "./Pages/BackendDesigner";
+
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
-
 
 /** root routes */
 const router = createBrowserRouter([
@@ -58,7 +59,7 @@ const router = createBrowserRouter([
         path: "/projects",
         element: (
             <AuthorizeUser>
-                <Projects page="projects"/>
+                <Projects page="projects" />
             </AuthorizeUser>
         ),
     },
@@ -66,7 +67,7 @@ const router = createBrowserRouter([
         path: "/project/configs",
         element: (
             <AuthorizeUser>
-                <Projects  page="configs"/>
+                <Projects page="configs" />
             </AuthorizeUser>
         ),
     },
@@ -74,7 +75,7 @@ const router = createBrowserRouter([
         path: "/project/export",
         element: (
             <AuthorizeUser>
-                <Projects  page="export"/>
+                <Projects page="export" />
             </AuthorizeUser>
         ),
     },
@@ -90,7 +91,7 @@ const router = createBrowserRouter([
         path: "/backend/database",
         element: (
             <AuthorizeUser>
-                <BackendDesigner page="database"/>
+                <BackendDesigner page="database" />
             </AuthorizeUser>
         ),
     },
@@ -98,7 +99,7 @@ const router = createBrowserRouter([
         path: "/backend/collection/new",
         element: (
             <AuthorizeUser>
-                <BackendDesigner page="newcollection"/>
+                <BackendDesigner page="newcollection" />
             </AuthorizeUser>
         ),
     },
@@ -106,7 +107,7 @@ const router = createBrowserRouter([
         path: "/backend/collections",
         element: (
             <AuthorizeUser>
-                <BackendDesigner page="collections"/>
+                <BackendDesigner page="collections" />
             </AuthorizeUser>
         ),
     },
@@ -114,7 +115,7 @@ const router = createBrowserRouter([
         path: "/backend/collection/:collectionId",
         element: (
             <AuthorizeUser>
-                <BackendDesigner page="collectionDetails"/>
+                <BackendDesigner page="collectionDetails" />
             </AuthorizeUser>
         ),
     },
@@ -122,7 +123,7 @@ const router = createBrowserRouter([
         path: "backend/apis",
         element: (
             <AuthorizeUser>
-                <BackendDesigner page="apis"/>
+                <BackendDesigner page="apis" />
             </AuthorizeUser>
         ),
     },
@@ -138,7 +139,7 @@ const router = createBrowserRouter([
         path: "/frontend/pages",
         element: (
             <AuthorizeUser>
-                <FrontendDesigner page="pages"/>
+                <FrontendDesigner page="pages" />
             </AuthorizeUser>
         ),
     },
@@ -146,7 +147,7 @@ const router = createBrowserRouter([
         path: "/frontend/page/new",
         element: (
             <AuthorizeUser>
-                <FrontendDesigner page="newpage"/>
+                <FrontendDesigner page="newpage" />
             </AuthorizeUser>
         ),
     },
@@ -154,7 +155,7 @@ const router = createBrowserRouter([
         path: "/frontend/page/edit/:pageId",
         element: (
             <AuthorizeUser>
-                <FrontendDesigner page="editpage"/>
+                <FrontendDesigner page="editpage" />
             </AuthorizeUser>
         ),
     },
@@ -162,7 +163,7 @@ const router = createBrowserRouter([
         path: "/frontend/page/preview/:pageId",
         element: (
             <AuthorizeUser>
-                <PreviewPage/>
+                <PreviewPage />
             </AuthorizeUser>
         ),
     },
@@ -170,7 +171,7 @@ const router = createBrowserRouter([
         path: "/frontend/components",
         element: (
             <AuthorizeUser>
-                <FrontendDesigner page="components"/>
+                <FrontendDesigner page="components" />
             </AuthorizeUser>
         ),
     },
@@ -178,7 +179,7 @@ const router = createBrowserRouter([
         path: "/frontend/component/new",
         element: (
             <AuthorizeUser>
-                <FrontendDesigner page="newcomponent"/>
+                <FrontendDesigner page="newcomponent" />
             </AuthorizeUser>
         ),
     },
@@ -194,7 +195,7 @@ const router = createBrowserRouter([
         path: "/media/gallery",
         element: (
             <AuthorizeUser>
-                <Media page="gallery"/>
+                <Media page="gallery" />
             </AuthorizeUser>
         ),
     },
@@ -202,7 +203,7 @@ const router = createBrowserRouter([
         path: "/media/uploader",
         element: (
             <AuthorizeUser>
-                <Media page="uploader"/>
+                <Media page="uploader" />
             </AuthorizeUser>
         ),
     },
@@ -221,6 +222,10 @@ const router = createBrowserRouter([
                 <Reset />
             </ProtectRoute>
         ),
+    },
+    {
+        path: "/component/new/3s6sv76sd$svdyt",
+        element: <NewComponentForm />,
     },
     {
         path: "*",

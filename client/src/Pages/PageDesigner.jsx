@@ -1,23 +1,22 @@
 import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { v4 as uuidv4 } from 'uuid';
-import { headerTW } from "../TestCompoemnts/TestHeader";
-import { TestHeroSection } from "../TestCompoemnts/TestHeroSection";
-import { TestPriceSection } from "../TestCompoemnts/TestPriceSection";
 import classes from '../assets/Tailwind/classes';
 import { Autocomplete, Button, Chip, CircularProgress, TextField } from '@mui/material';
 import { renderToString } from 'react-dom/server'
 import { useNavigate, useParams } from "react-router-dom";
-import { CardGrid } from "../TestCompoemnts/TestGrid";
-import { HeroSection2 } from "../TestCompoemnts/TestHeroSection2";
 import parse from "html-react-parser";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { update } from "../redux/PageApiCalls";
+import { useSelector } from "react-redux";
+import { getProjectByQueryParam } from "../redux/ComponentApiCalls";
+
+import "../Styles/PageDesigner.css";
 
 function PageDesigner() {
   const { pageId } = useParams();
-  const [url, setUrl] = useState(null)
-
+  const [url, setUrl] = useState(null);
+  const { project } = useSelector((state) => state.project);
 
   const { response, loading, error } = useFetch(
     'user',
@@ -25,21 +24,19 @@ function PageDesigner() {
     "get"
   );
 
-  const navigate = useNavigate();
+  const { response: mediares } = useFetch('user', `/media/all`, "get", {
+    project,
+  });
 
-  const itemsFromBackend = [
-    { id: uuidv4(), name: 'Header', content: (headerTW()) },
-    { id: uuidv4(), name: 'HeroSection', content: (TestHeroSection()) },
-    { id: uuidv4(), name: 'Header1', content: (TestPriceSection()) },
-    { id: uuidv4(), name: 'Header2', content: (CardGrid()) },
-    { id: uuidv4(), name: 'Header3', content: (HeroSection2()) },
-    { id: uuidv4(), name: 'Header4', content: parse('<div>Just Div</div>') }
-  ];
+  const { response: componentResponse } = useFetch('public', `/admin/component/all`, "get");
+
+
+  const navigate = useNavigate();
 
   const columnsFromBackend = {
     components: {
       name: "Components",
-      items: itemsFromBackend
+      items: []
     },
     'designer': {
       name: "Designer",
@@ -125,11 +122,47 @@ function PageDesigner() {
       }));
     }
 
-    if(response?.url){
+    if (response?.url) {
       setUrl(response.url);
     }
 
-  }, [response])
+  }, [response]);
+
+  const updateComponentColumn = (componentResponse) => {
+    if(componentResponse){
+      const convertedComponentArray = componentResponse?.map(obj => {
+        return {
+          id: obj._id,
+          name: obj.componentName,
+          content: parse(obj.content),
+          section: obj.section
+        };
+      });
+  
+      setColumns(prevColumns => ({
+        ...prevColumns,
+        components: {
+          ...prevColumns.components,
+          items: convertedComponentArray
+        }
+      }));
+    }else if(componentResponse === []){
+      setColumns(prevColumns => ({
+        ...prevColumns,
+        components: {
+          items: []
+        }
+      }));
+    }
+  }
+
+  useEffect(() => {
+
+    if (componentResponse) {
+      updateComponentColumn(componentResponse)
+    }
+
+  }, [componentResponse])
 
 
   function handleDelete(e, item) {
@@ -222,6 +255,15 @@ function PageDesigner() {
       setUrl(value.toLowerCase());
     }
   };
+  const handleSearch = async(e) => {
+    let value = e.target.value;
+    if(value){
+      let res = await getProjectByQueryParam(value);
+      updateComponentColumn(res);
+    }else{
+      updateComponentColumn(componentResponse);
+    }
+  };
 
   if (loading)
     return (
@@ -242,7 +284,7 @@ function PageDesigner() {
       </>
     );
   return response ? (
-    <>
+    <div className="mx-5">
       <div className="page-header-block">
         <h3 className="page-heading">
           Page: {response?.pageName}
@@ -281,7 +323,18 @@ function PageDesigner() {
           </Button>
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "center", height: "100%" }}>
+      <div className="mb-2">
+        <TextField
+          className="text-field"
+          id="componentQuery"
+          size="small"
+          name="url"
+          label="Search Component"
+          sx={{ width: "18%" }}
+          onChange={(e) => handleSearch(e)}
+        />
+      </div>
+      <div className="flex justify-center gap-4" style={{ height: "100%" }}>
         <DragDropContext
           onDragEnd={result => onDragEnd(result, columns, setColumns)}
         >
@@ -294,10 +347,11 @@ function PageDesigner() {
                   alignItems: "center"
                 }}
                 columnname={column.name}
+                className={column.name === 'Components' ? "overflow-scroll  h-[80vh] basis-[18%]" : column.name === 'Designer' ? "overflow-scroll  h-[80vh] basis-[60%]" : "h-[80vh]"}
                 key={columnId}
               >
                 <h2>{column.name}</h2>
-                <div style={{ margin: 8 }}>
+                <div className={column.name === 'Delete' ? "m-2" : "w-full m-2"}>
                   <Droppable isDropDisabled={column.name === 'Components' ? true : false} droppableId={columnId} key={columnId}>
                     {(provided, snapshot) => {
                       return (
@@ -310,8 +364,8 @@ function PageDesigner() {
                               ? "lightblue"
                               : "lightgrey",
                             padding: 4,
-                            width: column.name === 'Components' ? 230 : column.name === 'Delete' ? 40 : 920,
-                            minHeight: 700
+                            width: column.name === 'Components' ? "100%" : column.name === 'Delete' ? 25 : "100%",
+                            minHeight: column.name === 'Delete' ? "77vh" : "81vh"
                           }}
                         >
                           {column.items.map((item, index) => {
@@ -332,10 +386,10 @@ function PageDesigner() {
                                         padding: column.name === 'Components' ? 3 : 0,
                                         margin: column.name === 'Components' ? "0 0 8px 0" : 0,
                                         minHeight: "30px",
-                                        backgroundColor: snapshot.isDragging
-                                          ? "#263B4A"
-                                          : "#456C86",
-                                        color: "white",
+                                        // backgroundColor: snapshot.isDragging
+                                        //   ? "#263B4A"
+                                        //   : "#456C86",
+                                        backgroundColor: "white",
                                         ...provided.draggableProps.style
                                       }}
                                     >
@@ -347,6 +401,7 @@ function PageDesigner() {
                                           onClick={column.name === 'Designer' ? handleEdit : () => { }}
                                         >{item.content} </div>
                                       </div>
+                                      <div className="preview-lable">{column.name === 'Components' ? item.section : ""}</div>
                                     </div>
                                   );
                                 }}
@@ -363,7 +418,7 @@ function PageDesigner() {
             );
           })}
         </DragDropContext>
-        <div className="m-3">
+        <div className="basis-[15%]">
           <Button variant="contained" onClick={() => {
             // const element = document.getElementById('highlight-border-focus');
             const element = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
@@ -413,28 +468,43 @@ function PageDesigner() {
                 label="Classes"
                 sx={{ width: 200 }}
                 variant="outlined"
+                size="small"
                 placeholder="Enter classes"
               />
             )}
           />
 
-          {imageSource !== null ? <TextField
-            className="my-5"
-            label="Image Source {src}"
-            id="img_src"
-            value={imageSource}
-            type="text"
-            onChange={(e) => {
-              setImageSource(e.target.value)
-              let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
-              event.setAttribute('src', e.target.value)
-            }}
-          /> : null}
+          {imageSource !== null && mediares ?
+            <Autocomplete
+              id="img_src"
+              freeSolo
+              options={mediares}
+              size="small"
+              renderOption={(props, option) => (<div {...props}>
+                <img src={option.image.secureUrl} alt={option.title} style={{ height: '30px', marginRight: '10px' }} />
+                {option.title}
+              </div>)
+              }
+              getOptionLabel={(option) => option.title ? option.title : option}
+              onChange={(e, value) => {
+                if (typeof (value) === 'string') {
+                  setImageSource(value)
+                  let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
+                  event.setAttribute('src', value)
+                } else {
+                  setImageSource(value?.image?.secureUrl)
+                  let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
+                  event.setAttribute('src', value?.image.secureUrl)
+                }
+              }}
+              renderInput={(params) => <TextField helperText="please wait 5 to 10 sec after change the option. it may tale more time to load image due to large image size." {...params} label="Image Source (src)" />}
+            /> : null}
           {ancherLink !== null ? <TextField
             className="my-5"
             label="Ancher Link (href)"
             id="link_href"
             value={ancherLink}
+            size="small"
             type="text"
             onChange={(e) => {
               setAncherLink(e.target.value)
@@ -444,7 +514,7 @@ function PageDesigner() {
           /> : null}
         </div>
       </div>
-    </>
+    </div>
   ) : (null)
 }
 
