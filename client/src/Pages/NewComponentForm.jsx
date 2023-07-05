@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { Toaster, toast } from "react-hot-toast";
+import { publicRequest } from '../middleware/requestMethods';
 
 const NewComponentForm = () => {
   const [formData, setFormData] = useState({
@@ -27,8 +27,8 @@ const NewComponentForm = () => {
 
 
     try {
-      const response = await axios.post('http://localhost:8080/api/admin/component/new/31d6c8a', formData);
-      toast.error("Component Added");
+      const response = await publicRequest.post('admin/component/new/31d6c8a', formData);
+      toast.success("Component Added");
       navigate(0);
     } catch (error) {
       setSubmitDisable(false);
@@ -94,7 +94,7 @@ const NewComponentForm = () => {
           name="content"
           value={formData.content}
           onChange={handleChange}
-          rows={20}
+          rows={15}
           className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
         ></textarea>
         {errors.content && <span className="text-red-500">This field is required</span>}

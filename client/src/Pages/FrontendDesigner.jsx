@@ -6,12 +6,8 @@ import WebStoriesIcon from '@mui/icons-material/WebStories';
 import FooterBar from "../Components/FooterBar";
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 import ViewQuiltIcon from '@mui/icons-material/ViewQuilt';
-// import WidgetsIcon from '@mui/icons-material/Widgets';
-// import GridViewIcon from '@mui/icons-material/GridView';
 import PreviewPage from "./PreviewPage";
 import PageDesigner from "./PageDesigner";
-import ComponentList from "./ComponentList";
-import NewComponentDesigner from "./NewComponentDesigner";
 import PageList from "../Components/PageList";
 import CreateNewPage from "./CreateNewPage";
 import "../Styles/backendAndFrontendDesigner.css";
@@ -24,8 +20,6 @@ function FrontendDesigner(props) {
     const pages = {
         pages: <PageList />,
         newpage: <CreateNewPage />,
-        components: <ComponentList />,
-        newcomponent: <NewComponentDesigner />,
         previewpage: <PreviewPage />,
         editpage: <PageDesigner />,
     };
@@ -81,28 +75,6 @@ function FrontendDesigner(props) {
                                 </div>
                             </Link>
                         </li>
-                        {/* <li>
-                            <Link to={"/frontend/components"}>
-                                <div
-                                    className="side-menu"
-                                    id="components-page"
-                                    title="components">
-                                    <WidgetsIcon />
-                                    <div className="icons-title">Components</div>
-                                </div>
-                            </Link>
-                        </li>
-                        <li>
-                            <Link to={"/frontend/component/new"}>
-                                <div
-                                    className="side-menu"
-                                    id="newcomponent-page"
-                                    title="newcomponent">
-                                    <GridViewIcon />
-                                    <div className="icons-title">New Component</div>
-                                </div>
-                            </Link>
-                        </li> */}
                     </ul>
                 </div>
                 <div className={"menu-holder "+ menuHolder}>

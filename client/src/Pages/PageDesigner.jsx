@@ -1,19 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd";
 import { v4 as uuidv4 } from 'uuid';
-import { headerTW } from "../TestCompoemnts/TestHeader";
-import { TestHeroSection } from "../TestCompoemnts/TestHeroSection";
-import { TestPriceSection } from "../TestCompoemnts/TestPriceSection";
 import classes from '../assets/Tailwind/classes';
 import { Autocomplete, Button, Chip, CircularProgress, TextField } from '@mui/material';
 import { renderToString } from 'react-dom/server'
 import { useNavigate, useParams } from "react-router-dom";
-import { CardGrid } from "../TestCompoemnts/TestGrid";
-import { HeroSection2 } from "../TestCompoemnts/TestHeroSection2";
 import parse from "html-react-parser";
 import { useFetch } from "../Hooks/useFetch.hook";
 import { update } from "../redux/PageApiCalls";
 import { useSelector } from "react-redux";
+import { getProjectByQueryParam } from "../redux/ComponentApiCalls";
+
+import "../Styles/PageDesigner.css";
 
 function PageDesigner() {
   const { pageId } = useParams();
@@ -30,21 +28,15 @@ function PageDesigner() {
     project,
   });
 
-  const navigate = useNavigate();
+  const { response: componentResponse } = useFetch('public', `/admin/component/all`, "get");
 
-  const itemsFromBackend = [
-    { id: uuidv4(), name: 'Header', content: (headerTW()) },
-    { id: uuidv4(), name: 'HeroSection', content: (TestHeroSection()) },
-    { id: uuidv4(), name: 'Header1', content: (TestPriceSection()) },
-    { id: uuidv4(), name: 'Header2', content: (CardGrid()) },
-    { id: uuidv4(), name: 'Header3', content: (HeroSection2()) },
-    { id: uuidv4(), name: 'Header4', content: parse('<div>Just Div</div>') }
-  ];
+
+  const navigate = useNavigate();
 
   const columnsFromBackend = {
     components: {
       name: "Components",
-      items: itemsFromBackend
+      items: []
     },
     'designer': {
       name: "Designer",
@@ -134,7 +126,43 @@ function PageDesigner() {
       setUrl(response.url);
     }
 
-  }, [response])
+  }, [response]);
+
+  const updateComponentColumn = (componentResponse) => {
+    if(componentResponse){
+      const convertedComponentArray = componentResponse?.map(obj => {
+        return {
+          id: obj._id,
+          name: obj.componentName,
+          content: parse(obj.content),
+          section: obj.section
+        };
+      });
+  
+      setColumns(prevColumns => ({
+        ...prevColumns,
+        components: {
+          ...prevColumns.components,
+          items: convertedComponentArray
+        }
+      }));
+    }else if(componentResponse === []){
+      setColumns(prevColumns => ({
+        ...prevColumns,
+        components: {
+          items: []
+        }
+      }));
+    }
+  }
+
+  useEffect(() => {
+
+    if (componentResponse) {
+      updateComponentColumn(componentResponse)
+    }
+
+  }, [componentResponse])
 
 
   function handleDelete(e, item) {
@@ -227,6 +255,15 @@ function PageDesigner() {
       setUrl(value.toLowerCase());
     }
   };
+  const handleSearch = async(e) => {
+    let value = e.target.value;
+    if(value){
+      let res = await getProjectByQueryParam(value);
+      updateComponentColumn(res);
+    }else{
+      updateComponentColumn(componentResponse);
+    }
+  };
 
   if (loading)
     return (
@@ -286,7 +323,18 @@ function PageDesigner() {
           </Button>
         </div>
       </div>
-      <div  className="flex justify-center gap-4" style={{height: "100%" }}>
+      <div className="mb-2">
+        <TextField
+          className="text-field"
+          id="componentQuery"
+          size="small"
+          name="url"
+          label="Search Component"
+          sx={{ width: "18%" }}
+          onChange={(e) => handleSearch(e)}
+        />
+      </div>
+      <div className="flex justify-center gap-4" style={{ height: "100%" }}>
         <DragDropContext
           onDragEnd={result => onDragEnd(result, columns, setColumns)}
         >
@@ -299,11 +347,11 @@ function PageDesigner() {
                   alignItems: "center"
                 }}
                 columnname={column.name}
-                className={column.name === 'Components' ? "overflow-scroll  h-[80vh] basis-[18%]" :  column.name === 'Designer' ? "overflow-scroll  h-[80vh] basis-[60%]" : "h-[80vh]"}
+                className={column.name === 'Components' ? "overflow-scroll  h-[80vh] basis-[18%]" : column.name === 'Designer' ? "overflow-scroll  h-[80vh] basis-[60%]" : "h-[80vh]"}
                 key={columnId}
               >
                 <h2>{column.name}</h2>
-                <div className={column.name === 'Delete'? "m-2": "w-full m-2"}>
+                <div className={column.name === 'Delete' ? "m-2" : "w-full m-2"}>
                   <Droppable isDropDisabled={column.name === 'Components' ? true : false} droppableId={columnId} key={columnId}>
                     {(provided, snapshot) => {
                       return (
@@ -317,7 +365,7 @@ function PageDesigner() {
                               : "lightgrey",
                             padding: 4,
                             width: column.name === 'Components' ? "100%" : column.name === 'Delete' ? 25 : "100%",
-                            minHeight: column.name === 'Delete' ? "77vh" :"81vh"
+                            minHeight: column.name === 'Delete' ? "77vh" : "81vh"
                           }}
                         >
                           {column.items.map((item, index) => {
@@ -338,10 +386,10 @@ function PageDesigner() {
                                         padding: column.name === 'Components' ? 3 : 0,
                                         margin: column.name === 'Components' ? "0 0 8px 0" : 0,
                                         minHeight: "30px",
-                                        backgroundColor: snapshot.isDragging
-                                          ? "#263B4A"
-                                          : "#456C86",
-                                        color: "white",
+                                        // backgroundColor: snapshot.isDragging
+                                        //   ? "#263B4A"
+                                        //   : "#456C86",
+                                        backgroundColor: "white",
                                         ...provided.draggableProps.style
                                       }}
                                     >
@@ -353,6 +401,7 @@ function PageDesigner() {
                                           onClick={column.name === 'Designer' ? handleEdit : () => { }}
                                         >{item.content} </div>
                                       </div>
+                                      <div className="preview-lable">{column.name === 'Components' ? item.section : ""}</div>
                                     </div>
                                   );
                                 }}
@@ -438,11 +487,11 @@ function PageDesigner() {
               }
               getOptionLabel={(option) => option.title ? option.title : option}
               onChange={(e, value) => {
-                if(typeof(value) === 'string'){
+                if (typeof (value) === 'string') {
                   setImageSource(value)
-                let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
-                event.setAttribute('src', value)
-                }else{
+                  let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
+                  event.setAttribute('src', value)
+                } else {
                   setImageSource(value?.image?.secureUrl)
                   let event = document.querySelector('[materializer-hl-focus="highlight-border-focus"]');
                   event.setAttribute('src', value?.image.secureUrl)

@@ -24,14 +24,6 @@ h3 {
     @apply border-blue-400;
 }
 
-.dropable-preview {
-    zoom: 25%;
-}
-
-.dropable-desiner {
-    zoom: 80%;
-}
-
 [materializer-hl-focus="highlight-border-focus"] {
     border: 2px solid #1f2937 !important; 
   }
