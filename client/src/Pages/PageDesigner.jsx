@@ -11,6 +11,8 @@ import { update } from "../redux/PageApiCalls";
 import { useSelector } from "react-redux";
 import { getProjectByQueryParam } from "../redux/ComponentApiCalls";
 
+import "../Styles/PageDesigner.css";
+
 function PageDesigner() {
   const { pageId } = useParams();
   const [url, setUrl] = useState(null);

@@ -14,8 +14,9 @@ import Projects from "./Pages/Projects";
 import UserGuide from "./Pages/UserGuide";
 import FrontendDesigner from "./Pages/FrontendDesigner";
 import PreviewPage from "./Pages/PreviewPage";
-import BackendDesigner from "./Pages/BackendDesigner";
 import NewComponentForm from "./Pages/NewComponentForm";
+import BackendDesigner from "./Pages/BackendDesigner";
+
 
 /** auth middleware */
 import { AuthorizeUser, NonAuthorizeUser, ProtectRoute } from "./middleware/auth";
