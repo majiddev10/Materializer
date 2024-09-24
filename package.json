@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "nodemon server/index.js",
     "start": "node server/index.js",
-    "build": "cd client && npm install && npm run build"
+    "build": "npm install"
   },
   "repository": {
     "type": "git",
