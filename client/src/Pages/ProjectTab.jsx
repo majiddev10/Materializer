@@ -103,8 +103,8 @@ function ProjectTab() {
             <Notes
                 noteData={{
                     info: ['BY default Demo project is ACTIVE'],
-                    warning: ['warning messsage here'],
-                    critical: ["critical message here"]
+                    // warning: ['warning messsage here'],
+                    // critical: ["critical message here"]
                 }}
             />
         </>
