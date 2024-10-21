@@ -60,11 +60,11 @@ function Home() {
                             </div>
                             Tailwind CSS
                         </div>
-                        <img
+                        {/* <img
                             className="hidden md:block h-2 mb-4 mr-6"
                             src="https://shuffle.dev/vendor/shuffle/img/icons/icon-x.svg"
                             alt=""
-                        />
+                        /> */}
                         {/* <div className="fream-name">
                             <div>
                                 <img
