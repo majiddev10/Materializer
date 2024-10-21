@@ -65,7 +65,7 @@ function Home() {
                             src="https://shuffle.dev/vendor/shuffle/img/icons/icon-x.svg"
                             alt=""
                         />
-                        <div className="fream-name">
+                        {/* <div className="fream-name">
                             <div>
                                 <img
                                     className="h-3"
@@ -74,7 +74,7 @@ function Home() {
                                 />
                             </div>
                             Material-UI (In future)
-                        </div>
+                        </div> */}
                     </div>
                 </div>
 
