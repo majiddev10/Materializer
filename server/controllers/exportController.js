@@ -32,26 +32,15 @@ export async function exportProject(req, res) {
     const { userId, username } = req.user;
     const { project, client, server } = req.params;
 
-    let allPromises = [];
-
-    // Ensure the parent directory exists
-    if (!existsSync(path.join("public"))) {
-        mkdirSync(path.join("public"), { recursive: true });
-    }
-
-    // Ensure the parent directory exists
-    if (!existsSync(path.join( "public", "users"))) {
-        mkdirSync(path.join("public", "users"), { recursive: true });
-    }
-
-    const directoryName = path.join("public", "users", username);
+    let allPromises = [];     
+    const directoryName = path.join("server", "public", "users", username);
     if (existsSync(directoryName)) {
         rmSync(directoryName, { recursive: true, force: true });
     }
     mkdirSync(directoryName, { recursive: true });
 
     if (parseInt(client)) {
-        const clientDirectoryName = path.join("public", "users", username, "client");
+        const clientDirectoryName = path.join("server", "public", "users", username, "client");
         if (existsSync(clientDirectoryName)) {
             rmSync(clientDirectoryName, { recursive: true, force: true });
         }
@@ -159,7 +148,7 @@ export async function exportProject(req, res) {
         ];
     }
     if (parseInt(server)) {
-        const serverDirectoryName = path.join("public", "users", username, "server");
+        const serverDirectoryName = path.join("server", "public", "users", username, "server");
         if (existsSync(serverDirectoryName)) {
             rmSync(serverDirectoryName, { recursive: true, force: true });
         }

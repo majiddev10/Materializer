@@ -77,7 +77,9 @@ export const exportProject = async (project, client, server) => {
                 link.download = `Materializer_${project}.zip`;
                 link.click();
                 toast.dismiss(exporting);
-            });
+        }).catch((err) => {
+            console.log(err);
+        });
 
     } catch (err) {
         toast.dismiss(exporting);
