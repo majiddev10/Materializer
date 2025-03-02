@@ -28,7 +28,7 @@ const port = process.env.PORT || 8080;
 
 /** HTTP GET Request */
 app.get("/", (req, res) => {
-    res.status(200).json("Home Route");
+    res.status(200).json("Welcom server");
 });
 
 /** api routes */
