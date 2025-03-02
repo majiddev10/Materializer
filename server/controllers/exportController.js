@@ -33,7 +33,7 @@ export async function exportProject(req, res) {
     const { project, client, server } = req.params;
 
     let allPromises = [];     
-    const directoryName = path.join("server", "public", "users", username);
+    const directoryName = path.join("/tmp", "public", "users", username);
     if (existsSync(directoryName)) {
         rmSync(directoryName, { recursive: true, force: true });
     }
@@ -51,7 +51,7 @@ export async function exportProject(req, res) {
       }
 
     if (parseInt(client)) {
-        const clientDirectoryName = path.join("server", "public", "users", username, "client");
+        const clientDirectoryName = path.join("/tmp", "public", "users", username, "client");
         if (existsSync(clientDirectoryName)) {
             rmSync(clientDirectoryName, { recursive: true, force: true });
         }
@@ -159,7 +159,7 @@ export async function exportProject(req, res) {
         ];
     }
     if (parseInt(server)) {
-        const serverDirectoryName = path.join("server", "public", "users", username, "server");
+        const serverDirectoryName = path.join("/tmp", "public", "users", username, "server");
         if (existsSync(serverDirectoryName)) {
             rmSync(serverDirectoryName, { recursive: true, force: true });
         }
@@ -266,7 +266,7 @@ export async function exportProject(req, res) {
             ];
         }
     }
-    const zipFileLocation = path.join("server", "public", "users", "downloads", userId + username);
+    const zipFileLocation = path.join("/tmp", "public", "users", "downloads", userId + username);
     if (existsSync(zipFileLocation)) {
         rmSync(zipFileLocation, { recursive: true, force: true });
     }
