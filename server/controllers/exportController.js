@@ -34,17 +34,7 @@ export async function exportProject(req, res) {
 
     let allPromises = [];
 
-    // Ensure the parent directory exists
-    if (!existsSync(path.join("server", "public"))) {
-        mkdirSync(path.join("server", "public"), { recursive: true });
-    }
-    
-    // Ensure the parent directory exists
-    if (!existsSync(path.join("server", "public", "users"))) {
-        mkdirSync(path.join("server", "public", "users"), { recursive: true });
-    }
-    
-    const directoryName = path.join("server", "public", "users", username);
+    const directoryName = path.join("public", "users", username);
     if (existsSync(directoryName)) {
         rmSync(directoryName, { recursive: true, force: true });
     }
