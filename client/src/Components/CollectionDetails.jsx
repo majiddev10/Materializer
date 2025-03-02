@@ -58,8 +58,9 @@ function CollectionDetails() {
             setCollectionName(response?.collectionName);
             let colData = response?.collectionJsonString;
             if (colData) {
-                setCollectionData(JSON.parse(colData));
-                setRowKeys(Object.keys(collectionData));
+                const parsedData = JSON.parse(colData);
+                setCollectionData(parsedData);
+                setRowKeys(Object.keys(parsedData));
             }
         }
         // eslint-disable-next-line
