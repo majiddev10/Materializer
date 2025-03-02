@@ -41,7 +41,7 @@ export async function exportProject(req, res) {
     mkdirSync(directoryName, { recursive: true });
 
     if (parseInt(client)) {
-        const clientDirectoryName = path.join("server", "public", "users", username, "client");
+        const clientDirectoryName = path.join("public", "users", username, "client");
         if (existsSync(clientDirectoryName)) {
             rmSync(clientDirectoryName, { recursive: true, force: true });
         }
@@ -149,7 +149,7 @@ export async function exportProject(req, res) {
         ];
     }
     if (parseInt(server)) {
-        const serverDirectoryName = path.join("server", "public", "users", username, "server");
+        const serverDirectoryName = path.join("public", "users", username, "server");
         if (existsSync(serverDirectoryName)) {
             rmSync(serverDirectoryName, { recursive: true, force: true });
         }
