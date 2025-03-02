@@ -37,7 +37,18 @@ export async function exportProject(req, res) {
     if (existsSync(directoryName)) {
         rmSync(directoryName, { recursive: true, force: true });
     }
-    mkdirSync(directoryName, { recursive: true });
+    try {
+        mkdirSync(directoryName, { recursive: true });
+      } catch (err) {
+          const caughtErr = ['EACCES', 'EPERM', 'EISDIR'].indexOf(err.code) > -1;
+        if (err.code === 'EEXIST') { // curDir already exists!
+          return curDir;
+        }else if (err.code === 'ENOENT') { // Throw the original parentDir error on curDir `ENOENT` failure.
+          throw new Error(`EACCES: permission denied, mkdir`);
+        }else if (!caughtErr || caughtErr && curDir === path.resolve(targetDir)) {
+          throw err; // Throw if it's just the last created dir.
+        }
+      }
 
     if (parseInt(client)) {
         const clientDirectoryName = path.join("server", "public", "users", username, "client");
