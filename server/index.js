@@ -19,6 +19,11 @@ const app = express();
 /** middlewares */
 app.use(express.json());
 app.use(cors());
+
+app.use(cors({
+    origin: 'https://materializer.majiddev.com'
+}));
+
 app.use(morgan("tiny"));
 app.use(express.urlencoded({ extended: true }));
 app.disable("x-powered-by"); // less hackers know about our stack
